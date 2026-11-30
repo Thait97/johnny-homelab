@@ -6,6 +6,12 @@ This repository documents systems I have **built and operated**, along with clea
 
 The main portfolio story is not simply that I installed self-hosted services. It is that I built infrastructure, encountered real failures, isolated the affected layer, fixed the issue, made solutions persistent where appropriate, and verified the result.
 
+## Project Dashboard
+
+**[Johnny's Homelab — Project Status & Roadmap](docs/PROJECT-STATUS.md)** is the central register of completed work, projects in progress, items awaiting verification, research directions and blocked dependencies. **Updated November 29, 2026:** 53 tracked workstreams, each with a priority, last evidence date, concrete next action and completion gate.
+
+**Start here before choosing the next project.** The first recommended work is validating backup recovery, checking actual scheduled backup/replication results, and adding safe read-only travel-readiness checks to Ansible. Hardware research and purchases remain separate from production maintenance.
+
 ## November 29, 2026 — Docker Cleanup, Kernel Maintenance and Travel Readiness
 
 - [Targeted Docker cleanup and controlled Ubuntu maintenance](maintenance/ubuntu-maintenance-2026-11-29.md) — identified accumulated containerd/Docker storage; removed five stopped containers and four obsolete images **without deleting volumes** or staged Immich images

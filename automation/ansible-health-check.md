@@ -131,6 +131,30 @@ Monitoring and remediation are different jobs: first identify the problem, then 
 - A health check should narrow the failure domain instead of only printing data.
 - Application-specific verification still matters even when infrastructure checks pass.
 
+## November 29, 2026 — Post-Maintenance Validation
+
+The existing Ansible playbook was run from the Mac after targeted Docker cleanup, package updates and a controlled Ubuntu kernel reboot:
+
+```bash
+ansible-playbook -i ~/ansible-homelab/inventory.ini ~/ansible-homelab/homelab-health-check.yml
+```
+
+Actual reported recap:
+
+```text
+server1: ok=12 changed=0 unreachable=0 failed=0
+```
+
+The dashboard reported root usage **77%**, photo storage **35%**, backup storage **12%**, nine running Docker containers, Tailscale OK, the weekly backup timer active, zero failed systemd units and zero available package updates. Separate post-reboot verification confirmed the five maintenance timers and no remaining reboot requirement.
+
+See the [November 29 maintenance report](../maintenance/ubuntu-maintenance-2026-11-29.md) and the [Travel Check Checklist](../docs/travel-check-checklist.md).
+
+## Planned Improvement — Travel Readiness Report (Not Implemented)
+
+A proposed extension would summarize all five maintenance timers, latest weekly full-backup and daily DB-replication results, last Immich patch-image preparation, reboot-required status, all nine expected Docker containers (respecting Portainer's lack of a health check), root-storage warning thresholds, failed systemd units, and Tailscale.
+
+The future display could provide **READY / ATTENTION / NOT READY**, but only when critical items such as backup freshness and off-home-Wi-Fi Tailscale/SSH access are actually verified. This is **not** an installed playbook enhancement or a verified travel-ready result.
+
 ## Result
 
 The playbook gives me a repeatable, read-only way to assess the homelab from my Mac and a consistent starting point for troubleshooting SSH, systemd, Docker, storage, and network problems.

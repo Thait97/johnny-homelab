@@ -6,6 +6,15 @@ This repository documents systems I have **built and operated**, along with clea
 
 The main portfolio story is not simply that I installed self-hosted services. It is that I built infrastructure, encountered real failures, isolated the affected layer, fixed the issue, made solutions persistent where appropriate, and verified the result.
 
+## November 29, 2026 — Docker Cleanup, Kernel Maintenance and Travel Readiness
+
+- [Targeted Docker cleanup and controlled Ubuntu maintenance](maintenance/ubuntu-maintenance-2026-11-29.md) — identified accumulated containerd/Docker storage; removed five stopped containers and four obsolete images **without deleting volumes** or staged Immich images
+- Root filesystem usage improved **81% → 77%**; available space approximately **9 GB → 12 GB**
+- Upgraded Docker Engine to **29.10.1**, Buildx to **0.39.1**, Compose to **5.8.1**, and installed reviewed Ubuntu updates
+- Rebooted to **kernel 7.0.0-44-generic** after safety checks. Docker, containerd, Tailscale, SSH and five timers recovered; nine containers running (**eight healthy; Portainer running without health check**)
+- Mac Ansible verification: `ok=12 changed=0 unreachable=0 failed=0`; failed systemd units **0**, updates **0**, reboot no longer required
+- [Travel Check Checklist](docs/travel-check-checklist.md) — permanent pre-trip, off-LAN remote access, backup, hardware, and return-home runbook. [Enhanced Ansible readiness reporting](automation/ansible-health-check.md#planned-improvement--travel-readiness-report-not-implemented) is **planned only**
+
 ## November 11–13, 2026 — Automation, Security and Recovery Milestones
 
 - [Ubuntu unattended security upgrades](security/ubuntu-unattended-upgrades-2026-11-13.md) — daily approved Ubuntu security packages, automatic reboot disabled; November 13 unattended package installation verified
@@ -40,6 +49,11 @@ The main portfolio story is not simply that I installed self-hosted services. It
 4. [Immich Burst Review Automation](automation/immich-burst-review.md) — Bash, SQL, PostgreSQL, Python, REST API, state tracking
 5. [Docker Monitoring Network Repair](networking/docker-networking.md) — Docker DNS, user-defined networks, persistent systemd repair
 6. [Mac Homelab Dashboard Launcher](automation/mac-dashboard.md) — shell scripting, symlinks, PATH, workflow automation
+
+## Operations Runbooks
+
+- [Travel Check Checklist](docs/travel-check-checklist.md) — repeatable checks before leaving home, while traveling, and after returning; manual checklist, not a completed automated readiness assessment
+- [November 29 Maintenance and Reboot Report](maintenance/ubuntu-maintenance-2026-11-29.md) — verified disk-space cleanup, upgrades and recovery
 
 ## Current Architecture & Services
 
@@ -83,7 +97,7 @@ The main portfolio story is not simply that I installed self-hosted services. It
 
 ## Current Services
 
-- **Immich v3.4.1** — self-hosted photo management (latest recorded November 13; v3.4.0 upgrade documented November 10)
+- **Immich v3.4.1** — self-hosted photo management (last confirmed version November 13; v3.4.2 images were staged, not deployed, during November 29 cleanup)
 - **Uptime Kuma** — service availability monitoring
 - **Netdata** — system performance monitoring
 - **Portainer** — Docker management
@@ -125,6 +139,10 @@ See the [November 6 NAS and Ubuntu verification report](projects/lenovo-m720q-na
 ## November 13, 2026 — Post-Reboot Container & Timer Verification
 
 A controlled Ubuntu reboot following a libc security update recovered all nine containers. Eight reported `healthy`; **Portainer was running without a configured health check**, which is not equivalent to `healthy`. The five enabled/active timers were: APT daily refresh, unattended security upgrades, weekly Immich full backup, daily Immich DB replication, and Wednesday patch-image preparation. See the [maintenance and recovery report](maintenance/ubuntu-maintenance-2026-11-13.md).
+
+## November 29, 2026 — Latest Maintenance Verification
+
+After the targeted Docker cleanup and controlled kernel reboot, all **nine** containers were running, with **eight** reporting healthy and Portainer running without a defined health check. The five maintenance timers were enabled and active, and a read-only Ansible run returned `ok=12 changed=0 unreachable=0 failed=0`. See the [November 29 report](maintenance/ubuntu-maintenance-2026-11-29.md). No disaster-recovery restore test or new automated travel-readiness check is claimed.
 
 ## Monitoring Philosophy
 

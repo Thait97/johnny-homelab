@@ -271,6 +271,12 @@ failed=0
 
 For a health-check playbook, `changed=0` is desirable because it means the playbook inspected the system without modifying it.
 
+## November 29, 2026 — Docker Cleanup and Kernel Recovery
+
+Targeted removal of five stopped containers and four obsolete images (no volumes) reduced root usage from **81% to 77%**. Docker Engine **29.10.1**, Buildx **0.39.1**, Compose **5.8.1**, and kernel **7.0.0-44-generic** were verified after upgrades and a controlled reboot. Nine containers recovered; eight reported healthy and Portainer was running without a defined health check. Docker, containerd, SSH socket, and Tailscale were active; all five maintenance timers remained enabled/active. The post-maintenance Ansible health check returned `ok=12 changed=0 unreachable=0 failed=0`.
+
+Full details: [November 29 maintenance](../maintenance/ubuntu-maintenance-2026-11-29.md). A [Travel Check Checklist](../docs/travel-check-checklist.md) was documented; enhancing the Ansible playbook to automate travel readiness is still planned.
+
 ## November 13, 2026 — Controlled Reboot Verification
 
 Following staged Docker/containerd and Tailscale upgrades and a `libc6` reboot-required marker, a controlled reboot succeeded. SSH remained accessible via enabled `ssh.socket`, even though `ssh.service` was disabled. Docker, containerd, and Tailscale recovered. All nine containers ran; **eight reported healthy while Portainer was running without a health check**. All five maintenance timers remained active. [Maintenance report](../maintenance/ubuntu-maintenance-2026-11-13.md).

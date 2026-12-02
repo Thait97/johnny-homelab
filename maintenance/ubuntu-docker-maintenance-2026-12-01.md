@@ -1,6 +1,6 @@
 # December 1, 2026 — Docker Application Updates & Production Validation
 
-**Status:** Controlled application maintenance completed; all nine containers running, eight with healthy Docker checks, Portainer API reachable. **Application UI/monitor/notification checks and root capacity remediation remain open.**
+**Status:** Controlled application maintenance completed; later same-day LVM expansion resolved the root capacity shortage without Docker deletion. **Uptime Kuma/Portainer UI, individual monitor and notification delivery verification still open.**
 
 ## Preflight and safeguards
 
@@ -85,10 +85,18 @@ Five monitored application groups reported **OK**; PostgreSQL and Valkey were **
 
 The increase reflects retained new and rollback Docker images. **Do not mark root disk remediation complete.** Do not broadly prune images or volumes: previous versions are still valuable until application functionality has been verified.
 
+## Later same-day storage/recovery milestones (10:19–10:40 PM PST)
+
+The **84% / 8.4 GB** value above is a historical **pre-expansion** measurement, not the final state. A separately approved `lvextend -r -L +40G` increased the existing root LV from **54.37 to 94.37 GiB** with ext4 online growth and no reboot or container restart. Root utilization improved **84% → 48%** immediately after expansion; all recent rollback images/containers were preserved. See the [LVM case study](lvm-root-expansion-2026-12-01.md).
+
+The later [isolated Immich representative recovery exercise](../troubleshooting/immich-disaster-recovery-2026-12-01.md) restored the **118 MiB native PostgreSQL backup**, tested 85 public tables/8 extensions and **10 original images with 10/10 authenticated API SHA-256 matches**. Three recovery containers were subsequently stopped. Full-library recovery was **not** tested.
+
+The final **10:40 PM** Ansible verification read root **49%** used, with nine production containers running, all eight configured health checks passing, no failed systemd units, and no APT/Docker/UNKNOWN updates. Both **48%** immediately after extension and **49%** after the recovery test are retained as separate chronological observations.
+
 ## Follow-ups / acceptance gates
 
 1. Verify Uptime Kuma UI, individual monitors and notification delivery; verify Portainer UI and Docker functionality.
-2. Read-only inventory of container/image/snapshot storage; identify truly obsolete images before selective cleanup.
+2. Continue ordinary root capacity monitoring; no urgent image pruning is required after the approved 40 GiB LVM expansion. Preserve rollback resources until user-facing checks pass.
 3. Controlled registry failure-path test of new Ansible update checker.
 4. Examine the Wednesday patch-preparation timer journal; staged images do not prove it ran.
 5. Plan isolated full Immich DB+media restoration.

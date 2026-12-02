@@ -1,6 +1,6 @@
 # Johnny's Homelab — Project Status & Roadmap
 
-**Last updated:** November 29, 2026  
+**Last updated:** December 1, 2026  
 **Repository:** [Thait97/johnny-homelab](https://github.com/Thait97/johnny-homelab)  
 **Purpose:** Single source of truth for documented work, open tasks, blockers, and acceptance criteria.
 
@@ -10,24 +10,24 @@
 
 | Metric | Count |
 | --- | ---: |
-| **Total tracked projects/workstreams** | **53** |
-| Completed | 12 |
+| **Total tracked projects/workstreams** | **58** |
+| Completed | 18 |
 | In Progress | 8 |
-| Pending Verification | 6 |
-| Planned | 10 |
+| Pending Verification | 5 |
+| Planned | 11 |
 | Research | 12 |
-| Blocked / On Hold | 5 |
-| **Planned + Research combined** | **22** |
+| Blocked / On Hold | 4 |
+| **Planned + Research combined** | **23** |
 
-Counts come only from the 53 individual rows below. Each workstream appears once in the main table. A **Completed** row may still have recurring upkeep, but its initial implementation and documented test met a milestone; separate unproven enhancements have their own row.
+Counts are derived solely from the 58 unique entries in the master dashboard. Completed implementations can still require routine maintenance; separate unfinished verification projects are tracked independently.
 
 ### Three recommended next projects
 
-1. **Backup recoverability:** Draft a non-destructive isolated Immich PostgreSQL/photo restore protocol; do not touch production backups or source drives.
-2. **Automated backup verification:** Check recent scheduled *daily DB replication* and *weekly full-backup* logs plus independently verify recent backup files. Enabled timers alone are insufficient.
-3. **Travel-readiness Ansible expansion:** Add a read-only check for all five timers and report results before building a READY/ATTENTION/NOT READY dashboard.
+1. **Post-upgrade application checks:** Inspect the Uptime Kuma and Portainer interfaces, monitors and notification delivery.
+2. **Root capacity remediation:** Investigate the **84% root disk usage and 8.4 GB free** without losing rollback images.
+3. **Disaster recovery:** Plan an isolated PostgreSQL and photo restore test; also inspect the unverified Wednesday patch-image-preparation journal.
 
-These first actions are independent of NAS hardware spending. NAS enclosure/controller decisions stay on hold until fit, cooling and power validation is documented.
+The November 29 weekly backup and December 1 *scheduled* daily database replication are verified. Hardware spending remains on hold.
 
 ## Status definitions
 
@@ -46,25 +46,25 @@ These first actions are independent of NAS hardware spending. NAS enclosure/cont
 | --- | --- | --- | --- | --- |
 | [Ubuntu maintenance & controlled reboot](#ubuntu-maintenance-controlled-reboot) | Completed | Routine | 2026-11-29 | Review next APT/reboot advisory |
 | [Ubuntu unattended security patching](#ubuntu-unattended-security-patching) | Completed | High | 2026-11-13 | Review latest unattended-upgrades logs |
-| [Docker & Compose production infrastructure](#docker-compose-production-infrastructure) | Completed | High | 2026-11-29 | Review nine-container status after next maintenance |
-| [Immich photo-management service](#immich-photo-management-service) | Completed | Critical | 2026-11-29 | Confirm deployed app version via local API before next upgrade |
-| [Immich full-library weekly backup](#immich-full-library-weekly-backup) | Pending Verification | Critical | 2026-11-29 | Inspect most recent Sunday 03:00 service log and backup file comparison |
-| [Daily PostgreSQL backup replication](#daily-postgresql-backup-replication) | Pending Verification | Critical | 2026-11-29 | Inspect latest 03:30 timer run and compare newest gzip backup on both disks |
-| [Immich patch-only image preparation](#immich-patch-only-image-preparation) | Pending Verification | High | 2026-11-29 | Inspect Wednesday updater journal and staged image digests |
+| [Docker & Compose production infrastructure](#docker-compose-production-infrastructure) | Completed | High | 2026-12-01 | Inspect post-upgrade Uptime Kuma and Portainer UIs before retiring rollback images |
+| [Immich photo-management service](#immich-photo-management-service) | Completed | Critical | 2026-12-01 | Test representative photo browsing/upload workflow after v3.4.2 |
+| [Immich full-library weekly backup](#immich-full-library-weekly-backup) | Completed | Critical | 2026-11-29 | Inspect December 6 weekly backup log after scheduled run |
+| [Daily PostgreSQL backup replication](#daily-postgresql-backup-replication) | Completed | Critical | 2026-12-01 | Check December 2 scheduled replication and backup freshness |
+| [Immich patch-only image preparation](#immich-patch-only-image-preparation) | Pending Verification | High | 2026-12-01 | Inspect Wednesday patch-preparation journal for actual scheduled run; confirm no automated deployment |
 | [Immich full disaster-recovery restore](#immich-full-disaster-recovery-restore) | Planned | Critical | Not verified | Draft isolated test-restore plan for PostgreSQL and a photo subset |
 | [Immich backup failure-path hardening](#immich-backup-failure-path-hardening) | Pending Verification | High | 2026-11-13 | Review saved script changes and design safe failure-injection test |
 | [Immich external-library re-index investigation](#immich-external-library-re-index-investigation) | Pending Verification | High | 2026-11-03 | Compare documented deleted asset IDs to current DB records read-only |
 | [Burst Review automation](#burst-review-automation) | In Progress | Medium | 2026-11-03 | Run controlled review with kept-photo/album deduplication checks |
 | [Screenshot Review automation](#screenshot-review-automation) | Pending Verification | Medium | 2026-11-03 | Inspect timer and perform single non-destructive album sync test |
 | [Network watchdog](#network-watchdog) | In Progress | Medium | Not verified | Locate actual script/units; test interface→gateway→internet→Tailscale read-only |
-| [Uptime Kuma monitoring and alerts](#uptime-kuma-monitoring-and-alerts) | Completed | High | 2026-11-13 | Test one existing alert delivery and record outcome |
+| [Uptime Kuma monitoring and alerts](#uptime-kuma-monitoring-and-alerts) | Completed | High | 2026-12-01 | Check individual monitors and test a notification from the Uptime Kuma UI |
 | [Backup/patch failure notifications](#backuppatch-failure-notifications) | Planned | High | Not verified | Define ntfy/Uptime Kuma alert conditions for failed maintenance jobs |
-| [Pi-hole DNS and network infrastructure](#pi-hole-dns-and-network-infrastructure) | Completed | High | 2026-11-29 | Run DNS resolution smoke check from LAN client |
+| [Pi-hole DNS and network infrastructure](#pi-hole-dns-and-network-infrastructure) | Completed | High | 2026-12-01 | Confirm selected clients still use correct Pi-hole filtering |
 | [Tailscale and SSH remote access](#tailscale-and-ssh-remote-access) | Completed | High | 2026-11-29 | Test Tailscale SSH from outside home Wi-Fi before travel |
-| [Ansible health-check playbook](#ansible-health-check-playbook) | Completed | High | 2026-11-29 | Record next read-only `changed=0` execution |
+| [Ansible health-check playbook](#ansible-health-check-playbook) | Completed | High | 2026-12-01 | Run again after next maintenance to confirm clean read-only reporting |
 | [Travel Check Checklist](#travel-check-checklist) | Completed | High | 2026-11-29 | Use checklist on next actual departure and note exceptions |
 | [Expanded Ansible travel readiness](#expanded-ansible-travel-readiness) | Planned | High | Not verified | Add a read-only check for all five timers to playbook branch |
-| [Root disk capacity monitoring](#root-disk-capacity-monitoring) | In Progress | High | 2026-11-29 | Define warning threshold and implement read-only root disk alert |
+| [Root disk capacity monitoring](#root-disk-capacity-monitoring) | In Progress | High | 2026-12-01 | Run read-only Docker disk/image inventory; identify verified obsolete images |
 | [Docker security hardening follow-up](#docker-security-hardening-follow-up) | In Progress | High | 2026-11-10 | Inventory Docker socket mounts and added Linux capabilities |
 | [Docker network/firewall persistence](#docker-networkfirewall-persistence) | Completed | High | 2026-11-10 | Recheck IPv4/IPv6 DOCKER-USER rules after next Docker update |
 | [Mac Docker/Homelable standalone install](#mac-dockerhomelable-standalone-install) | Completed | Medium | 2026-11-10 | Open localhost UI on Mac before designing rack |
@@ -95,12 +95,17 @@ These first actions are independent of NAS hardware spending. NAS enclosure/cont
 | [Future Immich/Jellyfin service migration](#future-immichjellyfin-service-migration) | Blocked / On Hold | High | Not verified | Write non-destructive cutover/rollback checklist for photo and media data |
 | [Immich 60–90-day retention review](#immich-6090-day-retention-review) | Research | Low | 2026-11-10 | Model destination free-space impact before changing 30-day policy |
 | [Additional daily photo copy-only backup](#additional-daily-photo-copy-only-backup) | Research | Low | 2026-11-10 | Compare daily extra disk writes and failure overlap vs weekly backup |
-| [Immich staged v3.4.2 deployment decision](#immich-staged-v342-deployment-decision) | Blocked / On Hold | Medium | 2026-11-29 | Verify deployed version and backups before deciding manual patch update |
+| [Immich v3.4.2 deployment](#immich-v342-deployment) | Completed | Medium | 2026-12-01 | Check representative photo workflow while retaining prior images |
 | [Portfolio evidence/screenshots](#portfolio-evidencescreenshots) | In Progress | Low | 2026-11-29 | Choose sanitized evidence for three strongest case studies |
+| [Ansible Docker application update checker](#ansible-docker-application-update-checker) | Completed | High | 2026-12-01 | Record next checker run and inspect any UNKNOWN |
+| [Docker/containerd digest comparison fix](#dockercontainerd-digest-comparison-fix) | Completed | Medium | 2026-12-01 | Retain sanitized evidence of both image comparisons |
+| [December 1 production maintenance](#december-1-production-maintenance) | Completed | High | 2026-12-01 | Review maintenance report before next change window |
+| [Docker checker registry failure-path testing](#docker-checker-registry-failure-path-testing) | Planned | High | Not verified | Run isolated registry-offline test and confirm UNKNOWN without changes |
+| [Post-upgrade Uptime Kuma / Portainer functionality](#post-upgrade-uptime-kuma-portainer-functionality) | Pending Verification | High | 2026-12-01 | Open both UIs and send one test notification, confirming monitor/Portainer functions |
 
 ## Project details — accomplishments, remaining work and completion gates
 
-The same 53 workstreams are detailed below, once each. **Completed** entries summarize evidence and ongoing care; all other entries state what's missing, a specific next task, dependencies and what proof is needed.
+The same 58 workstreams are detailed below, once each. Each includes documentary evidence, a specific next action, dependencies and completion criteria.
 
 ### 1. Ubuntu maintenance & controlled reboot
 
@@ -127,55 +132,55 @@ The same 53 workstreams are detailed below, once each. **Completed** entries sum
 ### 3. Docker & Compose production infrastructure
 
 - **Status / priority:** Completed / High
-- **Last verified:** 2026-11-29
-- **Evidence:** [maintenance/ubuntu-maintenance-2026-11-29.md](../maintenance/ubuntu-maintenance-2026-11-29.md)
-- **Current accomplishment:** Engine, Compose and containerd recovered; nine containers running
+- **Last verified:** 2026-12-01
+- **Evidence:** [maintenance/ubuntu-docker-maintenance-2026-12-01.md](../maintenance/ubuntu-docker-maintenance-2026-12-01.md)
+- **Current accomplishment:** Nine containers running after December 1 production upgrades; eight healthy; Portainer running and API reachable
 - **What's missing or ongoing:** Ongoing routine checks; Portainer has no Docker health check
-- **Next action:** Review nine-container status after next maintenance
+- **Next action:** Inspect post-upgrade Uptime Kuma and Portainer UIs before retiring rollback images
 - **Dependencies:** Host networking and storage
 - **Completion criteria:** Expected nine running, eight healthy, Portainer reachable
 
 ### 4. Immich photo-management service
 
 - **Status / priority:** Completed / Critical
-- **Last verified:** 2026-11-29
-- **Evidence:** [maintenance/ubuntu-maintenance-2026-11-29.md](../maintenance/ubuntu-maintenance-2026-11-29.md)
-- **Current accomplishment:** Running among nine containers; last positively documented version v3.4.1 on Nov 13; v3.4.2 images staged on Nov 29
+- **Last verified:** 2026-12-01
+- **Evidence:** [maintenance/ubuntu-docker-maintenance-2026-12-01.md](../maintenance/ubuntu-docker-maintenance-2026-12-01.md)
+- **Current accomplishment:** Immich v3.4.2 deployed using staged images; API confirmed version; four containers healthy; database and Valkey preserved
 - **What's missing or ongoing:** Version recheck and application-level smoke test are routine work
-- **Next action:** Confirm deployed app version via local API before next upgrade
+- **Next action:** Test representative photo browsing/upload workflow after v3.4.2
 - **Dependencies:** Storage, DB and cache
 - **Completion criteria:** Local UI/API functional; backing services healthy
 
 ### 5. Immich full-library weekly backup
 
-- **Status / priority:** Pending Verification / Critical
+- **Status / priority:** Completed / Critical
 - **Last verified:** 2026-11-29
-- **Evidence:** [automation/immich-backup.md](../automation/immich-backup.md)
-- **Current accomplishment:** Weekly automation and 30-day retention operating; timer active Nov 29; earlier successful runs
-- **What's missing or ongoing:** Evidence of latest scheduled completion and controlled failure-recovery behavior
-- **Next action:** Inspect most recent Sunday 03:00 service log and backup file comparison
+- **Evidence:** [maintenance/ubuntu-docker-maintenance-2026-12-01.md](../maintenance/ubuntu-docker-maintenance-2026-12-01.md)
+- **Current accomplishment:** Scheduled November 29 Sunday backup completed at 03:30:12; 30-day deleted-file retention kept
+- **What's missing or ongoing:** Ongoing scheduled checks; distinct backup failure-hardening and restoration tasks still open
+- **Next action:** Inspect December 6 weekly backup log after scheduled run
 - **Dependencies:** Both drive UUIDs, Immich Compose
-- **Completion criteria:** Latest run 0/SUCCESS, expected files present, recovery behavior tested
+- **Completion criteria:** Documented scheduled full-backup success, with future checks recurring
 
 ### 6. Daily PostgreSQL backup replication
 
-- **Status / priority:** Pending Verification / Critical
-- **Last verified:** 2026-11-29
+- **Status / priority:** Completed / Critical
+- **Last verified:** 2026-12-01
 - **Evidence:** [automation/immich-database-replication.md](../automation/immich-database-replication.md)
-- **Current accomplishment:** Manually verified Nov 13; timer active Nov 29
-- **What's missing or ongoing:** Dated unattended-run success and verified fresh source/destination copy
-- **Next action:** Inspect latest 03:30 timer run and compare newest gzip backup on both disks
+- **Current accomplishment:** December 1 scheduled run from 03:30:04 to 03:31:33 succeeded; newest backup copied/verified and existing copies checked
+- **What's missing or ongoing:** Ongoing scheduled execution monitoring; full database/media restore remains a separate task
+- **Next action:** Check December 2 scheduled replication and backup freshness
 - **Dependencies:** Daily Immich DB backup, separate disk
-- **Completion criteria:** Scheduled run successful; fresh compressed copy verified on both disks
+- **Completion criteria:** First real scheduled successful replication and source/destination validation completed
 
 ### 7. Immich patch-only image preparation
 
 - **Status / priority:** Pending Verification / High
-- **Last verified:** 2026-11-29
+- **Last verified:** 2026-12-01
 - **Evidence:** [automation/immich-patch-preparation.md](../automation/immich-patch-preparation.md)
-- **Current accomplishment:** Safe dry runs, timer active and v3.4.2 images present Nov 29
+- **Current accomplishment:** Updater simulation passed; v3.4.2 images staged then manually deployed; no proof that Wednesday timer performed actual preparation
 - **What's missing or ongoing:** Demonstrate a real scheduled verified preparation by this timer, not merely image presence
-- **Next action:** Inspect Wednesday updater journal and staged image digests
+- **Next action:** Inspect Wednesday patch-preparation journal for actual scheduled run; confirm no automated deployment
 - **Dependencies:** Tinyproxy, Docker, backups, GHCR
 - **Completion criteria:** Actual scheduled task succeeds without container deployment
 
@@ -248,11 +253,11 @@ The same 53 workstreams are detailed below, once each. **Completed** entries sum
 ### 14. Uptime Kuma monitoring and alerts
 
 - **Status / priority:** Completed / High
-- **Last verified:** 2026-11-13
-- **Evidence:** [services/monitoring-stack.md](../services/monitoring-stack.md)
-- **Current accomplishment:** Service operational in nine-container stack; existing monitoring use documented
+- **Last verified:** 2026-12-01
+- **Evidence:** [maintenance/ubuntu-docker-maintenance-2026-12-01.md](../maintenance/ubuntu-docker-maintenance-2026-12-01.md)
+- **Current accomplishment:** Uptime Kuma upgraded 2.5.5 to 2.5.13; Docker health check passed; UI/monitors/notifications unverified after update
 - **What's missing or ongoing:** Ongoing alert coverage and response testing
-- **Next action:** Test one existing alert delivery and record outcome
+- **Next action:** Check individual monitors and test a notification from the Uptime Kuma UI
 - **Dependencies:** Network and monitored services
 - **Completion criteria:** Alert reaches receiver for a controlled outage
 
@@ -270,11 +275,11 @@ The same 53 workstreams are detailed below, once each. **Completed** entries sum
 ### 16. Pi-hole DNS and network infrastructure
 
 - **Status / priority:** Completed / High
-- **Last verified:** 2026-11-29
+- **Last verified:** 2026-12-01
 - **Evidence:** [services/pihole.md](../services/pihole.md)
-- **Current accomplishment:** Pi-hole container recovered after Nov 29 reboot
+- **Current accomplishment:** Pi-hole Docker 2026.11.0 with Core 6.6, Web 6.6.1, FTL 6.9; container healthy and DNS resolution checked
 - **What's missing or ongoing:** Routine DNS checks only
-- **Next action:** Run DNS resolution smoke check from LAN client
+- **Next action:** Confirm selected clients still use correct Pi-hole filtering
 - **Dependencies:** Docker/host network
 - **Completion criteria:** DNS resolution and filtering working
 
@@ -292,11 +297,11 @@ The same 53 workstreams are detailed below, once each. **Completed** entries sum
 ### 18. Ansible health-check playbook
 
 - **Status / priority:** Completed / High
-- **Last verified:** 2026-11-29
+- **Last verified:** 2026-12-01
 - **Evidence:** [automation/ansible-health-check.md](../automation/ansible-health-check.md)
-- **Current accomplishment:** Nov 29 recap ok=12 changed=0 unreachable=0 failed=0
+- **Current accomplishment:** Existing playbook extended with Docker application update checker; ok=14 changed=0 failed=0; APT/Docker/unknown update counters zero
 - **What's missing or ongoing:** Routine operation; travel extension is separate
-- **Next action:** Record next read-only `changed=0` execution
+- **Next action:** Run again after next maintenance to confirm clean read-only reporting
 - **Dependencies:** Mac SSH/Ansible
 - **Completion criteria:** Expected checks with no failed/unreachable hosts
 
@@ -325,13 +330,13 @@ The same 53 workstreams are detailed below, once each. **Completed** entries sum
 ### 21. Root disk capacity monitoring
 
 - **Status / priority:** In Progress / High
-- **Last verified:** 2026-11-29
-- **Evidence:** [maintenance/ubuntu-maintenance-2026-11-29.md](../maintenance/ubuntu-maintenance-2026-11-29.md)
-- **Current accomplishment:** Targeted cleanup improved 81%→77%, ~12 GB free
-- **What's missing or ongoing:** Trend/alert automation to prevent recurrence
-- **Next action:** Define warning threshold and implement read-only root disk alert
+- **Last verified:** 2026-12-01
+- **Evidence:** [maintenance/ubuntu-docker-maintenance-2026-12-01.md](../maintenance/ubuntu-docker-maintenance-2026-12-01.md)
+- **Current accomplishment:** December 1 root usage climbed from 77% to 84% (8.4 GB free); Ansible flagged ALERT
+- **What's missing or ongoing:** Safe reclaim after testing updated apps; current and rollback images occupy disk; avoid broad prune
+- **Next action:** Run read-only Docker disk/image inventory; identify verified obsolete images
 - **Dependencies:** Monitoring output
-- **Completion criteria:** Disk warning observed at defined threshold; staged images preserved
+- **Completion criteria:** Documented free-space recovery and tested warning threshold without losing rollback resources
 
 ### 22. Docker security hardening follow-up
 
@@ -663,16 +668,16 @@ The same 53 workstreams are detailed below, once each. **Completed** entries sum
 - **Dependencies:** Reliable existing weekly backup
 - **Completion criteria:** Decision documented, if adopted job verified
 
-### 52. Immich staged v3.4.2 deployment decision
+### 52. Immich v3.4.2 deployment
 
-- **Status / priority:** Blocked / On Hold / Medium
-- **Last verified:** 2026-11-29
-- **Evidence:** [maintenance/ubuntu-maintenance-2026-11-29.md](../maintenance/ubuntu-maintenance-2026-11-29.md)
-- **Current accomplishment:** v3.4.2 images preserved locally; deployment not established
-- **What's missing or ongoing:** Change window, backups, compatibility check
-- **Next action:** Verify deployed version and backups before deciding manual patch update
-- **Dependencies:** Working backup and version check
-- **Completion criteria:** Manual update explicitly approved and API version verified
+- **Status / priority:** Completed / Medium
+- **Last verified:** 2026-12-01
+- **Evidence:** [maintenance/ubuntu-docker-maintenance-2026-12-01.md](../maintenance/ubuntu-docker-maintenance-2026-12-01.md)
+- **Current accomplishment:** Manual v3.4.2 deployment from staged images completed under shared lock; API and all four health checks passed
+- **What's missing or ongoing:** Application-level smoke testing tracked separately, future upgrades still manually approved
+- **Next action:** Check representative photo workflow while retaining prior images
+- **Dependencies:** Backup verification and staged server/ML images
+- **Completion criteria:** Deployed version verified through API, all four Immich containers healthy
 
 ### 53. Portfolio evidence/screenshots
 
@@ -685,6 +690,60 @@ The same 53 workstreams are detailed below, once each. **Completed** entries sum
 - **Dependencies:** Safe redaction
 - **Completion criteria:** Linked sanitized proof supports documented results
 
+### 54. Ansible Docker application update checker
+
+- **Status / priority:** Completed / High
+- **Last verified:** 2026-12-01
+- **Evidence:** [automation/docker-application-update-checker.md](../automation/docker-application-update-checker.md)
+- **Current accomplishment:** Read-only application-group checker integrated into existing Ansible; five groups OK, unknown checks zero, staged detection verified
+- **What's missing or ongoing:** Registry outage/failure behavior separately untested
+- **Next action:** Record next checker run and inspect any UNKNOWN
+- **Dependencies:** Ansible, Docker and registries
+- **Completion criteria:** AVAILABLE→STAGED→OK observed with no automatic deployment
+
+### 55. Docker/containerd digest comparison fix
+
+- **Status / priority:** Completed / Medium
+- **Last verified:** 2026-12-01
+- **Evidence:** [troubleshooting/docker-containerd-image-digest-comparison.md](../troubleshooting/docker-containerd-image-digest-comparison.md)
+- **Current accomplishment:** Corrected false AVAILABLE classification via platform manifests, 26/11 layers, SHA-256 config and Healthcheck comparison
+- **What's missing or ongoing:** Failure paths tracked separately
+- **Next action:** Retain sanitized evidence of both image comparisons
+- **Dependencies:** OCI registry and local Docker metadata
+- **Completion criteria:** Both staged images correctly classified STAGED, then OK
+
+### 56. December 1 production maintenance
+
+- **Status / priority:** Completed / High
+- **Last verified:** 2026-12-01
+- **Evidence:** [maintenance/ubuntu-docker-maintenance-2026-12-01.md](../maintenance/ubuntu-docker-maintenance-2026-12-01.md)
+- **Current accomplishment:** Manually upgraded Immich/Uptime Kuma/Portainer/OpenGym/Pi-hole and jq libraries; nine containers running, eight healthy; API verified
+- **What's missing or ongoing:** UI checks and root storage issue separately tracked
+- **Next action:** Review maintenance report before next change window
+- **Dependencies:** Verified backups, rollback images
+- **Completion criteria:** Final Ansible ok=14 changed=0 failed=0 and APT/Docker updates zero
+
+### 57. Docker checker registry failure-path testing
+
+- **Status / priority:** Planned / High
+- **Last verified:** Not verified
+- **Evidence:** [automation/docker-application-update-checker.md](../automation/docker-application-update-checker.md)
+- **Current accomplishment:** Normal registry update detection and image-comparison path proved
+- **What's missing or ongoing:** No simulated registry outage, metadata mismatch, auth error or timeout results
+- **Next action:** Run isolated registry-offline test and confirm UNKNOWN without changes
+- **Dependencies:** Non-production test harness
+- **Completion criteria:** Controlled error paths show UNKNOWN and do not alter running containers
+
+### 58. Post-upgrade Uptime Kuma / Portainer functionality
+
+- **Status / priority:** Pending Verification / High
+- **Last verified:** 2026-12-01
+- **Evidence:** [maintenance/ubuntu-docker-maintenance-2026-12-01.md](../maintenance/ubuntu-docker-maintenance-2026-12-01.md)
+- **Current accomplishment:** Uptime Kuma Docker health passed and Portainer API worked after transient startup error
+- **What's missing or ongoing:** UIs, individual monitors, notifications and Portainer container management still need tests
+- **Next action:** Open both UIs and send one test notification, confirming monitor/Portainer functions
+- **Dependencies:** Trusted LAN and existing monitoring network
+- **Completion criteria:** UIs work, monitor settings persisted, notification delivered, Portainer manages Docker
 
 ## Four-phase priority roadmap
 
@@ -692,10 +751,10 @@ The same 53 workstreams are detailed below, once each. **Completed** entries sum
 
 **Start now; independent of NAS purchasing.**
 
-- **Immediate:** Verify latest scheduled full backup and DB replication, then draft and execute an isolated disaster-recovery restore with permission and safety controls.
-- **Next:** Prove backup-script failure recovery, close external-library re-indexing investigation, verify patch-image-preparation timer and its no-deploy guarantee.
+- **Immediate:** Test post-upgrade Uptime Kuma/Portainer UIs and notifications, investigate the **84% root storage alert**, and draft an isolated disaster-recovery restore. The November 29 weekly full backup and December 1 scheduled DB replication already have verified success evidence.
+- **Next:** Prove backup-script failure recovery, close external-library re-indexing investigation, verify the still-unobserved scheduled Wednesday patch-image-preparation timer and no-deploy guarantee; conduct registry failure-path tests for the new Ansible checker.
 - **Then:** Audit remaining Docker socket/capability and router exposure risks; implement actionable failed-job alerts; extend read-only Ansible travel checks.
-- **Routine:** Maintain Ubuntu, Docker, unattended security patching, Tailscale, Uptime Kuma, Pi-hole and root-disk capacity. Preserve staged image versions unless a manual change is approved.
+- **Routine:** Maintain Ubuntu, Docker, unattended security patching, Tailscale, Uptime Kuma, Pi-hole and root-disk capacity. Retain older rollback images until updated app functionality is verified; only remove individually confirmed obsolete images.
 
 **Parallel work:** Security read-only audits and Ansible playbook design can proceed while waiting for scheduled backup evidence. **Dependency:** Destructive test actions must use isolated expendable data, never production drives.
 
@@ -737,13 +796,14 @@ The same 53 workstreams are detailed below, once each. **Completed** entries sum
 | Nov 6 | TrueNAS SCALE installed on M720q; Nextcloud removed from active deployment |
 | Nov 10 | Immich v3.4.0 upgrade, backup checks, local security audit; Mac-only Homelable started |
 | Nov 11–13 | Unattended Ubuntu security patching, DB-replication and image-prep automation installed; controlled reboot and nine-container recovery |
-| Nov 29 | Targeted Docker cleanup, Docker/Ubuntu/kernel updates and Ansible post-reboot verification; Travel Check Checklist published |
+| Nov 29 | Targeted Docker cleanup, Docker/Ubuntu/kernel updates and Ansible post-reboot verification; Travel Check Checklist published; scheduled full Immich backup completed |
+| Dec 1 | New Docker image checker verified; five application groups manually upgraded including Immich v3.4.2; daily DB replication scheduled run succeeded; root usage rose to **84%** |
 
 See the repository [README](../README.md) and linked project files for full evidence, previous versions and incident narratives. These dates must **not** be overwritten by the date of this dashboard.
 
 ## Maintenance protocol for this page
 
-After a meaningful milestone:
+After a meaningful milestone (latest: **December 1, 2026**):
 1. Capture sanitized evidence (actual commands/log excerpts, screenshots only when safe).
 2. Change **only** the affected project's status once the completion criteria are met.
 3. Record the **actual verification date**, not simply the documentation-edit date.

@@ -140,6 +140,14 @@ No retention directory qualified during this inspection, so the **30-day automat
 
 **Policy decision:** Keep **30 days** in production. A possible **60-day** retention window remains **research only**; no change is authorized.
 
+## December 1, 2026 — Retained JPEG Recovery Test (9:57 PM PST)
+
+**Evidence:** A single retained original JPEG was recovered into an **isolated temporary directory**, without altering the photo source, existing retention directories or backup policy. The recovered image was **1440 × 1920**, occupied **744 KB on disk**, and its **SHA-256 matched the original**. All four production Immich containers remained healthy.
+
+This adds a **successful sample recovery gate** to the retention verification work (**7 of 8 gates satisfied**). The remaining gate is the *actual automatic* expiration of an eligible dated retention directory. The current storage inspection still shows **7,513 files / 7.0 GB** across **six** directories; no retention directory was eligible at the last read-only inspection. The next scheduled verification is **Sunday December 6 after 03:00 PST**. The November 1 directory should only expire if its actual top-level mtime satisfies `-mtime +30`.
+
+**Keep 30 days** in production. The proposed 60-day window remains research-only. This single JPEG recovery is separate from the [isolated Immich database + ten-photo application restore](../troubleshooting/immich-disaster-recovery-2026-12-01.md); neither demonstrates automatic retention expiration or full-library recovery.
+
 ## Testing and Verification
 
 I manually tested the workflow before relying on the schedule, and the first scheduled run also completed successfully.

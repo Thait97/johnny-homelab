@@ -98,6 +98,12 @@ Upstream DNS
 
 while other household devices can continue using their normal DNS path.
 
+## December 1, 2026 — Verified Pi-hole Update
+
+Pi-hole Docker image updated to **2026.11.0** (Core **v6.6**, Web **v6.6.1**, FTL **v6.9**). Existing persistent data and Compose configuration were preserved, a compressed backup was checked, and the previous image was retained for rollback. The Pi-hole container reported **healthy** and a DNS resolution test passed after the update.
+
+Follow-up: verify expected DNS filtering on selected clients. **Unbound and dedicated infrastructure hardware remain planned, not deployed.** See [maintenance record](../maintenance/ubuntu-docker-maintenance-2026-12-01.md).
+
 ## Future Direction
 
 The planned DNS architecture is:

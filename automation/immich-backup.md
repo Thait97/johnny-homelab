@@ -105,6 +105,16 @@ The existing Sunday 03:00 full backup was retained, including an initial online 
 
 The shared lock `/run/immich-weekly-backup.lock` now coordinates this job with [daily database replication](immich-database-replication.md) and the [Immich patch preparation workflow](immich-patch-preparation.md). The backup schedule and 30-day retention are unchanged.
 
+## November 29–December 1, 2026 — Scheduled Backup Evidence
+
+**November 29:** The Sunday **03:00** weekly backup completed successfully at **03:30:12** with the same **30-day deleted-file retention**.
+
+**December 1:** The new [daily PostgreSQL replication](immich-database-replication.md) had a verified scheduled run from **03:30:04 to 03:31:33**, copying and validating a new daily backup as well as verifying existing copies.
+
+Before manually upgrading Immich to v3.4.2, a fresh **117 MB compressed PostgreSQL recovery backup** was created and tested, and Compose configuration/environment files were preserved locally. The shared maintenance lock protected the update window. Related [December 1 maintenance evidence](../maintenance/ubuntu-docker-maintenance-2026-12-01.md) also records recovery backups of Uptime Kuma, Portainer, Pi-hole and OpenGym persistent data and the preserved rollback images.
+
+**Limitations:** File integrity and successful scheduled jobs still do not demonstrate a complete disaster-recovery restore. Do not publish raw backups, `.env` files or auth data.
+
 ## Testing and Verification
 
 I manually tested the workflow before relying on the schedule, and the first scheduled run also completed successfully.

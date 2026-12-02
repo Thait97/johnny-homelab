@@ -70,7 +70,7 @@ Several self-hosted applications run using Docker and Docker Compose.
 
 Current services include:
 
-- Immich **v3.4.1** (latest recorded November 13, 2026)
+- Immich **v3.4.2** (API verified December 1, 2026)
 - Uptime Kuma
 - Netdata
 - Portainer
@@ -270,6 +270,14 @@ failed=0
 ```
 
 For a health-check playbook, `changed=0` is desirable because it means the playbook inspected the system without modifying it.
+
+## December 1, 2026 — Application Upgrade, Update Checks and Root Capacity Alert
+
+Implemented a new read-only Docker registry image checker as part of Mac Ansible, with five monitored application groups and a **STAGED** state for downloaded but not deployed images. The final 14-task read-only Ansible run reported `changed=0 failed=0 unreachable=0`, and no APT/Docker application/unknown updates. [Checker](../automation/docker-application-update-checker.md) | [Digest incident](../troubleshooting/docker-containerd-image-digest-comparison.md).
+
+Manually updated Immich **v3.4.2**, Uptime Kuma **2.5.13**, Portainer CE **2.45.4**, OpenGym **1.4.5**, and Pi-hole Docker **2026.11.0**; PostgreSQL/Valkey remained unchanged. Nine containers running; eight healthy; Portainer API reachable without a Docker health check. Pi-hole DNS query test passed. [Maintenance record](../maintenance/ubuntu-docker-maintenance-2026-12-01.md).
+
+**Open:** Root volume at **84%** used / **8.4 GB** free after retaining previous Docker images. Application UIs, individual Uptime Kuma monitors and notification delivery have not yet been validated. November 29 weekly full backup and December 1 scheduled daily DB replication **succeeded**, but no full restore was performed.
 
 ## November 29, 2026 — Docker Cleanup and Kernel Recovery
 

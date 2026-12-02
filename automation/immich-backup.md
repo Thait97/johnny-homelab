@@ -115,6 +115,31 @@ Before manually upgrading Immich to v3.4.2, a fresh **117 MB compressed PostgreS
 
 **Limitations:** File integrity and successful scheduled jobs still do not demonstrate a complete disaster-recovery restore. Do not publish raw backups, `.env` files or auth data.
 
+## December 1, 2026 — 30-Day Deleted-File Retention Configuration Verification
+
+**Status: Configuration verified; automatic expiration not yet demonstrated.**
+
+The November 29 weekly backup completed successfully and systemd reported `Result=success` and `ExecMainStatus=0`. The independent backup drive was verified mounted.
+
+Read-only inspection of deleted-file retention storage identified:
+
+| Item | Observed |
+| --- | --- |
+| Files retained | **7,513** |
+| Retention storage size | **7.0 GB** |
+| Dated retention directories | **6** |
+| Directories currently eligible for expiration | **0** |
+| Cleanup policy | Top-level retention-directory **modification time**, using `-mtime +30` |
+| Individual photos' modification times | **Not used** as cleanup age criterion |
+
+No retention directory qualified during this inspection, so the **30-day automatic deletion behavior has not actually been observed**. No files were manually deleted and no configuration was changed.
+
+**Next scheduled checkpoint:** Sunday **December 6, 2026**, after the **03:00 Pacific** full backup. The working expectation is that the November 1 retention directory will expire while newer directories remain; the actual result depends on the directories' modification timestamps and `find`'s age-day rounding, so this is a **prediction, not proof**.
+
+**Completion gate:** Review the scheduled backup result (`Result=success`, `ExecMainStatus=0`), inspect retention directories to verify an old eligible directory was automatically removed while newer ones remained, confirm Immich containers recovered healthy, and record the before/after retention evidence. Do not manually delete files to manufacture a passing result.
+
+**Policy decision:** Keep **30 days** in production. A possible **60-day** retention window remains **research only**; no change is authorized.
+
 ## Testing and Verification
 
 I manually tested the workflow before relying on the schedule, and the first scheduled run also completed successfully.

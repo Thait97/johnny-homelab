@@ -149,6 +149,29 @@ The dashboard reported root usage **77%**, photo storage **35%**, backup storage
 
 See the [November 29 maintenance report](../maintenance/ubuntu-maintenance-2026-11-29.md) and the [Travel Check Checklist](../docs/travel-check-checklist.md).
 
+## December 1, 2026 — Docker Application Update Checker Added
+
+Extended, rather than replaced, the existing Mac-controlled Ansible playbook. Added `docker-update-check.py` for read-only Docker Hub/GHCR registry metadata inspection, architecture-specific image comparisons, staged versus deployed detection, and application-group counting separate from APT.
+
+The helper reports **OK**, **AVAILABLE**, **STAGED**, **UNKNOWN** and **PROTECTED**. Immich stable **patch-only** checks are restricted to the currently installed major/minor series. PostgreSQL and Valkey are intentionally excluded. No containers were automatically deployed.
+
+A documented [Docker digest comparison incident](../troubleshooting/docker-containerd-image-digest-comparison.md) was resolved by matching OCI manifests, validated SHA-256 configuration metadata, filesystem layers and full configurations (including health checks). See the [checker design](docker-application-update-checker.md).
+
+Final December 1 run around 9:25 PM PST:
+
+```text
+ok=14 changed=0 unreachable=0 failed=0
+skipped=0 rescued=0 ignored=0
+APT updates: 0
+Docker application updates: 0
+Unknown checks: 0
+5 monitored application groups: OK
+PostgreSQL / Valkey: PROTECTED
+Root disk: 84% used — ALERT
+```
+
+**Not yet verified:** simulated registry-outage/failure-path handling. **Travel readiness expansion remains separate and unimplemented**.
+
 ## Planned Improvement — Travel Readiness Report (Not Implemented)
 
 A proposed extension would summarize all five maintenance timers, latest weekly full-backup and daily DB-replication results, last Immich patch-image preparation, reboot-required status, all nine expected Docker containers (respecting Portainer's lack of a health check), root-storage warning thresholds, failed systemd units, and Tailscale.

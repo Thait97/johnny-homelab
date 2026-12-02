@@ -10,7 +10,7 @@ The main portfolio story is not simply that I installed self-hosted services. It
 
 **[Johnny's Homelab — Project Status & Roadmap](docs/PROJECT-STATUS.md)** is the central register of completed work, projects in progress, items awaiting verification, research directions and blocked dependencies. **Updated December 1, 2026:** 59 tracked workstreams, each with a priority, last evidence date, concrete next action and completion gate.
 
-**Start here before choosing the next project.** The **40 GiB online LVM root expansion** and **isolated representative Immich recovery** are now verified. Next: verify the scheduled Wednesday patch-preparation job, post-upgrade monitoring/notification delivery, and the December 6 automatic retention expiration. Hardware purchases remain on hold. Hardware research and purchases remain separate from production maintenance.
+**Start here before choosing the next project.** The **40 GiB online LVM root expansion** and **isolated representative Immich recovery** are now verified. Next: verify the scheduled Wednesday patch-preparation job, post-upgrade monitoring/notification delivery, and the December 6 automatic retention expiration. Hardware purchases remain on hold.
 
 ## December 1, 2026 — Storage Recovery, LVM Expansion and Immich Disaster-Recovery Test
 
@@ -35,9 +35,9 @@ The weekly backup's **30-day deleted-file retention configuration** was checked 
 - [Ansible Docker Application Update Checker](automation/docker-application-update-checker.md) — added **read-only** Docker Hub/GHCR application-group checks, platform-specific image comparisons and **OK / AVAILABLE / STAGED / UNKNOWN / PROTECTED** statuses to the existing playbook. PostgreSQL/Valkey remain protected.
 - [Docker/containerd digest comparison case study](troubleshooting/docker-containerd-image-digest-comparison.md) — corrected false AVAILABLE results for locally staged Immich v3.4.2 images using registry configuration SHA-256, platform metadata, 26/11 image layers and complete configuration/healthcheck comparisons.
 - [Production upgrades and backup validation](maintenance/ubuntu-docker-maintenance-2026-12-01.md) — manually upgraded Immich **v3.4.2**, Uptime Kuma **2.5.13**, Portainer CE **2.45.4**, OpenGym **1.4.5**, Pi-hole Docker **2026.11.0**, plus `jq`/`libjq1`. PostgreSQL/Valkey were **not upgraded**.
-- **Scheduled backup evidence:** November 29 weekly full Immich backup completed; December 1 daily PostgreSQL replication ran successfully and verified new backup copies. **No complete disaster-recovery restore test is claimed.**
+- **Scheduled backup evidence:** November 29 weekly full Immich backup and December 1 scheduled database replication succeeded. A **representative isolated recovery** was subsequently completed later December 1, but **full-library photos/video restoration remains untested**.
 - **Final Ansible:** `ok=14 changed=0 unreachable=0 failed=0`; APT 0 / Docker application updates 0 / unknown comparisons 0. Nine running containers; eight healthy; Portainer running and API reachable.
-- **Open:** root disk **84% used**, **8.4 GB available**. Updated application UIs, monitor and notification functionality still require verification; rollback images must not be indiscriminately pruned.
+- **Historical pre-expansion alert:** root reached **84% used / 8.4 GB available** immediately after upgrades. **Resolved later that night** by online LVM expansion; final root reading **49%**. Monitoring UIs/notification delivery remain open; rollback images were preserved.
 
 ## November 29, 2026 — Docker Cleanup, Kernel Maintenance and Travel Readiness
 
@@ -211,7 +211,7 @@ df -h
 
 because a mount-point directory existing does not prove the intended disk is actually mounted.
 
-The existing full-library Immich backup continues Sunday at 03:00 with 30-day deleted-file retention. A separate [daily database replication job](automation/immich-database-replication.md) runs at 03:30; its **December 1 scheduled execution** successfully replicated and verified a new PostgreSQL backup. The [November 10 pre-upgrade verification](automation/immich-backup-verification-2026-11-10.md) documented the successful November 8 scheduled job, matching database-backup SHA-256 hashes, backup-integrity and rsync checks, and a successful manual systemd run. A full disaster-recovery restore was **not** tested. Initial validation of the revised backup error-recovery behavior is incomplete. Longer retention, optional daily copy-only synchronization, and periodic restore testing are documented as **future improvements**, not current deployment.
+The existing full-library Immich backup continues Sunday at 03:00 with 30-day deleted-file retention. A separate [daily database replication job](automation/immich-database-replication.md) runs at 03:30; its **December 1 scheduled execution** successfully replicated and verified a new PostgreSQL backup. The [November 10 pre-upgrade verification](automation/immich-backup-verification-2026-11-10.md) documented the successful November 8 scheduled job, matching database-backup SHA-256 hashes, backup-integrity and rsync checks, and a successful manual systemd run. On December 1 an **isolated representative PostgreSQL plus ten-photo application-level recovery succeeded**; a **full-library restore, video recovery and boot SSD restoration remain untested**. Initial validation of the revised backup error-recovery behavior is incomplete. Longer retention, optional daily copy-only synchronization, and periodic restore testing are documented as **future improvements**, not current deployment.
 
 ## Troubleshooting Approach
 

@@ -10,9 +10,21 @@ The main portfolio story is not simply that I installed self-hosted services. It
 
 **[Johnny's Homelab — Project Status & Roadmap](docs/PROJECT-STATUS.md)** is the central register of completed work, projects in progress, items awaiting verification, research directions and blocked dependencies. **Updated December 1, 2026:** 59 tracked workstreams, each with a priority, last evidence date, concrete next action and completion gate.
 
-**Start here before choosing the next project.** First verify post-upgrade Uptime Kuma/Portainer functionality, address the **84% root-disk alert** safely, and plan an isolated disaster-recovery restore. Weekly and daily database scheduled backup runs have now been observed successfully. Hardware research and purchases remain separate from production maintenance.
+**Start here before choosing the next project.** The **40 GiB online LVM root expansion** and **isolated representative Immich recovery** are now verified. Next: verify the scheduled Wednesday patch-preparation job, post-upgrade monitoring/notification delivery, and the December 6 automatic retention expiration. Hardware purchases remain on hold. Hardware research and purchases remain separate from production maintenance.
+
+## December 1, 2026 — Storage Recovery, LVM Expansion and Immich Disaster-Recovery Test
+
+- [Online root LVM capacity expansion](maintenance/lvm-root-expansion-2026-12-01.md) — discovered unallocated VG space, approved a **40 GiB** online expansion, grew ext4 and LV without reboot or deleted Docker images. **84% → 48%** immediately after expansion; **49%** in the later final Ansible check, with about **47 GiB free** after expansion.
+- [Isolated Immich disaster-recovery case study](troubleshooting/immich-disaster-recovery-2026-12-01.md) — restored an **118 MiB** PostgreSQL backup (v3.4.1) into an isolated stack, verified **85 tables**, **8 extensions** and **20,733 database asset records**, physically recovered **10 original photos** and verified all **10** through authenticated Immich API retrieval with SHA-256 matching.
+- [Repeatable isolated recovery runbook](docs/immich-recovery-runbook.md) — includes strict no-production-mount gates, compatible image/database checks, test workflow and explicit limitations.
+- **Deleted-file retention sample:** independently recovered one retained **1440 × 1920** JPEG (**744 KB** disk usage), checksum matched source; **automatic 30-day directory expiration is still unverified** until the scheduled December 6 backup.
+- **Rollback preserved:** two stopped Portainer/Uptime Kuma rollback containers, their image IDs, five application rollback image tags and Immich Server/ML versions **v3.4.0–v3.4.2**.
+- **Final 10:40 PM PST read-only Ansible:** `ok=14 changed=0 unreachable=0 failed=0`; **root 49%** used, nine production containers running, all eight configured health checks passed, no failed systemd units, no available APT/Docker updates. This was a point-in-time verification, not live status.
+- **Scope boundary:** Representative application/database/photo recovery passed. A **full photo/video library, external library, complete boot SSD restore and second independent recovery exercise remain untested**.
 
 ## December 1, 2026 — Immich Retention Verification
+
+**Update at 9:57 PM PST:** Sample retained-photo restoration succeeded (one JPEG, 1440 × 1920, 744 KB; SHA-256 matched). Production Immich containers stayed healthy. This establishes **sample recoverability**, not scheduled retention expiration. See the [backup documentation](automation/immich-backup.md).
 
 The weekly backup's **30-day deleted-file retention configuration** was checked without altering any files. The independent backup disk was mounted and November 29 backup succeeded. Retention contained **7,513 files (7.0 GB)** across **six dated directories**. Cleanup uses **top-level directory modification times** and `find -mtime +30`; **no directories were old enough to expire** at the check.
 
@@ -167,7 +179,7 @@ After the targeted Docker cleanup and controlled kernel reboot, all **nine** con
 
 ## December 1, 2026 — Latest Application Verification and Storage Alert
 
-The new Ansible Docker application checker reported all five monitored application groups **OK**, with APT/Docker/UNKNOWN counts all **0**. **Portainer had no Docker health check** but was running and responded to an API test. Uptime Kuma's individual monitors, notifications, and both monitoring UIs still need manual validation. Root filesystem usage was **84% (8.4 GB free)** after retaining current and previous Docker images. Preserve rollback options until updated functionality has been verified.
+The new Ansible Docker application checker reported all five monitored application groups **OK**, with APT/Docker/UNKNOWN counts all **0**. **Portainer had no Docker health check** but was running and responded to an API test. Uptime Kuma's individual monitors, notifications, and both monitoring UIs still need manual validation. Root filesystem usage **was 84% (8.4 GB free) at the earlier post-upgrade check**. It was later resolved via approved **40 GiB online LVM expansion** (48% immediately after, 49% at 10:40 PM). Rollback images remained preserved; application UI/notification validation is still open.
 
 ## Monitoring Philosophy
 

@@ -8,9 +8,18 @@ The main portfolio story is not simply that I installed self-hosted services. It
 
 ## Project Dashboard
 
-**[Johnny's Homelab — Project Status & Roadmap](docs/PROJECT-STATUS.md)** is the central register of completed work, projects in progress, items awaiting verification, research directions and blocked dependencies. **Updated November 29, 2026:** 53 tracked workstreams, each with a priority, last evidence date, concrete next action and completion gate.
+**[Johnny's Homelab — Project Status & Roadmap](docs/PROJECT-STATUS.md)** is the central register of completed work, projects in progress, items awaiting verification, research directions and blocked dependencies. **Updated December 1, 2026:** 58 tracked workstreams, each with a priority, last evidence date, concrete next action and completion gate.
 
-**Start here before choosing the next project.** The first recommended work is validating backup recovery, checking actual scheduled backup/replication results, and adding safe read-only travel-readiness checks to Ansible. Hardware research and purchases remain separate from production maintenance.
+**Start here before choosing the next project.** First verify post-upgrade Uptime Kuma/Portainer functionality, address the **84% root-disk alert** safely, and plan an isolated disaster-recovery restore. Weekly and daily database scheduled backup runs have now been observed successfully. Hardware research and purchases remain separate from production maintenance. Hardware research and purchases remain separate from production maintenance.
+
+## December 1, 2026 — Docker Update Checker and Production Application Maintenance
+
+- [Ansible Docker Application Update Checker](automation/docker-application-update-checker.md) — added **read-only** Docker Hub/GHCR application-group checks, platform-specific image comparisons and **OK / AVAILABLE / STAGED / UNKNOWN / PROTECTED** statuses to the existing playbook. PostgreSQL/Valkey remain protected.
+- [Docker/containerd digest comparison case study](troubleshooting/docker-containerd-image-digest-comparison.md) — corrected false AVAILABLE results for locally staged Immich v3.4.2 images using registry configuration SHA-256, platform metadata, 26/11 image layers and complete configuration/healthcheck comparisons.
+- [Production upgrades and backup validation](maintenance/ubuntu-docker-maintenance-2026-12-01.md) — manually upgraded Immich **v3.4.2**, Uptime Kuma **2.5.13**, Portainer CE **2.45.4**, OpenGym **1.4.5**, Pi-hole Docker **2026.11.0**, plus `jq`/`libjq1`. PostgreSQL/Valkey were **not upgraded**.
+- **Scheduled backup evidence:** November 29 weekly full Immich backup completed; December 1 daily PostgreSQL replication ran successfully and verified new backup copies. **No complete disaster-recovery restore test is claimed.**
+- **Final Ansible:** `ok=14 changed=0 unreachable=0 failed=0`; APT 0 / Docker application updates 0 / unknown comparisons 0. Nine running containers; eight healthy; Portainer running and API reachable.
+- **Open:** root disk **84% used**, **8.4 GB available**. Updated application UIs, monitor and notification functionality still require verification; rollback images must not be indiscriminately pruned.
 
 ## November 29, 2026 — Docker Cleanup, Kernel Maintenance and Travel Readiness
 
@@ -103,7 +112,7 @@ The main portfolio story is not simply that I installed self-hosted services. It
 
 ## Current Services
 
-- **Immich v3.4.1** — self-hosted photo management (last confirmed version November 13; v3.4.2 images were staged, not deployed, during November 29 cleanup)
+- **Immich v3.4.2** — self-hosted photo management (API and four container health checks verified December 1)
 - **Uptime Kuma** — service availability monitoring
 - **Netdata** — system performance monitoring
 - **Portainer** — Docker management
@@ -123,7 +132,7 @@ The main portfolio story is not simply that I installed self-hosted services. It
 ## Current Automation
 
 - Daily Ubuntu unattended security updates (Ubuntu-approved origins, no automatic reboot)
-- Daily Immich database-backup replication at 03:30 (first scheduled run awaiting observation)
+- Daily Immich database-backup replication at 03:30 (**December 1 scheduled execution verified**)
 - Wednesday 04:00 Immich **patch-image preparation only**; application deployment remains manual (first scheduled run awaiting observation)
 - Read-only Ansible health checks
 - Weekly rsync-based Immich backup/synchronization with `systemd` scheduling and retention
@@ -149,6 +158,10 @@ A controlled Ubuntu reboot following a libc security update recovered all nine c
 ## November 29, 2026 — Latest Maintenance Verification
 
 After the targeted Docker cleanup and controlled kernel reboot, all **nine** containers were running, with **eight** reporting healthy and Portainer running without a defined health check. The five maintenance timers were enabled and active, and a read-only Ansible run returned `ok=12 changed=0 unreachable=0 failed=0`. See the [November 29 report](maintenance/ubuntu-maintenance-2026-11-29.md). No disaster-recovery restore test or new automated travel-readiness check is claimed.
+
+## December 1, 2026 — Latest Application Verification and Storage Alert
+
+The new Ansible Docker application checker reported all five monitored application groups **OK**, with APT/Docker/UNKNOWN counts all **0**. **Portainer had no Docker health check** but was running and responded to an API test. Uptime Kuma's individual monitors, notifications, and both monitoring UIs still need manual validation. Root filesystem usage was **84% (8.4 GB free)** after retaining current and previous Docker images. Preserve rollback options until updated functionality has been verified.
 
 ## Monitoring Philosophy
 
@@ -180,7 +193,7 @@ df -h
 
 because a mount-point directory existing does not prove the intended disk is actually mounted.
 
-The existing full-library Immich backup continues Sunday at 03:00 with 30-day deleted-file retention. A separate [daily database replication job](automation/immich-database-replication.md) is enabled for 03:30, with a successful manual test on November 13. The [November 10 pre-upgrade verification](automation/immich-backup-verification-2026-11-10.md) documented the successful November 8 scheduled job, matching database-backup SHA-256 hashes, backup-integrity and rsync checks, and a successful manual systemd run. A full disaster-recovery restore was **not** tested. Initial validation of the revised backup error-recovery behavior is incomplete. Longer retention, optional daily copy-only synchronization, and periodic restore testing are documented as **future improvements**, not current deployment.
+The existing full-library Immich backup continues Sunday at 03:00 with 30-day deleted-file retention. A separate [daily database replication job](automation/immich-database-replication.md) runs at 03:30; its **December 1 scheduled execution** successfully replicated and verified a new PostgreSQL backup. The [November 10 pre-upgrade verification](automation/immich-backup-verification-2026-11-10.md) documented the successful November 8 scheduled job, matching database-backup SHA-256 hashes, backup-integrity and rsync checks, and a successful manual systemd run. A full disaster-recovery restore was **not** tested. Initial validation of the revised backup error-recovery behavior is incomplete. Longer retention, optional daily copy-only synchronization, and periodic restore testing are documented as **future improvements**, not current deployment.
 
 ## Troubleshooting Approach
 

@@ -20,6 +20,16 @@ The main tools are:
 - Portainer
 - Cockpit
 
+## December 1, 2026 — Uptime Kuma and Portainer Updates
+
+- Uptime Kuma updated **2.5.5 → 2.5.13**, Docker health check passed.
+- Portainer CE updated **2.45.1 → 2.45.4**, running and responding to its API (no Docker health check configured).
+- Both remained **standalone Docker containers**, not Compose services. Existing data volumes, published ports, restart policies, bridge networking and shared monitoring network were preserved. Portainer's Docker socket mount was retained.
+- Previous containers were kept under rollback names with automatic restart disabled.
+- Portainer initially had a startup connection error; subsequent API response succeeded.
+
+**Still pending:** Open both web interfaces, verify existing Uptime Kuma monitors, test one notification, and confirm Portainer's interactive Docker management functions. Do not remove rollback resources until these checks pass. See [December 1 maintenance](../maintenance/ubuntu-docker-maintenance-2026-12-01.md).
+
 ## Monitoring Philosophy
 
 One of the most important lessons from operating the homelab is:

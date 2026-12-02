@@ -1,6 +1,6 @@
 # Immich PostgreSQL Backup Replication — November 11–13, 2026
 
-**Status:** Implemented, manually tested through systemd, and scheduled. **First unattended scheduled run after November 13 still to be observed.**
+**Status:** Implemented, tested through systemd, and **scheduled run verified December 1, 2026**. Ongoing checks and a full restore test remain open.
 
 ## Goal
 
@@ -58,6 +58,20 @@ PASS: Database replication completed
 - Daily at **03:30** Pacific local time.
 - `Type=oneshot`, root, required mount paths, 30-minute timeout, journal logging and persistent timer behavior.
 - Timer enabled and active after the controlled November 13 reboot.
+
+## December 1, 2026 — First Documented Successful Scheduled Execution
+
+The daily **03:30** timer was observed running unattended:
+
+```text
+Scheduled start: 03:30:04 PST
+Completed:      03:31:33 PST
+Outcome:        SUCCESS
+```
+
+The newly created December 1 PostgreSQL backup was replicated and verified on the backup drive; existing backup copies were also checked. This **closes the original first-scheduled-run verification milestone**. The workflow remains an ongoing scheduled operation rather than an end-to-end database restore.
+
+Next: Review a later day's scheduled logs periodically, and improve protection against reading a source file that has not completely finished being written.
 
 ## Limitations
 

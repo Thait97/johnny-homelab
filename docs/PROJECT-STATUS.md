@@ -11,23 +11,25 @@
 | Metric | Count |
 | --- | ---: |
 | **Total tracked projects/workstreams** | **59** |
-| Completed | 18 |
-| In Progress | 8 |
+| Completed | 20 |
+| In Progress | 7 |
 | Pending Verification | 6 |
-| Planned | 11 |
+| Planned | 10 |
 | Research | 12 |
 | Blocked / On Hold | 4 |
 | **Planned + Research combined** | **23** |
 
-Counts are derived solely from the 59 unique entries in the master dashboard. Completed implementations can still require routine maintenance; separate unfinished verification projects are tracked independently.
+Counts are derived solely from the 59 unique entries in the master dashboard. **Completion: 33.9% (20/59)**, calculated from actual Completed status entries, not estimated work effort. Completed implementations can still require routine maintenance; separate unfinished verification projects are tracked independently.
 
 ### Three recommended next projects
 
-1. **Post-upgrade application checks:** Inspect the Uptime Kuma and Portainer interfaces, monitors and notification delivery.
-2. **Root capacity remediation:** Investigate the **84% root disk usage and 8.4 GB free** without losing rollback images.
-3. **Disaster recovery:** Plan an isolated PostgreSQL and photo restore test; also inspect the unverified Wednesday patch-image-preparation journal.
+1. **Patch-image preparation — Project #7:** Verify Wednesday December 2 04:00 PST scheduled updater journal and no automatic deployment.
+2. **Monitoring — Project #58 and notifications #15:** Verify Uptime Kuma/Portainer UI, existing monitors and a real notification delivery.
+3. **Retention — Project #59:** Verify automatic expiration during the Sunday December 6 backup, preserving newer directories; keep 30 days unchanged.
 
-The November 29 weekly backup and December 1 *scheduled* daily database replication are verified. Hardware spending remains on hold.
+**Also open:** Expanded travel Ansible readiness (#20), Docker registry failure-path testing (#57), full-library/media/boot recovery beyond completed representative scope. Root capacity (#21) is **completed**.
+
+The November 29 full backup and December 1 scheduled DB replication, online root expansion, and isolated representative database/photo recovery are verified. **Final Ansible root reading 49%**, after recovery data was written; 48% immediately after expansion is retained as history. Automatic retention expiry is not verified. Hardware spending remains on hold.
 
 ## Status definitions
 
@@ -52,7 +54,7 @@ The November 29 weekly backup and December 1 *scheduled* daily database replicat
 | [Daily PostgreSQL backup replication](#daily-postgresql-backup-replication) | Completed | Critical | 2026-12-01 | Check December 2 scheduled replication and backup freshness |
 | [Immich patch-only image preparation](#immich-patch-only-image-preparation) | Pending Verification | High | 2026-12-01 | Inspect Wednesday patch-preparation journal for actual scheduled run; confirm no automated deployment |
 | [Immich 30-day retention expiration verification](#immich-30-day-retention-expiration-verification) | Pending Verification | High | 2026-12-01 | After Dec 6 03:00 backup, verify automatic expiry of eligible retention directory and preservation of newer directories |
-| [Immich full disaster-recovery restore](#immich-full-disaster-recovery-restore) | Planned | Critical | Not verified | Draft isolated test-restore plan for PostgreSQL and a photo subset |
+| [Immich full disaster-recovery restore](#immich-full-disaster-recovery-restore) | Completed | Critical | 2026-12-01 | Plan separate full-library/video and second independent recovery exercises; original representative recovery criterion is met |
 | [Immich backup failure-path hardening](#immich-backup-failure-path-hardening) | Pending Verification | High | 2026-11-13 | Review saved script changes and design safe failure-injection test |
 | [Immich external-library re-index investigation](#immich-external-library-re-index-investigation) | Pending Verification | High | 2026-11-03 | Compare documented deleted asset IDs to current DB records read-only |
 | [Burst Review automation](#burst-review-automation) | In Progress | Medium | 2026-11-03 | Run controlled review with kept-photo/album deduplication checks |
@@ -65,7 +67,7 @@ The November 29 weekly backup and December 1 *scheduled* daily database replicat
 | [Ansible health-check playbook](#ansible-health-check-playbook) | Completed | High | 2026-12-01 | Run again after next maintenance to confirm clean read-only reporting |
 | [Travel Check Checklist](#travel-check-checklist) | Completed | High | 2026-11-29 | Use checklist on next actual departure and note exceptions |
 | [Expanded Ansible travel readiness](#expanded-ansible-travel-readiness) | Planned | High | Not verified | Add a read-only check for all five timers to playbook branch |
-| [Root disk capacity monitoring](#root-disk-capacity-monitoring) | In Progress | High | 2026-12-01 | Run read-only Docker disk/image inventory; identify verified obsolete images |
+| [Root disk capacity monitoring](#root-disk-capacity-monitoring) | Completed | High | 2026-12-01 | Continue routine disk capacity monitoring; keep rollback images until app functionality verification |
 | [Docker security hardening follow-up](#docker-security-hardening-follow-up) | In Progress | High | 2026-11-10 | Inventory Docker socket mounts and added Linux capabilities |
 | [Docker network/firewall persistence](#docker-networkfirewall-persistence) | Completed | High | 2026-11-10 | Recheck IPv4/IPv6 DOCKER-USER rules after next Docker update |
 | [Mac Docker/Homelable standalone install](#mac-dockerhomelable-standalone-install) | Completed | Medium | 2026-11-10 | Open localhost UI on Mac before designing rack |
@@ -187,14 +189,14 @@ The same 59 workstreams are detailed below, once each. Each includes documentary
 
 ### 8. Immich full disaster-recovery restore
 
-- **Status / priority:** Planned / Critical
-- **Last verified:** Not verified
-- **Evidence:** [automation/immich-backup.md](../automation/immich-backup.md)
-- **Current accomplishment:** Backup verification exists, but no complete restore demonstrated
-- **What's missing or ongoing:** Isolated environment, restoration, metadata/photo verification
-- **Next action:** Draft isolated test-restore plan for PostgreSQL and a photo subset
-- **Dependencies:** Validated backup sources, spare test storage
-- **Completion criteria:** Database and representative assets restored without touching production
+- **Status / priority:** Completed / Critical — **original acceptance scope was representative database and original-photo recovery**, not an entire-library restoration.
+- **Last verified:** 2026-12-01, approximately 10:37 PM PST (recovery), 10:38 PM stopped (test stack), 10:40 PM final Ansible check.
+- **Evidence:** [troubleshooting/immich-disaster-recovery-2026-12-01.md](../troubleshooting/immich-disaster-recovery-2026-12-01.md) | [Recovery runbook](immich-recovery-runbook.md)
+- **Current accomplishment:** Restored December 1 02:00 **118 MiB** PostgreSQL v3.4.1 backup with SQL error handling to isolated PostgreSQL, **419 MB** restored DB, **85** public tables, **8** extensions and **20,733 database asset records** (13,807 images and 6,926 videos). Physically restored **10 original photos** (14,639,204 bytes) and verified **10/10 filesystem SHA-256** and **10/10 authenticated Immich API download SHA-256**. The isolated Immich v3.4.1 API and authenticated user worked. No production storage mounts or production DB credentials reused. Three test containers stopped; production Immich remained v3.4.2 and all four Immich containers healthy.
+- **What's missing or ongoing:** **Full-library photo/video restoration, external-library assets, entire boot SSD, recovery via host browser port 2284, exact DB/media point-in-time pairing, and second independent exercise remain untested.** These are future expansion of recovery coverage, not contradictions of this representative acceptance milestone.
+- **Next action:** Create a separate extended recovery coverage test plan for video files and mismatched database/media backup dates; keep original #8 closed at its documented scope.
+- **Dependencies:** Isolated test environment, compatible v3.4.1 images and validated backup copies; future expanded test needs additional scratch storage.
+- **Completion criteria:** Original criterion—**isolated PostgreSQL database + representative original media restored, checked and served through authenticated application API without touching production**—verified December 1. Do not claim all 20,733 physical media files recovered.
 
 ### 9. Immich backup failure-path hardening
 
@@ -330,14 +332,14 @@ The same 59 workstreams are detailed below, once each. Each includes documentary
 
 ### 21. Root disk capacity monitoring
 
-- **Status / priority:** In Progress / High
-- **Last verified:** 2026-12-01
-- **Evidence:** [maintenance/ubuntu-docker-maintenance-2026-12-01.md](../maintenance/ubuntu-docker-maintenance-2026-12-01.md)
-- **Current accomplishment:** December 1 root usage climbed from 77% to 84% (8.4 GB free); Ansible flagged ALERT
-- **What's missing or ongoing:** Safe reclaim after testing updated apps; current and rollback images occupy disk; avoid broad prune
-- **Next action:** Run read-only Docker disk/image inventory; identify verified obsolete images
-- **Dependencies:** Monitoring output
-- **Completion criteria:** Documented free-space recovery and tested warning threshold without losing rollback resources
+- **Status / priority:** Completed / High — **10/10 defined capacity-remediation gates satisfied**.
+- **Last verified:** 2026-12-01, 10:19 PM PST rollback verification; 10:40 PM final Ansible check.
+- **Evidence:** [maintenance/lvm-root-expansion-2026-12-01.md](../maintenance/lvm-root-expansion-2026-12-01.md)
+- **Current accomplishment:** Identified **54.37 GiB unallocated VG capacity** inside the existing SSD, checked SMART/ext4/drive mounts and backups, saved LVM metadata to independent backup, simulated the change and obtained approval. Expanded `ubuntu-lv` by **40 GiB** with `lvextend -r`: LV **54.37→94.37 GiB**, root utilization **84%→48%**, free space **8.4→47 GiB** with no reboot, container restart, image prune or new hardware. Portainer/Uptime Kuma stopped rollback containers, their image IDs, five rollback tags, and Immich v3.4.0/v3.4.1/v3.4.2 server/ML images preserved.
+- **What's missing or ongoing:** Routine capacity trending; **full boot SSD recovery untested** and separate from completed capacity project. The final **49%** root usage reading followed the isolated restore exercise and does not replace the original 48% post-extension snapshot.
+- **Next action:** Include root usage in the next read-only Ansible health check; preserve the now-protected Docker rollback inventory.
+- **Dependencies:** Existing `ubuntu-vg/ubuntu-lv` and ext4, valid drive mounts, metadata backup.
+- **Completion criteria:** Live online expansion successful; capacity warning resolved; existing services intact; rollback resources verified; final Ansible checks clean.
 
 ### 22. Docker security hardening follow-up
 
@@ -751,22 +753,22 @@ The same 59 workstreams are detailed below, once each. Each includes documentary
 - **Status / priority:** Pending Verification / High
 - **Last verified:** 2026-12-01
 - **Evidence:** [automation/immich-backup.md](../automation/immich-backup.md)
-- **Current accomplishment:** November 29 weekly backup completed with `Result=success` and `ExecMainStatus=0`; independent backup drive mounted; retention has 7,513 files / 7.0 GB in six dated directories. Confirmed the script expires **top-level directory mtime** using `-mtime +30`, not individual photo file mtimes. No directories were eligible during this check, and nothing was deleted.
-- **What's missing or ongoing:** A scheduled backup must actually expire an eligible directory while leaving newer retention directories intact; the December 6 prediction is not yet observed evidence.
+- **Current accomplishment:** **7/8 verification gates satisfied as of December 1, 9:57 PM PST.** November 29 weekly backup succeeded; independent backup drive mounted; 7,513 retained files / 7.0 GB across six dated directories, oldest November 1 and newest November 29. Cleanup uses **top-level directory modification time** and `-mtime +30`; no directory currently eligible. **One retained JPEG recovered to an isolated temporary directory**, 1440 × 1920, disk usage 744 KB, with matching source/recovery SHA-256. All four production Immich containers healthy; no source files or settings altered.
+- **What's missing or ongoing:** **Gate 8/8 still open:** observed scheduled automatic expiration of an actually eligible directory. No directory qualified during December 1 inspection; the December 6 result is a prediction, not evidence.
 - **Next action:** After the Sunday December 6 03:00 backup, inspect service/journal success and read-only retention directory inventory; compare November 1 directory's actual mtime and whether it was removed, and verify Immich container health.
 - **Dependencies:** Existing 30-day backup script and timer, correct independent backup mount, directory mtimes meeting `find -mtime +30` condition.
-- **Completion criteria:** Actual scheduled cleanup demonstrably deletes only eligible aged retention directories; newer directories preserved; backup service successful; Immich containers healthy. Retention remains 30 days.
+- **Completion criteria:** Actual December 6-or-later scheduled cleanup demonstrably removes only eligible aged top-level retention directories; newer directories remain; backup service successful; Immich healthy. Maintain current 30-day policy; 60 days research-only.
 
 ## Four-phase priority roadmap
 
 ### Phase 1 — Reliability and Protection
 
-- **Retention evidence gate:** On December 1, six directories (7,513 files, 7.0 GB) remained and none met `-mtime +30`. Inspect the December 6 scheduled run for actual automatic expiry, newer-directory preservation and container health; keep the policy at 30 days.
+- **Retention evidence gate:** On December 1, six directories (7,513 files, 7.0 GB) remained and none met `-mtime +30`. One retained JPEG was independently recovered and its SHA-256 matched. **7/8 gates passed**; inspect the December 6 scheduled run for automatic expiry, newer-directory preservation and container health. Keep 30 days.
 
 
 **Start now; independent of NAS purchasing.**
 
-- **Immediate:** Test post-upgrade Uptime Kuma/Portainer UIs and notifications, investigate the **84% root storage alert**, and draft an isolated disaster-recovery restore. The November 29 weekly full backup and December 1 scheduled DB replication already have verified success evidence.
+- **Immediate:** Verify Wednesday patch-image-preparation execution (#7), post-upgrade Uptime Kuma/Portainer UIs and notification delivery (#58/#15), and Sunday's automatic 30-day retention expiry (#59). **Root LVM capacity expansion (#21) and the original isolated representative disaster recovery gate (#8) passed on December 1.**
 - **Next:** Prove backup-script failure recovery, close external-library re-indexing investigation, verify the actual Sunday December 6 **30-day retention expiration** and the still-unobserved Wednesday patch-image-preparation timer and no-deploy guarantee; conduct registry failure-path tests for the new Ansible checker.
 - **Then:** Audit remaining Docker socket/capability and router exposure risks; implement actionable failed-job alerts; extend read-only Ansible travel checks.
 - **Routine:** Maintain Ubuntu, Docker, unattended security patching, Tailscale, Uptime Kuma, Pi-hole and root-disk capacity. Retain older rollback images until updated app functionality is verified; only remove individually confirmed obsolete images.
@@ -812,8 +814,10 @@ The same 59 workstreams are detailed below, once each. Each includes documentary
 | Nov 10 | Immich v3.4.0 upgrade, backup checks, local security audit; Mac-only Homelable started |
 | Nov 11–13 | Unattended Ubuntu security patching, DB-replication and image-prep automation installed; controlled reboot and nine-container recovery |
 | Nov 29 | Targeted Docker cleanup, Docker/Ubuntu/kernel updates and Ansible post-reboot verification; Travel Check Checklist published; scheduled full Immich backup completed |
-| Dec 1 | Retention configuration verified (7,513 retained files across six directories), but **no eligible expiry observed; next check Dec 6** |
-| Dec 1 | New Docker image checker verified; five application groups manually upgraded including Immich v3.4.2; daily DB replication scheduled run succeeded; root usage rose to **84%** |
+| Dec 1, 9:57 PM | Retention configuration confirmed (7,513 retained files, six directories); one JPEG sample restored with matching SHA-256, **7/8 gates passed**, automatic expiry still pending Dec 6 |
+| Dec 1, earlier | Docker checker and five application-group upgrades verified; scheduled DB replication succeeded; root use reached a **historical peak 84% before expansion** |
+| Dec 1, 10:19 PM | Root LV expanded by 40 GiB online, usage **84%→48%** without Docker deletions; rollback images/containers preserved |
+| Dec 1, 10:37–10:40 PM | Isolated Immich PostgreSQL database and **10 original photos** restored and authenticated API SHA-256 verified; test containers stopped; final Ansible root **49%** and nine production containers running |
 
 See the repository [README](../README.md) and linked project files for full evidence, previous versions and incident narratives. These dates must **not** be overwritten by the date of this dashboard.
 

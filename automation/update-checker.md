@@ -99,6 +99,17 @@ A script becomes much more useful when it has a repeatable schedule, logs, and s
 
 This existing script is still a **read-only update-awareness workflow**. A separate `unattended-upgrades` configuration now automatically installs eligible Ubuntu security updates from approved origins without automatically rebooting. Third-party infrastructure updates remain manually controlled. The November 13 logs verified a completed unattended `libc6`-related package batch. See [Ubuntu unattended security maintenance](../security/ubuntu-unattended-upgrades-2026-11-13.md).
 
+## December 1 — Separate Docker Application Update Awareness
+
+The existing read-only Ubuntu update checker continues to report APT/reboot information and must not be confused with automatic package installation. A **new, separate application-aware image checker** was integrated into the Mac's Ansible health playbook:
+
+- [Docker Application Update Checker](docker-application-update-checker.md).
+- Docker Hub/GHCR support, architecture-specific checks and **OK / AVAILABLE / STAGED / UNKNOWN / PROTECTED** results.
+- Final verification: **APT updates 0**, **Docker application updates 0**, **UNKNOWN checks 0**.
+- PostgreSQL and Valkey intentionally protected; actual application deployment remains manual.
+
+These are December 1 point-in-time results. Registry failure cases are not yet fully tested.
+
 ## Result
 
 The server has a repeatable update-awareness workflow that checks for maintenance needs and routes that status through monitoring and notifications without automatically modifying the host.

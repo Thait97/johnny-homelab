@@ -8,9 +8,15 @@ The main portfolio story is not simply that I installed self-hosted services. It
 
 ## Project Dashboard
 
-**[Johnny's Homelab — Project Status & Roadmap](docs/PROJECT-STATUS.md)** is the central register of completed work, projects in progress, items awaiting verification, research directions and blocked dependencies. **Updated December 1, 2026:** 58 tracked workstreams, each with a priority, last evidence date, concrete next action and completion gate.
+**[Johnny's Homelab — Project Status & Roadmap](docs/PROJECT-STATUS.md)** is the central register of completed work, projects in progress, items awaiting verification, research directions and blocked dependencies. **Updated December 1, 2026:** 59 tracked workstreams, each with a priority, last evidence date, concrete next action and completion gate.
 
-**Start here before choosing the next project.** First verify post-upgrade Uptime Kuma/Portainer functionality, address the **84% root-disk alert** safely, and plan an isolated disaster-recovery restore. Weekly and daily database scheduled backup runs have now been observed successfully. Hardware research and purchases remain separate from production maintenance. Hardware research and purchases remain separate from production maintenance.
+**Start here before choosing the next project.** First verify post-upgrade Uptime Kuma/Portainer functionality, address the **84% root-disk alert** safely, and plan an isolated disaster-recovery restore. Weekly and daily database scheduled backup runs have now been observed successfully. Hardware research and purchases remain separate from production maintenance.
+
+## December 1, 2026 — Immich Retention Verification
+
+The weekly backup's **30-day deleted-file retention configuration** was checked without altering any files. The independent backup disk was mounted and November 29 backup succeeded. Retention contained **7,513 files (7.0 GB)** across **six dated directories**. Cleanup uses **top-level directory modification times** and `find -mtime +30`; **no directories were old enough to expire** at the check.
+
+**Pending:** Observe the **December 6 scheduled 03:00 backup** and verify the expected November 1 directory expiration, preservation of newer directories, backup success and Immich health. This remains a prediction until confirmed. The **30-day policy stays unchanged**; a 60-day extension remains research only. See [Immich Backup Automation](automation/immich-backup.md) and the [Project Roadmap](docs/PROJECT-STATUS.md).
 
 ## December 1, 2026 — Docker Update Checker and Production Application Maintenance
 

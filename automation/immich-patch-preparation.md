@@ -60,6 +60,12 @@ These checks establish the safety logic and service invocation under test condit
 
 **Safeguard:** The timer prepares images only; the decision to deploy updates and migrate application data remains manual.
 
+## December 1, 2026 — Boundary Between Image Preparation and Deployment
+
+Previously staged Immich **v3.4.2** server and machine-learning images were **manually deployed** after verifying mounts, backups and a fresh PostgreSQL recovery archive. The local API confirmed v3.4.2 and all four Immich containers became healthy; PostgreSQL and Valkey were not upgraded.
+
+This confirms a **manual deployment** and prepared images, **not** a successful unattended Wednesday patch-preparation job. The `immich-patch-updater.timer` journal must still be examined for evidence of an actual scheduled image-download/verification execution. The updater must continue to prevent automatic application deployment.
+
 ## Future validation
 
 Observe the first real Wednesday execution, verify that the expected patch was selected, verify actual image download and checksum/version outcomes, inspect journal logs, and add failure/patch notifications. Review any skipped runs and image cache behavior.

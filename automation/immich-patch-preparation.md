@@ -66,6 +66,18 @@ Previously staged Immich **v3.4.2** server and machine-learning images were **ma
 
 This confirms a **manual deployment** and prepared images, **not** a successful unattended Wednesday patch-preparation job. The `immich-patch-updater.timer` journal must still be examined for evidence of an actual scheduled image-download/verification execution. The updater must continue to prevent automatic application deployment.
 
+## December 2, 2026 — Failed Scheduled Execution and Persistent Backup Timestamp Repair
+
+**Status: Pending Verification.** The Wednesday **04:00 PST scheduled updater failed** when the backup freshness checker could not read a weekly-backup completion time from systemd's execution timestamp fields. The **November 29 backup was successful**, but these fields were empty. The updater **correctly refused to bypass the backup prerequisite** and did not pull images or deploy Immich.
+
+A persistent weekly-backup completion timestamp was implemented; the known November 29 timestamp was reconciled. Original configuration backups and existing 30-day retention, locks, backup safety checks and schedules were preserved. Database and full-backup freshness checks passed.
+
+A **manual patch-detection dry run** then passed with **exit 0**, no newer eligible patch, no image download, no container modifications and production Immich still **v3.4.2**. Automatic deployment remained disabled. At **20:10 PST** the historical failed `immich-patch-updater.service` was the only failed systemd service.
+
+**Still open:** On **December 6 at 03:00 PST**, verify a genuinely scheduled weekly backup persists its completion timestamp; on **December 9 at 04:00 PST**, verify the scheduled patch job, distinguish successful no-update from actual image preparation and confirm no automatic deployment. A dry run does **not** qualify as scheduled-run success.
+
+See [incident/root-cause report](../troubleshooting/immich-patch-backup-timestamp-2026-12-02.md) and [maintenance notification integrations](immich-maintenance-notifications.md).
+
 ## Future validation
 
 Observe the first real Wednesday execution, verify that the expected patch was selected, verify actual image download and checksum/version outcomes, inspect journal logs, and add failure/patch notifications. Review any skipped runs and image cache behavior.

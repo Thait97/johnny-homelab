@@ -93,6 +93,19 @@ The later [isolated Immich representative recovery exercise](../troubleshooting/
 
 The final **10:40 PM** Ansible verification read root **49%** used, with nine production containers running, all eight configured health checks passing, no failed systemd units, and no APT/Docker/UNKNOWN updates. Both **48%** immediately after extension and **49%** after the recovery test are retained as separate chronological observations.
 
+## December 2, 2026 — Post-Upgrade UI and Notification Follow-Up
+
+The December 1 monitoring UI uncertainty was resolved on December 2:
+
+- Uptime Kuma **v2.5.13**: all five original monitors working; a manual iPhone notification received; automatic DOWN/UP notifications displayed on the Mac (apparently by iPhone mirroring, not direct iPhone receipt established).
+- Portainer CE **v2.45.4**: full UI, Docker environment, container controls, logs and stats verified.
+- Two stopped app rollback containers and three stopped recovery containers preserved.
+- No planned production outage incurred.
+
+This closes the existing **Project #58 post-upgrade functionality acceptance scope**, not the separate **Project #15 actual scheduled maintenance-heartbeat checks**.
+
+The [December 2 Ansible snapshot](../services/monitoring-stack.md#december-2-2026--post-upgrade-functional-verification) also recorded **one OpenGym Docker update AVAILABLE** and **one failed systemd service**, the historical December 2 patch updater. Do not reuse December 1's earlier zero-update/zero-failed-service values as December 2 status.
+
 ## Follow-ups / acceptance gates
 
 1. Verify Uptime Kuma UI, individual monitors and notification delivery; verify Portainer UI and Docker functionality.

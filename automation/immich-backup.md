@@ -148,6 +148,14 @@ This adds a **successful sample recovery gate** to the retention verification wo
 
 **Keep 30 days** in production. The proposed 60-day window remains research-only. This single JPEG recovery is separate from the [isolated Immich database + ten-photo application restore](../troubleshooting/immich-disaster-recovery-2026-12-01.md); neither demonstrates automatic retention expiration or full-library recovery.
 
+## December 2, 2026 — Persistent Completion Timestamp Repair
+
+The scheduled December 2 Immich patch preparation was blocked because systemd did not expose the **November 29 successfully completed full backup's** execution timestamps. Backup prerequisites were **not bypassed**.
+
+The backup completion time is now persisted through a separate recording mechanism, and the **known November 29 completion timestamp** was reconciled. The original configurations were backed up, while the existing full-backup script, drive checks, shared maintenance locking, Sunday **03:00 PST** schedule and **30-day deleted-file retention** were preserved.
+
+**Not yet proved:** On **December 6**, verify the scheduled weekly backup automatically writes a new persistent completion timestamp and sends its actual [maintenance Push-monitor heartbeat](immich-maintenance-notifications.md). Separately verify automatic retention expiration in Project #59; existing sample recovery does not establish expiration. The [December 2 incident write-up](../troubleshooting/immich-patch-backup-timestamp-2026-12-02.md) keeps the failure history.
+
 ## Testing and Verification
 
 I manually tested the workflow before relying on the schedule, and the first scheduled run also completed successfully.

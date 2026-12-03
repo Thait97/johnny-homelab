@@ -8,9 +8,17 @@ The main portfolio story is not simply that I installed self-hosted services. It
 
 ## Project Dashboard
 
-**[Johnny's Homelab — Project Status & Roadmap](docs/PROJECT-STATUS.md)** is the central register of completed work, projects in progress, items awaiting verification, research directions and blocked dependencies. **Updated December 1, 2026:** 59 tracked workstreams, each with a priority, last evidence date, concrete next action and completion gate.
+**[Johnny's Homelab — Project Status & Roadmap](docs/PROJECT-STATUS.md)** is the central register of completed work, projects in progress, items awaiting verification, research directions and blocked dependencies. **Updated December 2, 2026:** 59 tracked workstreams, each with a priority, last evidence date, concrete next action and completion gate.
 
-**Start here before choosing the next project.** The **40 GiB online LVM root expansion** and **isolated representative Immich recovery** are now verified. Next: verify the scheduled Wednesday patch-preparation job, post-upgrade monitoring/notification delivery, and the December 6 automatic retention expiration. Hardware purchases remain on hold.
+**Start here before choosing the next project.** The **40 GiB online LVM root expansion** and **isolated representative Immich recovery** are now verified. Next: verify the December 3/6/9 actual scheduled maintenance heartbeats, the December 6 backup timestamp/retention expiration, and the December 9 patch preparation run. Hardware purchases remain on hold.
+
+## December 2, 2026 — Monitoring, Maintenance Alerts and Backup-Timestamp Repair
+
+- [Patch-preparation timestamp failure case study](troubleshooting/immich-patch-backup-timestamp-2026-12-02.md) — the **December 2 scheduled job failed closed** because systemd omitted the previous weekly-backup completion timestamp. Persistent completion recording was installed, previous November 29 success reconciled, and a manual **no-update dry run passed**. Scheduled recovery remains **unverified**, with checks on December 6 and December 9.
+- [Uptime Kuma and Portainer verification](services/monitoring-stack.md#december-2-2026--post-upgrade-functional-verification) — **Uptime Kuma 2.5.13** five original monitors operational; controlled manual iPhone alert received; automatic DOWN/UP alerts appeared on Mac, apparently via iPhone mirroring. **Portainer CE 2.45.4** UI/container management, logs and stats verified. Existing rollback and isolated recovery containers preserved.
+- [Three Immich maintenance notification Push monitors](automation/immich-maintenance-notifications.md) — weekly backup, database replication and patch preparation use a reusable Python handler via systemd **OnSuccess/OnFailure**. Controlled UP/DOWN, recovery and error-isolation tests passed. **Real scheduled heartbeat verification is still pending** on December 3, 6 and 9.
+- **December 2, 8:06 PM PST Ansible:** `ok=14 changed=0 unreachable=0 failed=0`, **root 49%**, nine production containers running. **One Docker application update AVAILABLE (OpenGym)** and **one failed systemd service** (the recorded December 2 patch updater failure). Do **not** claim zero Docker updates or zero failed systemd units.
+- [Project Dashboard](docs/PROJECT-STATUS.md) preserves original project IDs and verification gates. No hardware purchases or production deployments were authorized by documentation.
 
 ## December 1, 2026 — Storage Recovery, LVM Expansion and Immich Disaster-Recovery Test
 

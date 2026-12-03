@@ -1,6 +1,6 @@
 # Johnny's Homelab — Project Status & Roadmap
 
-**Last updated:** December 1, 2026 (retention verification added)  
+**Last updated:** December 2, 2026 (Roadmap-verified handoff, 20:10 PST)  
 **Repository:** [Thait97/johnny-homelab](https://github.com/Thait97/johnny-homelab)  
 **Purpose:** Single source of truth for documented work, open tasks, blockers, and acceptance criteria.
 
@@ -11,21 +11,23 @@
 | Metric | Count |
 | --- | ---: |
 | **Total tracked projects/workstreams** | **59** |
-| Completed | 20 |
+| Completed | 21 |
 | In Progress | 7 |
 | Pending Verification | 6 |
-| Planned | 10 |
+| Planned | 9 |
 | Research | 12 |
 | Blocked / On Hold | 4 |
 | **Planned + Research combined** | **23** |
 
-Counts are derived solely from the 59 unique entries in the master dashboard. **Completion: 33.9% (20/59)**, calculated from actual Completed status entries, not estimated work effort. Completed implementations can still require routine maintenance; separate unfinished verification projects are tracked independently.
+Counts are derived solely from the 59 unique entries in the master dashboard. **Completion: 35.6% (21/59)**, calculated from actual Completed status entries, not estimated work effort. Completed implementations can still require routine maintenance; separate unfinished verification projects are tracked independently.
 
 ### Three recommended next projects
 
-1. **Patch-image preparation — Project #7:** Verify Wednesday December 2 04:00 PST scheduled updater journal and no automatic deployment.
-2. **Monitoring — Project #58 and notifications #15:** Verify Uptime Kuma/Portainer UI, existing monitors and a real notification delivery.
-3. **Retention — Project #59:** Verify automatic expiration during the Sunday December 6 backup, preserving newer directories; keep 30 days unchanged.
+1. **#15 — Genuine maintenance heartbeat:** Verify December 3 scheduled DB replication Push event; follow with December 6 backup and December 9 patch events.
+2. **#7 — Patch timestamp and scheduled recovery:** Verify December 6 persistent backup completion recording and December 9 scheduled patch-preparation execution. The December 2 scheduled run failed closed despite a subsequent successful manual dry run.
+3. **#59 — 30-day retention expiry:** After December 6 scheduled backup, verify actual age-eligible directory removal, newer-directory preservation and healthy Immich.
+
+**#58 completed December 2:** Original Uptime Kuma monitors and Portainer management verified. **#15 remains Pending Verification** for real scheduled maintenance notifications.
 
 **Also open:** Expanded travel Ansible readiness (#20), Docker registry failure-path testing (#57), full-library/media/boot recovery beyond completed representative scope. Root capacity (#21) is **completed**.
 
@@ -48,11 +50,11 @@ The November 29 full backup and December 1 scheduled DB replication, online root
 | --- | --- | --- | --- | --- |
 | [Ubuntu maintenance & controlled reboot](#ubuntu-maintenance-controlled-reboot) | Completed | Routine | 2026-11-29 | Review next APT/reboot advisory |
 | [Ubuntu unattended security patching](#ubuntu-unattended-security-patching) | Completed | High | 2026-11-13 | Review latest unattended-upgrades logs |
-| [Docker & Compose production infrastructure](#docker-compose-production-infrastructure) | Completed | High | 2026-12-01 | Inspect post-upgrade Uptime Kuma and Portainer UIs before retiring rollback images |
+| [Docker & Compose production infrastructure](#docker-compose-production-infrastructure) | Completed | High | 2026-12-02 | Monitor production and preserve rollback containers until explicitly retired |
 | [Immich photo-management service](#immich-photo-management-service) | Completed | Critical | 2026-12-01 | Test representative photo browsing/upload workflow after v3.4.2 |
 | [Immich full-library weekly backup](#immich-full-library-weekly-backup) | Completed | Critical | 2026-11-29 | Inspect December 6 weekly backup log after scheduled run |
 | [Daily PostgreSQL backup replication](#daily-postgresql-backup-replication) | Completed | Critical | 2026-12-01 | Check December 2 scheduled replication and backup freshness |
-| [Immich patch-only image preparation](#immich-patch-only-image-preparation) | Pending Verification | High | 2026-12-01 | Inspect Wednesday patch-preparation journal for actual scheduled run; confirm no automated deployment |
+| [Immich patch-only image preparation](#immich-patch-only-image-preparation) | Pending Verification | High | 2026-12-02 | Check Dec 6 persistent backup timestamp and Dec 9 real scheduled updater; manual dry run does not close failure |
 | [Immich 30-day retention expiration verification](#immich-30-day-retention-expiration-verification) | Pending Verification | High | 2026-12-01 | After Dec 6 03:00 backup, verify automatic expiry of eligible retention directory and preservation of newer directories |
 | [Immich full disaster-recovery restore](#immich-full-disaster-recovery-restore) | Completed | Critical | 2026-12-01 | Plan separate full-library/video and second independent recovery exercises; original representative recovery criterion is met |
 | [Immich backup failure-path hardening](#immich-backup-failure-path-hardening) | Pending Verification | High | 2026-11-13 | Review saved script changes and design safe failure-injection test |
@@ -60,8 +62,8 @@ The November 29 full backup and December 1 scheduled DB replication, online root
 | [Burst Review automation](#burst-review-automation) | In Progress | Medium | 2026-11-03 | Run controlled review with kept-photo/album deduplication checks |
 | [Screenshot Review automation](#screenshot-review-automation) | Pending Verification | Medium | 2026-11-03 | Inspect timer and perform single non-destructive album sync test |
 | [Network watchdog](#network-watchdog) | In Progress | Medium | Not verified | Locate actual script/units; test interface→gateway→internet→Tailscale read-only |
-| [Uptime Kuma monitoring and alerts](#uptime-kuma-monitoring-and-alerts) | Completed | High | 2026-12-01 | Check individual monitors and test a notification from the Uptime Kuma UI |
-| [Backup/patch failure notifications](#backuppatch-failure-notifications) | Planned | High | Not verified | Define ntfy/Uptime Kuma alert conditions for failed maintenance jobs |
+| [Uptime Kuma monitoring and alerts](#uptime-kuma-monitoring-and-alerts) | Completed | High | 2026-12-02 | Continue periodic monitor and alert tests; track maintenance heartbeats in #15 |
+| [Backup/patch failure notifications](#backuppatch-failure-notifications) | Pending Verification | High | 2026-12-02 | Verify genuine Dec 3/6/9 job Push heartbeats and remove temporary test resources |
 | [Pi-hole DNS and network infrastructure](#pi-hole-dns-and-network-infrastructure) | Completed | High | 2026-12-01 | Confirm selected clients still use correct Pi-hole filtering |
 | [Tailscale and SSH remote access](#tailscale-and-ssh-remote-access) | Completed | High | 2026-11-29 | Test Tailscale SSH from outside home Wi-Fi before travel |
 | [Ansible health-check playbook](#ansible-health-check-playbook) | Completed | High | 2026-12-01 | Run again after next maintenance to confirm clean read-only reporting |
@@ -104,7 +106,7 @@ The November 29 full backup and December 1 scheduled DB replication, online root
 | [Docker/containerd digest comparison fix](#dockercontainerd-digest-comparison-fix) | Completed | Medium | 2026-12-01 | Retain sanitized evidence of both image comparisons |
 | [December 1 production maintenance](#december-1-production-maintenance) | Completed | High | 2026-12-01 | Review maintenance report before next change window |
 | [Docker checker registry failure-path testing](#docker-checker-registry-failure-path-testing) | Planned | High | Not verified | Run isolated registry-offline test and confirm UNKNOWN without changes |
-| [Post-upgrade Uptime Kuma / Portainer functionality](#post-upgrade-uptime-kuma-portainer-functionality) | Pending Verification | High | 2026-12-01 | Open both UIs and send one test notification, confirming monitor/Portainer functions |
+| [Post-upgrade Uptime Kuma / Portainer functionality](#post-upgrade-uptime-kuma-portainer-functionality) | Completed | High | 2026-12-02 | Continue routine UI/monitor checks; actual scheduled maintenance notifications tracked in #15 |
 
 ## Project details — accomplishments, remaining work and completion gates
 
@@ -135,13 +137,13 @@ The same 59 workstreams are detailed below, once each. Each includes documentary
 ### 3. Docker & Compose production infrastructure
 
 - **Status / priority:** Completed / High
-- **Last verified:** 2026-12-01
-- **Evidence:** [maintenance/ubuntu-docker-maintenance-2026-12-01.md](../maintenance/ubuntu-docker-maintenance-2026-12-01.md)
-- **Current accomplishment:** Nine containers running after December 1 production upgrades; eight healthy; Portainer running and API reachable
-- **What's missing or ongoing:** Ongoing routine checks; Portainer has no Docker health check
-- **Next action:** Inspect post-upgrade Uptime Kuma and Portainer UIs before retiring rollback images
-- **Dependencies:** Host networking and storage
-- **Completion criteria:** Expected nine running, eight healthy, Portainer reachable
+- **Last verified:** 2026-12-02
+- **Evidence:** [services/monitoring-stack.md](../services/monitoring-stack.md) | [December 1 maintenance](../maintenance/ubuntu-docker-maintenance-2026-12-01.md)
+- **Current accomplishment:** Nine production containers running at the 20:06 December 2 check, and Uptime Kuma/Portainer user-facing management functionality verified. Portainer CE v2.45.4 interactive Docker logs/stats and container control worked; two stopped rollback containers and three isolated recovery containers retained.
+- **What's missing or ongoing:** Ongoing routine container/host checks; Portainer has no configured Docker health check. One **OpenGym application update AVAILABLE** at the Dec 2 Ansible snapshot, and one failed systemd service associated with the known patch-updater incident.
+- **Next action:** Continue non-destructive monitoring; separately evaluate the available OpenGym update in a future maintenance window.
+- **Dependencies:** Host, Docker service, networking and storage.
+- **Completion criteria:** Production nine-container infrastructure and interactive management proven; remaining update/patch timer tracked separately.
 
 ### 4. Immich photo-management service
 
@@ -179,13 +181,13 @@ The same 59 workstreams are detailed below, once each. Each includes documentary
 ### 7. Immich patch-only image preparation
 
 - **Status / priority:** Pending Verification / High
-- **Last verified:** 2026-12-01
-- **Evidence:** [automation/immich-patch-preparation.md](../automation/immich-patch-preparation.md)
-- **Current accomplishment:** Updater simulation passed; v3.4.2 images staged then manually deployed; no proof that Wednesday timer performed actual preparation
-- **What's missing or ongoing:** Demonstrate a real scheduled verified preparation by this timer, not merely image presence
-- **Next action:** Inspect Wednesday patch-preparation journal for actual scheduled run; confirm no automated deployment
-- **Dependencies:** Tinyproxy, Docker, backups, GHCR
-- **Completion criteria:** Actual scheduled task succeeds without container deployment
+- **Last verified:** 2026-12-02
+- **Evidence:** [automation/immich-patch-preparation.md](../automation/immich-patch-preparation.md) | [December 2 timestamp failure](../troubleshooting/immich-patch-backup-timestamp-2026-12-02.md)
+- **Current accomplishment:** December 2 04:00 scheduled run failed because systemd weekly-backup completion timestamp fields were empty, despite successful November 29 backup. The prerequisite **failed closed**. Persistent backup completion recording was implemented and the verified November 29 timestamp reconciled. A **manual no-update detection dry run passed (exit 0)** with no download, no deployment; production Immich remained v3.4.2. The historical failed systemd service was still visible at 20:10 PST.
+- **What's missing or ongoing:** Genuine scheduled recording of completion time and successful **scheduled** updater execution not yet observed; a dry run cannot prove either.
+- **Next action:** Verify December 6 03:00 backup writes its persistent completion timestamp, then inspect the December 9 04:00 scheduled updater service and journal.
+- **Dependencies:** Backup safety checks, new persistent completion record, scheduled weekly backup, Docker/Tinyproxy/registry access.
+- **Completion criteria:** Dec 6 actual scheduled timestamp persisted and Dec 9 scheduled updater executes normally without bypassing checks or deploying Immich; distinguish successful no-update from a proven image pull.
 
 ### 8. Immich full disaster-recovery restore
 
@@ -256,24 +258,24 @@ The same 59 workstreams are detailed below, once each. Each includes documentary
 ### 14. Uptime Kuma monitoring and alerts
 
 - **Status / priority:** Completed / High
-- **Last verified:** 2026-12-01
-- **Evidence:** [maintenance/ubuntu-docker-maintenance-2026-12-01.md](../maintenance/ubuntu-docker-maintenance-2026-12-01.md)
-- **Current accomplishment:** Uptime Kuma upgraded 2.5.5 to 2.5.13; Docker health check passed; UI/monitors/notifications unverified after update
-- **What's missing or ongoing:** Ongoing alert coverage and response testing
-- **Next action:** Check individual monitors and test a notification from the Uptime Kuma UI
-- **Dependencies:** Network and monitored services
-- **Completion criteria:** Alert reaches receiver for a controlled outage
+- **Last verified:** 2026-12-02
+- **Evidence:** [services/monitoring-stack.md](../services/monitoring-stack.md)
+- **Current accomplishment:** Five original monitors operational on Uptime Kuma v2.5.13; manual iPhone notification delivered and controlled automatic DOWN/UP notifications appeared on Mac (likely via iPhone mirroring). No direct automatic iPhone receipt claimed.
+- **What's missing or ongoing:** Routine monitor/alert review; new maintenance Push monitors have separate project #15 scheduled validation.
+- **Next action:** Periodically test an existing monitor alert without causing a production outage.
+- **Dependencies:** Uptime Kuma and reachable monitor targets.
+- **Completion criteria:** Original monitors and controlled alert flow verified December 2.
 
 ### 15. Backup/patch failure notifications
 
-- **Status / priority:** Planned / High
-- **Last verified:** Not verified
-- **Evidence:** [automation/immich-patch-preparation.md](../automation/immich-patch-preparation.md)
-- **Current accomplishment:** Desired but not verified deployed for new jobs
-- **What's missing or ongoing:** Choose reliable trigger, integrate and test
-- **Next action:** Define ntfy/Uptime Kuma alert conditions for failed maintenance jobs
-- **Dependencies:** Systemd timer/job outputs
-- **Completion criteria:** Controlled failure produces clear actionable notification
+- **Status / priority:** Pending Verification / High
+- **Last verified:** 2026-12-02 (implementation and controlled tests only)
+- **Evidence:** [automation/immich-maintenance-notifications.md](../automation/immich-maintenance-notifications.md)
+- **Current accomplishment:** Three dedicated Uptime Kuma Push monitors for full backup, daily DB replication and patch preparation deployed. Reusable Python handler connected using systemd **OnSuccess/OnFailure**, with root-only Push URL configuration. Controlled successful-job, failed-job, DOWN, UP recovery, repeated DOWN and unreachable-endpoint error-isolation tests passed without affecting production.
+- **What's missing or ongoing:** Actual scheduled-service heartbeats have **not** yet been observed; temporary maintenance test resources require cleanup verification. An accidental manual weekly-backup heartbeat is **not proof** of a scheduled backup signal. Uptime Kuma is on the monitored host; independent host-down alert fallback not deployed.
+- **Next action:** Correlate genuine Dec 3 03:30 DB replication, Dec 6 03:00 full backup and Dec 9 04:00 patch preparation service results with respective Push monitor events, then verify removal of temporary test resources.
+- **Dependencies:** Actual scheduled systemd jobs, handler and private root-only configuration, Uptime Kuma monitor availability.
+- **Completion criteria:** All three genuine scheduled job heartbeats accurately reflect outcomes, DOWN/UP recovery functions, notification failures do not alter maintenance services, temporary test resources removed.
 
 ### 16. Pi-hole DNS and network infrastructure
 
@@ -739,14 +741,14 @@ The same 59 workstreams are detailed below, once each. Each includes documentary
 
 ### 58. Post-upgrade Uptime Kuma / Portainer functionality
 
-- **Status / priority:** Pending Verification / High
-- **Last verified:** 2026-12-01
-- **Evidence:** [maintenance/ubuntu-docker-maintenance-2026-12-01.md](../maintenance/ubuntu-docker-maintenance-2026-12-01.md)
-- **Current accomplishment:** Uptime Kuma Docker health passed and Portainer API worked after transient startup error
-- **What's missing or ongoing:** UIs, individual monitors, notifications and Portainer container management still need tests
-- **Next action:** Open both UIs and send one test notification, confirming monitor/Portainer functions
-- **Dependencies:** Trusted LAN and existing monitoring network
-- **Completion criteria:** UIs work, monitor settings persisted, notification delivered, Portainer manages Docker
+- **Status / priority:** Completed / High
+- **Last verified:** 2026-12-02
+- **Evidence:** [services/monitoring-stack.md](../services/monitoring-stack.md) | [December 1 upgrade follow-up](../maintenance/ubuntu-docker-maintenance-2026-12-01.md)
+- **Current accomplishment:** Uptime Kuma **v2.5.13** original five monitors operational; one manually triggered notification received on iPhone. Automatic DOWN/UP notifications appeared on Mac, **apparently through iPhone mirroring** (direct automatic iPhone receipt not independently established). Temporary notification-test monitor removed and history preserved. Portainer CE **v2.45.4** UI, Docker environment, container management, logs, stats and details verified. Two stopped rollback containers and three isolated recovery containers preserved.
+- **What's missing or ongoing:** Routine monitoring continues. Scheduled maintenance Push monitor verification is **separate Project #15**, not a failure of #58.
+- **Next action:** Maintain occasional monitor/notification functional tests; preserve rollback resources until explicitly approved for retirement.
+- **Dependencies:** Docker monitoring network, existing application data volumes and trusted access.
+- **Completion criteria:** Both upgraded UIs functional; original monitor configuration works; controlled notification delivery and Portainer Docker actions verified December 2.
 
 ### 59. Immich 30-day retention expiration verification
 
@@ -768,9 +770,9 @@ The same 59 workstreams are detailed below, once each. Each includes documentary
 
 **Start now; independent of NAS purchasing.**
 
-- **Immediate:** Verify Wednesday patch-image-preparation execution (#7), post-upgrade Uptime Kuma/Portainer UIs and notification delivery (#58/#15), and Sunday's automatic 30-day retention expiry (#59). **Root LVM capacity expansion (#21) and the original isolated representative disaster recovery gate (#8) passed on December 1.**
+- **Immediate:** Observe **Dec 3 DB Push heartbeat (#15)**, **Dec 6 weekly completion timestamp and backup Push (#7/#15)**, and **Dec 6 retention cleanup (#59)**; on **Dec 9** verify updater and patch Push heartbeat (#7/#15). Project **#58 completed December 2**; #8 and #21 completed December 1.
 - **Next:** Prove backup-script failure recovery, close external-library re-indexing investigation, verify the actual Sunday December 6 **30-day retention expiration** and the still-unobserved Wednesday patch-image-preparation timer and no-deploy guarantee; conduct registry failure-path tests for the new Ansible checker.
-- **Then:** Audit remaining Docker socket/capability and router exposure risks; implement actionable failed-job alerts; extend read-only Ansible travel checks.
+- **Then:** Audit Docker socket/capability and router exposure risks; validate actual maintenance heartbeats (controlled alert tests already passed), expand read-only Ansible travel checks and test Docker registry failure paths.
 - **Routine:** Maintain Ubuntu, Docker, unattended security patching, Tailscale, Uptime Kuma, Pi-hole and root-disk capacity. Retain older rollback images until updated app functionality is verified; only remove individually confirmed obsolete images.
 
 **Parallel work:** Security read-only audits and Ansible playbook design can proceed while waiting for scheduled backup evidence. **Dependency:** Destructive test actions must use isolated expendable data, never production drives.
@@ -805,6 +807,17 @@ The same 59 workstreams are detailed below, once each. Each includes documentary
 - Keep AI/RTX 3090 workstation explicitly optional and power/cooling/budget-gated.
 - Only attempt media/Immich migration after tested NAS shares, complete independent backups, documented rollback and verified restore.
 
+## Upcoming scheduled verification gates (Pacific Standard Time)
+
+| Date (2026) | Time | Project | Evidence required |
+| --- | --- | --- | --- |
+| December 3 | 03:30 | #15 | Genuine DB-replication job result and matching Push heartbeat |
+| December 6 | 03:00 | #7 / #15 | Actual weekly-backup persistent completion timestamp and genuine Push heartbeat |
+| December 6 | After 03:00 | #59 | Actual 30-day retention expiration, newer directory preservation and healthy Immich |
+| December 9 | 04:00 | #7 / #15 | Actual scheduled patch-updater outcome and genuine Push heartbeat; distinguish no-update from image pull |
+
+**December 2 observed state (20:06 PST):** Ansible `ok=14 changed=0 unreachable=0 failed=0`; root **49%**, photo **35%**, backup **12%**, nine production containers running, Tailscale OK, **APT updates 0**, **Docker app updates 1 (OpenGym AVAILABLE)**, **UNKNOWN 0**, and **failed systemd units 1** (the historical patch updater failure). Do not conflate zero failed Ansible tasks with zero failed systemd units. These were point-in-time results.
+
 ## Milestone history kept in original documents
 
 | Date | Verified historical milestone |
@@ -818,6 +831,8 @@ The same 59 workstreams are detailed below, once each. Each includes documentary
 | Dec 1, earlier | Docker checker and five application-group upgrades verified; scheduled DB replication succeeded; root use reached a **historical peak 84% before expansion** |
 | Dec 1, 10:19 PM | Root LV expanded by 40 GiB online, usage **84%→48%** without Docker deletions; rollback images/containers preserved |
 | Dec 1, 10:37–10:40 PM | Isolated Immich PostgreSQL database and **10 original photos** restored and authenticated API SHA-256 verified; test containers stopped; final Ansible root **49%** and nine production containers running |
+| Dec 2, 04:00 AM | Scheduled patch updater **failed closed** because systemd lacked prior backup completion timestamp; preserved incident evidence |
+| Dec 2, evening | Implemented persistent timestamp recording; manual updater dry run exit 0 (no eligible patch, no deployment); Uptime Kuma five original monitors, manual iPhone notification, Mac-observed DOWN/UP events and Portainer functions verified; three maintenance Push monitors controlled-tested, scheduled run proof pending |
 
 See the repository [README](../README.md) and linked project files for full evidence, previous versions and incident narratives. These dates must **not** be overwritten by the date of this dashboard.
 

@@ -1,6 +1,6 @@
 # Johnny's Homelab — Project Status & Roadmap
 
-**Last updated:** December 2, 2026 (Roadmap-verified handoff, 20:10 PST)  
+**Last updated:** December 3, 2026 (portfolio source-publication project added)  
 **Repository:** [Thait97/johnny-homelab](https://github.com/Thait97/johnny-homelab)  
 **Purpose:** Single source of truth for documented work, open tasks, blockers, and acceptance criteria.
 
@@ -10,16 +10,16 @@
 
 | Metric | Count |
 | --- | ---: |
-| **Total tracked projects/workstreams** | **59** |
+| **Total tracked projects/workstreams** | **60** |
 | Completed | 21 |
 | In Progress | 7 |
 | Pending Verification | 6 |
-| Planned | 9 |
+| Planned | 10 |
 | Research | 12 |
 | Blocked / On Hold | 4 |
-| **Planned + Research combined** | **23** |
+| **Planned + Research combined** | **22** |
 
-Counts are derived solely from the 59 unique entries in the master dashboard. **Completion: 35.6% (21/59)**, calculated from actual Completed status entries, not estimated work effort. Completed implementations can still require routine maintenance; separate unfinished verification projects are tracked independently.
+Counts are derived solely from the 60 unique entries in the master dashboard. **Completion: 35.0% (21/60)**, calculated from actual Completed status entries, not estimated work effort. Completed implementations can still require routine maintenance; separate unfinished verification projects are tracked independently.
 
 ### Three recommended next projects
 
@@ -107,10 +107,11 @@ The November 29 full backup and December 1 scheduled DB replication, online root
 | [December 1 production maintenance](#december-1-production-maintenance) | Completed | High | 2026-12-01 | Review maintenance report before next change window |
 | [Docker checker registry failure-path testing](#docker-checker-registry-failure-path-testing) | Planned | High | Not verified | Run isolated registry-offline test and confirm UNKNOWN without changes |
 | [Post-upgrade Uptime Kuma / Portainer functionality](#post-upgrade-uptime-kuma-portainer-functionality) | Completed | High | 2026-12-02 | Continue routine UI/monitor checks; actual scheduled maintenance notifications tracked in #15 |
+| [Publish sanitized Ansible and Python source code](#publish-sanitized-ansible-and-python-source-code) | Planned | High | Not verified | Inspect original playbook and Python helper read-only; prepare sanitized copies for review |
 
 ## Project details — accomplishments, remaining work and completion gates
 
-The same 59 workstreams are detailed below, once each. Each includes documentary evidence, a specific next action, dependencies and completion criteria.
+The same 60 workstreams are detailed below, once each. Each includes documentary evidence, a specific next action, dependencies and completion criteria.
 
 ### 1. Ubuntu maintenance & controlled reboot
 
@@ -761,6 +762,32 @@ The same 59 workstreams are detailed below, once each. Each includes documentary
 - **Dependencies:** Existing 30-day backup script and timer, correct independent backup mount, directory mtimes meeting `find -mtime +30` condition.
 - **Completion criteria:** Actual December 6-or-later scheduled cleanup demonstrably removes only eligible aged top-level retention directories; newer directories remain; backup service successful; Immich healthy. Maintain current 30-day policy; 60 days research-only.
 
+### 60. Publish sanitized Ansible and Python source code
+
+- **Status / priority:** Planned / High
+- **Category:** GitHub portfolio / automation
+- **Registered:** 2026-12-03
+- **Start date / completion date:** Unknown / Not completed
+- **Last verified:** Not verified
+- **Evidence:** December 3 GitHub Portfolio → Homelab Roadmap handoff; existing [Ansible health check](../automation/ansible-health-check.md) and [Docker application update checker](../automation/docker-application-update-checker.md) documentation
+- **Objective:** Publish reviewable sanitized versions of the actual working playbook and Python checker, preserving their verified underlying logic.
+- **Current accomplishment:** Publication scope proposed; source inspection, sanitization, testing and publication not yet verified.
+- **Next action:** Ask Homelab Build to inspect the existing `homelab-health-check.yml` and `docker-update-check.py` read-only and prepare separate sanitized copies.
+- **Dependencies:** Existing projects #18 and #54; access to original source; safe isolated tests coordinated with #57; secret review and publication approval.
+- **Suggested deliverables:** `examples/ansible-health-check/` containing the playbook, Python checker, README, example inventory, sanitized sample output and optional controlled test examples.
+- **Safety:** Never modify production scripts or services; remove secrets, personal hostnames, sensitive paths, real inventory, notification endpoints and private data. Tests must not deploy, delete resources, change firewall rules or modify backups.
+- **Completion criteria:**
+  - [ ] Original working files inspected.
+  - [ ] Sanitized Ansible playbook committed.
+  - [ ] Sanitized Python checker committed.
+  - [ ] Example inventory included.
+  - [ ] README explains architecture, prerequisites, usage and safety.
+  - [ ] Non-destructive tests and expected results documented.
+  - [ ] All files and outputs reviewed for exposed secrets.
+  - [ ] GitHub links verified.
+  - [ ] Technical reviewer can understand the code and reproduce non-destructive tests.
+- **Ownership:** Roadmap tracks; Build inspects and tests; GitHub Portfolio publishes after approval.
+
 ## Four-phase priority roadmap
 
 ### Phase 1 — Reliability and Protection
@@ -774,6 +801,8 @@ The same 59 workstreams are detailed below, once each. Each includes documentary
 - **Next:** Prove backup-script failure recovery, close external-library re-indexing investigation, verify the actual Sunday December 6 **30-day retention expiration** and the still-unobserved Wednesday patch-image-preparation timer and no-deploy guarantee; conduct registry failure-path tests for the new Ansible checker.
 - **Then:** Audit Docker socket/capability and router exposure risks; validate actual maintenance heartbeats (controlled alert tests already passed), expand read-only Ansible travel checks and test Docker registry failure paths.
 - **Routine:** Maintain Ubuntu, Docker, unattended security patching, Tailscale, Uptime Kuma, Pi-hole and root-disk capacity. Retain older rollback images until updated app functionality is verified; only remove individually confirmed obsolete images.
+
+**Portfolio / automation:** #60 is a planned high-priority source publication workstream; prepare sanitized copies after pre-travel readiness, coordinate safe tests with #57 and obtain publication approval. No production changes required.
 
 **Parallel work:** Security read-only audits and Ansible playbook design can proceed while waiting for scheduled backup evidence. **Dependency:** Destructive test actions must use isolated expendable data, never production drives.
 

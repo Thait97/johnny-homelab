@@ -30,6 +30,28 @@ The main tools are:
 
 **Still pending:** Open both web interfaces, verify existing Uptime Kuma monitors, test one notification, and confirm Portainer's interactive Docker management functions. Do not remove rollback resources until these checks pass. See [December 1 maintenance](../maintenance/ubuntu-docker-maintenance-2026-12-01.md).
 
+## December 2, 2026 — Post-Upgrade Functional Verification
+
+**Status: Verified for Uptime Kuma and Portainer functionality; normal monitoring continues.**
+
+### Uptime Kuma v2.5.13
+
+- All **five original monitors** operational.
+- One **manual notification successfully received on iPhone**.
+- Controlled automatic **DOWN and UP notifications** generated and displayed on the Mac, **apparently via iPhone notification mirroring**. Direct delivery of these automatic notifications to the iPhone itself was **not independently established**.
+- Temporary notification test monitor removed; historical monitoring events preserved.
+
+### Portainer CE v2.45.4
+
+- Container management and Docker environment verified in the actual UI.
+- Container details, logs and statistics accessible.
+- **Two stopped rollback containers** and **three stopped isolated disaster-recovery containers** preserved.
+- No intentional production outage during functional verification.
+
+The separate [Immich maintenance Push-monitor integration](../automation/immich-maintenance-notifications.md) adds **three new maintenance-job monitors**. Its controlled tests passed, but scheduled-job heartbeats remain pending; these monitors are not a reason to reclassify the existing Uptime Kuma verification as incomplete.
+
+See [December 1 upgrade record](../maintenance/ubuntu-docker-maintenance-2026-12-01.md) for earlier container/API-only evidence.
+
 ## Monitoring Philosophy
 
 One of the most important lessons from operating the homelab is:

@@ -64,6 +64,20 @@ An intentionally unreachable test endpoint produced an error without impacting p
 
 **Completion gate:** All three real scheduled integrations are observed with correct correlation, handler failures remain isolated, and temporary test resources are cleaned up.
 
+## December 7, 2026 — Genuine Scheduled Heartbeat Evidence
+
+**Status:** Pending Verification. Controlled tests and two of the three genuine scheduled-job types have been verified.
+
+- **Weekly full backup:** A genuine December 6 scheduled successful backup event and its Push heartbeat were observed.
+- **Daily PostgreSQL replication:** Genuine scheduled success heartbeat(s) observed, including December 7 when replication completed at **03:31:37 PST**.
+- **Patch preparation:** Genuine **successful scheduled patch heartbeat not yet verified**. The December 9 04:00 PST job is the next completion gate.
+- Eight **permanent** Uptime Kuma monitors were reported present and active. The temporary test monitor had been removed.
+- Inventory statuses: **7 UP, 0 DOWN, 1 UNKNOWN**. Do not claim all eight UP.
+- Prior controlled UP/DOWN, recovery, failure and notification delivery error-isolation tests remain valid.
+- The same-host dependence remains: if the entire Ubuntu server fails, Uptime Kuma and its notification handler may fail together.
+
+**Next verification:** Correlate December 9 patch service result with the **actual** Push event, inspect the UNKNOWN monitor, and only then evaluate whether Project #15's scheduled acceptance gates are satisfied.
+
 ## Limitations and next improvements
 
 - Uptime Kuma and the monitored maintenance jobs are hosted on the **same machine**.

@@ -156,6 +156,24 @@ The backup completion time is now persisted through a separate recording mechani
 
 **Not yet proved:** On **December 6**, verify the scheduled weekly backup automatically writes a new persistent completion timestamp and sends its actual [maintenance Push-monitor heartbeat](immich-maintenance-notifications.md). Separately verify automatic retention expiration in Project #59; existing sample recovery does not establish expiration. The [December 2 incident write-up](../troubleshooting/immich-patch-backup-timestamp-2026-12-02.md) keeps the failure history.
 
+## December 6–7, 2026 — Automatic Retention Expiration Verified (Project #59 Completed)
+
+**Scheduled backup date:** December 6, 2026. **Verified:** December 7. **All 8/8 configured retention acceptance gates passed.**
+
+- The scheduled Sunday weekly full-library backup completed successfully.
+- Existing photo and independent backup mounts were confirmed correct.
+- The dated **November 1 retention directory automatically expired**.
+- Newer retention directories remained available and a **December 6 retention directory** was created.
+- This is **observed scheduled expiration**, not merely a `find -mtime +30` configuration review.
+- The earlier December 1 isolated JPEG recovery and matching SHA-256 are retained as separate recovery evidence.
+- The **30-day retention policy remains unchanged**. Extension to 60 days continues as research, not a deployment.
+
+**Backup completion timestamp repair validated:** The December 6 scheduled job started at **03:00:02 PST**, ended **03:22:15 PST**, and recorded the matching persistent successful-completion timestamp. The patch backup-prerequisite checker subsequently returned **exit 0**, and both database and full-library backup freshness passed.
+
+The repair makes backup freshness available to the patch updater after systemd clears its transient execution metadata; it **does not prove the December 9 patch updater has completed a scheduled execution**.
+
+**Maintenance heartbeat:** A **genuine successful weekly backup Push event** was verified in Uptime Kuma. [Notification verification](immich-maintenance-notifications.md). Future backups remain subject to routine monitoring and independent restore tests.
+
 ## Testing and Verification
 
 I manually tested the workflow before relying on the schedule, and the first scheduled run also completed successfully.

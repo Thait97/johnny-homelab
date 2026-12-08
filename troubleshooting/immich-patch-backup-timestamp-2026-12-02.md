@@ -34,6 +34,15 @@ No backup validation requirement was bypassed.
 
 **Interpretation:** A successful no-update dry run validates current checker behavior under the test conditions, **not** a successful actual scheduled image preparation.
 
+## December 6–7, 2026 — Persistent Timestamp Repair Proved
+
+The Sunday December 6 scheduled weekly backup started at **03:00:02 PST**, finished successfully at **03:22:15 PST**, and stored a persistent completion timestamp matching that actual finish time. The backup-prerequisite checker returned **0**, and native database/full-library backup freshness checks passed.
+
+The original December 2 updater failure remains an important historical root-cause example. During December 7's controlled kernel reboot, systemd's previous failed state cleared; this only establishes a cleared unit state. It **does not prove** successful scheduled patch image preparation.
+
+The remaining check is the **December 9 04:00 PST scheduled updater**: verify service success, safe backup prerequisites, patch selection/preparation, genuine maintenance Push notification, and no automated application deployment.
+
+
 ## Completion gates
 
 - **December 6, 03:00 PST:** Confirm next scheduled weekly full backup automatically writes a persistent completion timestamp; check service exit and mounts.

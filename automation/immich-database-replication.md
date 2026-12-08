@@ -73,6 +73,12 @@ The newly created December 1 PostgreSQL backup was replicated and verified on th
 
 Next: Review a later day's scheduled logs periodically, and improve protection against reading a source file that has not completely finished being written.
 
+## December 7, 2026 — Later Scheduled Replication and Genuine Notification Verified
+
+The real scheduled database replication completed at **03:31:37 PST**. Existing backup files were checked, the native PostgreSQL backup integrity check **passed**, the daily timer remained active, and its **genuine scheduled Uptime Kuma success notification was delivered**.
+
+Project #6 remains **Completed** as an existing operational automation. This is later routine verification, not a second newly completed project or a full database recovery test. The independent [maintenance notification project](immich-maintenance-notifications.md) is still pending the December 9 scheduled patch job heartbeat.
+
 ## Limitations
 
 Thirty-minute file age and `gzip -t` do not absolutely establish that a source file is finished being written. More robust completion detection is a future hardening task. Matching copies and valid compressed archives do **not** constitute a full PostgreSQL restore test.

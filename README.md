@@ -8,9 +8,18 @@ The main portfolio story is not simply that I installed self-hosted services. It
 
 ## Project Dashboard
 
-**[Johnny's Homelab — Project Status & Roadmap](docs/PROJECT-STATUS.md)** is the central register of completed work, projects in progress, items awaiting verification, research directions and blocked dependencies. **Updated December 2, 2026:** 59 tracked workstreams, each with a priority, last evidence date, concrete next action and completion gate.
+**[Johnny's Homelab — Project Status & Roadmap](docs/PROJECT-STATUS.md)** is the central register of completed work, projects in progress, items awaiting verification, research directions and blocked dependencies. **Updated December 7, 2026:** 60 tracked workstreams, each with a priority, last evidence date, concrete next action and completion gate.
 
-**Start here before choosing the next project.** The **40 GiB online LVM root expansion** and **isolated representative Immich recovery** are now verified. Next: verify the December 3/6/9 actual scheduled maintenance heartbeats, the December 6 backup timestamp/retention expiration, and the December 9 patch preparation run. Hardware purchases remain on hold.
+**Start here before choosing the next project.** The **40 GiB online LVM root expansion** and **isolated representative Immich recovery** are now verified. Next: verify the December 9 scheduled Immich patch preparation and its maintenance heartbeat, review the one UNKNOWN Uptime Kuma monitor, and independently test off-LAN remote access. Projects #20 and #59 are now completed; source publication #60 remains planned. Hardware purchases remain on hold.
+
+## December 7, 2026 — Post-Travel Recovery Verification, Ansible V2 and Maintenance
+
+- **Automatic 30-day retention expiry verified** during the December 6 full backup: the November 1 expired retention directory was removed; newer directories remained, and a new December 6 directory appeared. Project **#59 completed (8/8 gates)**. [Backup/retention evidence](automation/immich-backup.md).
+- **Genuine scheduled heartbeats observed** for the Sunday full backup and daily PostgreSQL replication (December 7 replication completed **03:31:37 PST**). Project **#15 still Pending Verification** until the December 9 patch-preparation heartbeat. [Notification architecture](automation/immich-maintenance-notifications.md).
+- **Persistent weekly-backup completion timestamp repair verified:** December 6 backup ran **03:00:02–03:22:15 PST**, recorded the correct completion time, and backup freshness checks returned exit 0. Project **#7 remains Pending Verification** until the actual December 9 scheduled updater and its notification are checked. [Patch incident](troubleshooting/immich-patch-backup-timestamp-2026-12-02.md).
+- [Expanded Ansible Health-Check V2](automation/ansible-health-check-v2.md) — **new separate** V2 playbook plus Python readiness helper; original health playbook and Docker checker preserved. Nineteen read-only Ansible tasks passed (`changed=0`, `failed=0`). Monitors: **7 UP, 0 DOWN, 1 UNKNOWN**; readiness **ATTENTION**, not READY. Project **#20 completed** for its original automated assessment scope. Source publication under **#60 remains Planned**.
+- [Ubuntu/kernel and OpenGym maintenance](maintenance/ubuntu-docker-maintenance-2026-12-07.md) — installed **26 eligible** Ubuntu updates, deferred **four** phased GStreamer updates, rebooted safely onto **7.0.0-48-generic**, retained previous kernel and application rollback resources. Updated both OpenGym images and verified application functionality without redeploying other services or pruning Docker.
+- **Final recorded December 7 snapshot:** root **52%**, photo **35%**, backup **12%**, nine containers running, failed systemd units **0**, Docker app updates **0**, Ubuntu phased updates **4**, Tailscale backend running, no reboot needed; readiness **ATTENTION**. Snapshot is dated evidence, not a live status claim.
 
 ## December 2, 2026 — Monitoring, Maintenance Alerts and Backup-Timestamp Repair
 

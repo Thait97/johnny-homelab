@@ -78,6 +78,16 @@ A **manual patch-detection dry run** then passed with **exit 0**, no newer eligi
 
 See [incident/root-cause report](../troubleshooting/immich-patch-backup-timestamp-2026-12-02.md) and [maintenance notification integrations](immich-maintenance-notifications.md).
 
+## December 6–7, 2026 — Persistent Timestamp Repair Validated
+
+**Project #7 stays Pending Verification.** The **December 6 Sunday full backup** ran from **03:00:02 to 03:22:15 PST**, and successfully recorded a persistent completion timestamp matching its actual successful end time. The backup prerequisite checker returned **exit status 0**, and native database backup freshness and full photo-library backup freshness both passed.
+
+The December 2 scheduled updater failure remains in [incident history](../troubleshooting/immich-patch-backup-timestamp-2026-12-02.md). The reboot subsequently cleared the failed systemd state, but **clearing a failure record does not demonstrate a repaired scheduled updater execution**.
+
+**Remaining acceptance gate:** After the **December 9 04:00 PST** scheduled job, verify actual updater service result/exit status, backup prerequisites, patch selection, any image preparation, genuine [patch Push heartbeat](immich-maintenance-notifications.md), and **no automatic production deployment**. A successful **no-eligible-patch** scheduled run is distinct from an actual image pull.
+
+Production Immich remained **v3.4.2** in the December 7 snapshot.
+
 ## Future validation
 
 Observe the first real Wednesday execution, verify that the expected patch was selected, verify actual image download and checksum/version outcomes, inspect journal logs, and add failure/patch notifications. Review any skipped runs and image cache behavior.

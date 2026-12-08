@@ -172,7 +172,33 @@ Root disk: 84% used — ALERT
 
 **Not yet verified:** simulated registry-outage/failure-path handling. **Travel readiness expansion remains separate and unimplemented**.
 
-## Planned Improvement — Travel Readiness Report (Not Implemented)
+## December 7, 2026 — Separate Ansible Health-Check V2 (Verified)
+
+The earlier planned readiness expansion was **implemented as a separate playbook and Python helper**, not a replacement or edit of the existing source:
+
+- `homelab-health-check-v2.yml`
+- `homelab-readiness.py`
+
+Original `homelab-health-check.yml` and `docker-update-check.py` remain intact; backup copies were SHA-256 verified. V2 adds read-only storage, backup safety/freshness, Docker container, timer, persistent completion timestamp, systemd failure, Tailscale backend, reboot-state and Uptime Kuma monitor/heartbeat assessment.
+
+Final **December 7 V2** results:
+
+```text
+Ansible tasks passed: 19
+changed=0 unreachable=0 failed=0
+
+Uptime Kuma: 7 UP / 0 DOWN / 1 UNKNOWN
+Overall readiness: ATTENTION
+```
+
+Two problems were fixed during V2 testing: the local ED25519 SSH key had not been loaded into `ssh-agent`, and unexpected whitespace in a Pi-hole monitor name caused a false missing-monitor classification. Neither required weakening server SSH security or changing Pi-hole DNS.
+
+**Project #20 completed** for the original automated readiness assessment scope. **Manual off-LAN connectivity** and testing every readiness classification branch remain outstanding. Project **#60 public source-code publication remains planned** and is not authorized by this documentation change.
+
+See [V2 implementation case study](ansible-health-check-v2.md) and [December 7 maintenance](../maintenance/ubuntu-docker-maintenance-2026-12-07.md).
+
+
+## Historical proposal — Travel Readiness Report (subsequently implemented separately as V2)
 
 A proposed extension would summarize all five maintenance timers, latest weekly full-backup and daily DB-replication results, last Immich patch-image preparation, reboot-required status, all nine expected Docker containers (respecting Portainer's lack of a health check), root-storage warning thresholds, failed systemd units, and Tailscale.
 

@@ -86,3 +86,10 @@ An intentionally unreachable test endpoint produced an error without impacting p
 - Do not commit actual Push URLs, tokens, endpoints, secret-bearing configuration or raw logs that disclose them.
 
 **Skills:** systemd success/failure hooks, Python automation, monitoring Push endpoints, reliability/error isolation, notification testing and operational evidence.
+
+## December 9 — All Three Genuine Scheduled Heartbeats Verified (#15 Completed)
+
+The final real scheduled patch-preparation notification was observed on **December 9**, correlated with the successful **04:00 PST no-update patch-preparation execution**. This follows previously confirmed genuine Sunday full-backup and daily PostgreSQL replication success heartbeats.
+
+**Project #15's scheduled-job verification is completed.** The earlier controlled DOWN/UP recovery, failed-job reporting and delivery-error isolation tests remain documented. Uptime Kuma continues to share the monitored Ubuntu host, so **complete host failure may prevent a heartbeat or alert**. This is not independent external availability monitoring.
+

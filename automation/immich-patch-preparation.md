@@ -93,3 +93,10 @@ Production Immich remained **v3.4.2** in the December 7 snapshot.
 Observe the first real Wednesday execution, verify that the expected patch was selected, verify actual image download and checksum/version outcomes, inspect journal logs, and add failure/patch notifications. Review any skipped runs and image cache behavior.
 
 **Skills:** Bash/Python orchestration, semantic-version policy, official release checks, localhost proxy, GHCR troubleshooting, fail-closed handling, concurrency locking, safe automation.
+
+## December 9 — Successful Actual Scheduled Patch Preparation (#7 Completed)
+
+The real **04:00 PST Wednesday scheduled execution** completed successfully. Native PostgreSQL and full-library backup prerequisites passed, the repaired persistent weekly-backup completion timestamp was accepted, and current production Immich **v3.4.2** was verified. No newer eligible stable patch existed; **no image was downloaded**, no application deployed and no containers restarted. A valid **no-update** result satisfied the outstanding scheduled-run gate.
+
+The **December 2 failed-closed job**, subsequent timestamp repair and December 6 persistence verification remain part of the historical timeline. [Maintenance Push heartbeat](immich-maintenance-notifications.md) from this real execution was also verified.
+

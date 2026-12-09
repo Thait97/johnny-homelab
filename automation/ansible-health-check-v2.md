@@ -96,6 +96,14 @@ Overall readiness: ATTENTION
 
 A successful **19-task Ansible execution** proves the inspection ran without task failure; it **does not** imply READY. One monitor was UNKNOWN, four Ubuntu phased updates remained deferred, and later maintenance validation was still outstanding.
 
+## December 8, 2026 — Verified V3-compatible integration
+
+The V2 assessment architecture was extended into a **single-play V3-compatible** health-check with existing dashboard information. Initial native Ansible `become` / `-K` escalation passed syntax checks but failed at the first privileged Docker task with a **12-second** sudo-rs prompt timeout. The validated solution retained the previous interactive sudo method and limited credentials to one prompt per run, protected password-bearing tasks using `no_log: true`, and did not enable passwordless sudo or replace sudo-rs.
+
+The production `homelab-health-check-v3-compatible.yml` passed **19 tasks, changed=0 failed=0 unreachable=0** at **21:04 PST**. A 120-minute sudo credential cache was configured and immediately tested, though its complete duration remains untested and it widens the authorization window. The system reported **ATTENTION**, not READY, with 7 UP and 1 UNKNOWN Uptime Kuma monitors and 20 Ubuntu package updates.
+
+See the [dedicated V3 troubleshooting report](ansible-health-check-v3.md). Public code publication is unfinished Project #60.
+
 ## Documented limitations
 
 1. **Manual off-LAN client connectivity has not been verified**; Tailscale backend status alone does not prove successful travel access.

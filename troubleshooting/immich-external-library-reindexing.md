@@ -150,3 +150,10 @@ Original file remains in read-only external archive
 - Investigate thumbnail-generation errors observed in Immich logs
 
 **Result as of November 3:** A probable external-library re-indexing mechanism was isolated, a non-destructive mitigation applied, and a repeatable validation process established. **Final resolution is pending validation.**
+
+## December 9 — Investigation Acceptance Scope Completed (#10)
+
+Read-only checks confirmed **3,087 external photos and 965 external videos (4,052 assets total)**. Both configured external-library paths were accessible and the external source was mounted **read-only**. Periodic external-library scanning and experimental file watching were **disabled**; backup prerequisites were checked. No forced re-index was run and no production assets were modified.
+
+This **completes the investigation and documented mitigation scope**, not a guarantee that future re-index incidents cannot occur or proof that every previously deleted historical asset ID remained absent.
+

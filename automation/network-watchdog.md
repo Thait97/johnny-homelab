@@ -88,6 +88,14 @@ This project is reinforcing:
 - monitoring vs remediation
 - safe automation design
 
+## December 8–9 — Network Watchdog V2.1 Completed
+
+The V1 Wi-Fi interface assumption was obsolete after the host moved to wired Ethernet. V2 added active-interface detection, Ethernet link, gateway, two internet targets, DNS and Tailscale health, persistent transitions, and atomic state updates. **17/17 isolated tests passed on V2**.
+
+The first two genuine systemd executions failed at **21:59:38** and **22:04:40 PST December 8** because strict Bash variable checking encountered missing `HOME` in the timer/service environment; the network itself remained healthy. V2.1 removed reliance on `HOME` and used a dedicated persistent state directory, preserving V1/V2 rollback copies and five-minute timer. Targeted no-HOME tests and real scheduled **22:09:48 HEALTHY — INITIAL**, **22:14:58 HEALTHY — UNCHANGED** passed; overnight operation verified Dec 9.
+
+The full 17-test suite was **not rerun end-to-end against V2.1**. Automatic network restart/recovery remains intentionally disabled. [Incident case study](../troubleshooting/network-watchdog-v21-2026-12-08.md)
+
 ## Status
 
 This project remains **in progress**. It is part of the homelab automation roadmap and should not be read as a fully deployed or production-tested service yet.

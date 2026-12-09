@@ -102,7 +102,7 @@ Six selected projects from a personally operated Linux homelab. Each entry links
 
 **Implementation and proof:** Controlled success/failure and recovery notifications passed. Genuine December 6 weekly backup and December 7 DB replication heartbeats were observed; eight permanent monitors present, **7 UP and 1 UNKNOWN** on December 8.
 
-**Tradeoff/limit:** Genuine scheduled patch-preparation heartbeat still awaits December 9 verification. Monitoring runs on the same host it observes, so a complete host outage may silence its alerts.
+**Tradeoff/limit:** **Genuine December 9 scheduled patch-preparation heartbeat was verified**, completing the three maintenance heartbeat types. Monitoring runs on the same host it observes, so a complete host outage may silence its alerts.
 
 **Relevant concepts:** systemd event handlers, push monitoring, operational failure modes, error isolation.
 
@@ -111,6 +111,34 @@ Six selected projects from a personally operated Linux homelab. Each entry links
 [Notification architecture](../automation/immich-maintenance-notifications.md) · [Patch timestamp incident](../troubleshooting/immich-patch-backup-timestamp-2026-12-02.md)
 
 ---
+
+## 7. Network Watchdog V2.1 — A real systemd deployment failure
+
+**Problem:** V1 watched a Wi-Fi interface despite the machine migrating to wired Ethernet. V2 added interface discovery, link/gateway/internet/DNS/Tailscale checks and atomic persistent state. **17/17 V2 isolated tests passed**, but the first two actual scheduled deployments failed.
+
+**Investigation:** The host network remained operational. The error occurred because systemd did **not** provide `HOME`, whereas the script used Bash strict undefined-variable checking. A passing interactive/mock test had not reproduced the scheduled service's environment.
+
+**Decision and verified repair:** V2.1 uses a dedicated state directory instead of `HOME`, preserves previous rollback copies, passes targeted no-HOME tests and logged **HEALTHY — INITIAL** at 22:09:48 and **HEALTHY — UNCHANGED** at 22:14:58 on December 8. Overnight operation was verified December 9.
+
+**Limitations:** The full 17-case suite was run on V2, not independently on V2.1; no automatic network recovery or production network interruption was enabled.
+
+**Interview question:** Why might a Bash script succeed in an interactive terminal but fail from a systemd timer?
+
+[Full incident report](../troubleshooting/network-watchdog-v21-2026-12-08.md) · [Implementation record](../automation/network-watchdog.md)
+
+## 8. Isolated failure simulation and regression testing
+
+**Problem:** A green normal operation does not prove a maintenance script fails safely.
+
+**Verification:** The Docker registry checker passed **10/10 isolated tests** including timeouts, HTTP 503, UNKNOWN propagation and recovery; the Immich backup workflow passed **17/17 isolated tests** covering lock/mount/free-space checks, rsync errors, restart handling and completion marker integrity. Screenshot Review passed **11/11**, Network Watchdog V2 passed **17/17**, and Burst Review V2 passed **39/39** isolated tests.
+
+**Total:** 94 isolated test cases across five workstreams. These were not all live production tests.
+
+**Limitations:** Registry test did not include a full before/after image inventory; backup script does not independently verify source UUID; V2.1 watchdog was targeted-tested rather than completely rerun through all V2 mocks; Burst Review V2 nightly job remains pending.
+
+**Interview question:** How do you simulate a missing backup mount safely without disconnecting a real production storage drive?
+
+[Registry test record](../troubleshooting/docker-registry-failure-testing-2026-12-08.md) · [Backup test record](../automation/immich-backup-failure-tests-2026-12-08.md) · [Screenshot Review verification](../automation/screenshot-review-verification-2026-12-08.md)
 
 ## Architecture and verification boundaries
 
@@ -131,4 +159,4 @@ Ubuntu Server — Docker services, systemd
 
 A Lenovo M720q running TrueNAS SCALE has been installed and accessed through its UI, but **NAS drive expansion, pools and media migration are not deployed**. Future rack, network and compute designs are not part of this live production layout.
 
-For current project statuses, see the [Project Status & Roadmap](PROJECT-STATUS.md). Actual automation source files, unlike these documentation case studies, are not yet published in the repository.
+For current project statuses, see the [Project Status & Roadmap](PROJECT-STATUS.md). The original approved six-file source publication package is still pending transfer and public verification under Project #60; case-study descriptions are not substitutes for source code.

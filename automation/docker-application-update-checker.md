@@ -66,3 +66,12 @@ These were **point-in-time results** around 9:25 PM PST. Registry outages, authe
 **Skills:** Ansible, Python, Docker/OCI manifests, digest verification, registry authentication, platform-specific image comparisons, safe infrastructure reporting.
 
 **Next action:** In a controlled test harness (without touching production containers), simulate a registry failure and confirm the checker reports **UNKNOWN/error**, retains valid previous evidence and exits without altering images or services.
+
+## December 8 — Registry Failure-Path Testing Completed (#57)
+
+**10/10 isolated tests passed**, covering the normal baseline, simulated timeouts, connection errors, unavailable registries, HTTP 503, safe **UNKNOWN** outcomes (including aggregate reporting), checks of unaffected application groups and recovery once the simulated failure cleared.
+
+These were **software-level failure simulations**, not a production network disconnection. Original source and production containers were preserved. A complete before-and-after image inventory was **not** recorded, so do not claim exhaustive image identity proof.
+
+[Detailed test report](../troubleshooting/docker-registry-failure-testing-2026-12-08.md)
+

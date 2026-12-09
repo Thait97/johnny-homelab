@@ -204,6 +204,10 @@ A proposed extension would summarize all five maintenance timers, latest weekly 
 
 The future display could provide **READY / ATTENTION / NOT READY**, but only when critical items such as backup freshness and off-home-Wi-Fi Tailscale/SSH access are actually verified. This is **not** an installed playbook enhancement or a verified travel-ready result.
 
+## December 8 — V3-compatible read-only check
+
+A distinct [V3 compatibility case study](ansible-health-check-v3.md) records the 12-second sudo-rs native privilege-escalation timeout, successful reuse of the one-prompt interactive sudo workflow, `no_log` password handling, 19 clean tasks, and readiness ATTENTION. The **original** playbook was preserved. Publication of the sanitized V3-compatible source remains **in progress** under #60.
+
 ## Result
 
 The playbook gives me a repeatable, read-only way to assess the homelab from my Mac and a consistent starting point for troubleshooting SSH, systemd, Docker, storage, and network problems.

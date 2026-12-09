@@ -65,9 +65,22 @@ My change workflow is **inspect → isolate the fault → validate prerequisites
 - [Ansible V3 sudo-rs prompt compatibility](automation/ansible-health-check-v3.md) — preserved interactive authorization; documented the tradeoff of longer sudo caching.
 - [Read-only security review](security/audit-2026-11-10.md) — SSH/UFW/container configuration checks with explicitly limited conclusions.
 
+## December 9, 2026 — 50% milestone
+
+**30 of 60 roadmap projects verified completed (50.0%), with no additional hardware spending.** The [master tracker](docs/PROJECT-STATUS.md) was reconciled separately by the Roadmap chat; this README summarizes its documented milestones.
+
+- **Safety under failure:** [10/10 Docker registry simulations](troubleshooting/docker-registry-failure-testing-2026-12-08.md) and [17/17 backup failure tests](automation/immich-backup-failure-tests-2026-12-08.md) passed. Tests were isolated, not production network or drive outages.
+- **Scheduled automation:** [Screenshot Review](automation/screenshot-review-verification-2026-12-08.md) passed 11/11 isolated tests and demonstrated successful scheduled album synchronization without duplicate entries.
+- **Networking:** [Network Watchdog V2.1](troubleshooting/network-watchdog-v21-2026-12-08.md) fixed a real systemd environment error (missing `HOME`), then passed targeted tests and actual five-minute scheduled checks. No automatic network restarts enabled.
+- **Immich maintenance:** [Scheduled patch preparation](automation/immich-patch-preparation.md) ran successfully on December 9 with **no eligible patch, download or deployment**; [all three maintenance Push heartbeat types](automation/immich-maintenance-notifications.md) were verified.
+- **External library:** [Read-only investigation](troubleshooting/immich-external-library-reindexing.md) verified 4,052 indexed external assets and disabled automated scanning/watch behavior for the investigated setup. No claim of permanent prevention.
+- **Still pending:** [Burst Review V2](automation/immich-burst-review.md) passed 39 isolated tests and a controlled six-photo addition, but its **first December 10 nightly execution** has not yet been verified. Project #60 source code is still unpublished; [Docker security hardening](security/audit-2026-11-10.md) still requires planned in-person work.
+
+**Engineering evidence:** 94 isolated tests passed across registry (10), backup (17), screenshot (11), watchdog V2 (17) and Burst V2 (39). Not all 94 tests were production execution tests.
+
 ## Status, roadmap and contact
 
-[**Project Status & Roadmap**](docs/PROJECT-STATUS.md) is the single project register. It distinguishes completed implementations from pending verification, research and hardware holds. The latest December 8 handoff reported **nine running containers**, **7 UP / 1 UNKNOWN Uptime Kuma monitors** and overall readiness **ATTENTION**; this is dated evidence, **not live monitoring**.
+[**Project Status & Roadmap**](docs/PROJECT-STATUS.md) is the single project register. It distinguishes completed implementations from pending verification, research and hardware holds. The December 9 morning handoff reported **nine running production containers**, a clean 19-task Ansible V3-compatible check, and actual off-LAN Tailscale SSH access. It also recorded **one outstanding Ubuntu update and a pending reboot**. This is dated evidence, **not live monitoring** or a new READY classification.
 
 **Career focus:** Help Desk, IT Support, IT Operations and Junior Linux Administration.  
 **LinkedIn:** [Thai Tran](https://www.linkedin.com/in/thai-tran-a00534214/)

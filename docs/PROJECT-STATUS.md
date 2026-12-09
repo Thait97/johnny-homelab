@@ -1,6 +1,6 @@
 # Johnny's Homelab — Project Status & Roadmap
 
-**Last updated:** December 8, 2026 (V3 enhancement and source-publication progress)  
+**Last updated:** December 9, 2026 (50% milestone, software-first roadmap)
 **Repository:** [Thait97/johnny-homelab](https://github.com/Thait97/johnny-homelab)  
 **Purpose:** Single source of truth for documented work, open tasks, blockers, and acceptance criteria.
 
@@ -11,27 +11,34 @@
 | Metric | Count |
 | --- | ---: |
 | **Total tracked projects/workstreams** | **60** |
-| Completed | 23 |
-| In Progress | 8 |
-| Pending Verification | 5 |
-| Planned | 8 |
+| Completed | 30 |
+| In Progress | 6 |
+| Pending Verification | 1 |
+| Planned | 7 |
 | Research | 12 |
 | Blocked / On Hold | 4 |
-| **Planned + Research combined** | **20** |
+| **Planned + Research combined** | **19** |
 
-Counts are derived solely from the 60 unique entries in the master dashboard. **Completion: 38.3% (23/60)**, calculated from actual Completed status entries, not estimated work effort. Completed implementations can still require routine maintenance; separate unfinished verification projects are tracked independently.
+Counts are derived solely from the 60 unique entries in the master dashboard. **Completion: 50.0% (30/60)**, calculated from actual Completed status entries, not estimated work effort. Completed implementations can still require routine maintenance; separate unfinished verification projects are tracked independently.
 
-### Three recommended next projects
+### Software-first roadmap — 50% milestone
 
-1. **#60 — Approved source-code publication:** Obtain the six *actual* sanitized staged files, review them and publish/verify them; **do not fabricate replacements**. Publication is In Progress but incomplete.
-2. **#7 / #15 — December 9 scheduled checks:** Verify genuine patch-preparation service execution and actual matching Uptime Kuma Push heartbeat.
-3. **Readiness follow-up (#20):** Inspect one UNKNOWN monitor, 20 available Ubuntu updates, and verify actual off-LAN access. V3 passed 19 tasks but still reported **ATTENTION**.
+**30 completed, 30 remaining (6 software and 24 hardware-dependent projects).** No additional hardware spending for this milestone. Hardware purchases remain on hold; research and design can continue.
 
-**December 8 evidence:** `homelab-health-check-v3-compatible.yml` passed 19 tasks with no changes/failures. One-password-prompt sudo-rs compatibility was verified; the full 120-minute configured sudo cache duration was not independently time-tested.
+| Software project | Status | Next action |
+| --- | --- | --- |
+| #11 Burst Review | Pending Verification | Verify Dec 10 02:50 PST scheduled run |
+| #60 Source publication | In Progress | Publish exact six approved files and verify |
+| #22 Docker security | In Progress | In-person hardening and rollback plan |
+| #53 Portfolio evidence | In Progress | Coordinate sanitized evidence |
+| #50 Retention review | Research | Model capacity; keep 30 days |
+| #51 Daily copy-only backup | Research | Evaluate feasibility and overlap |
 
-**Current status snapshot from the December 8, 9:04 PM PST Build handoff:** Nine production containers running; root **51%**, photo **35%**, backup **12%**; **4.2 GiB available RAM**; Docker updates **0**, unknown **0**, failed systemd **0**; Ubuntu updates **20**; Uptime Kuma **7 UP, 1 UNKNOWN**; reboot not required. Overall readiness **ATTENTION**, not READY. **Not a live readout.**
+Hardware-dependent projects: #26–49 (24). Completing the six software workstreams against their existing gates would yield 36/60 (60%).
 
-**#20 and #59 remain completed**, **#7/#15 pending verification**, **#60 In Progress until source links and contents are verified**. Hardware spending remains on hold.
+**Dec 8 closures:** #57, #9, #12, #13. **Dec 9 closures:** #7, #15, #10. Burst Review V2 remains pending scheduled verification (13/14 gates). Across five projects, 94 isolated tests passed (including V2 watchdog tests, not a full V2.1 rerun).
+
+**Recorded Dec 9 snapshot (11:24 AM PST handoff):** Nine containers running during audit, zero failed systemd services at final deployment, Ansible V3 19 successful tasks with zero changes/failures, off-LAN SSH and overnight watchdog operation verified. Root 51% (44 GiB available), photos 35% (574 GiB available), backup 12% (769 GiB available). Unattended updates succeeded; reboot required and deferred until in-person maintenance; one remaining package update during morning audit. No fresh overall readiness classification supplied. Historical evidence, not live monitoring.
 
 ## Status definitions
 
@@ -48,29 +55,29 @@ Counts are derived solely from the 60 unique entries in the master dashboard. **
 
 | Project | Status | Priority | Last verified | Next action |
 | --- | --- | --- | --- | --- |
-| [Ubuntu maintenance & controlled reboot](#ubuntu-maintenance-controlled-reboot) | Completed | Routine | 2026-12-07 | Continue routine apt checks; leave four phased GStreamer updates deferred until eligible |
+| [Ubuntu maintenance & controlled reboot](#ubuntu-maintenance-controlled-reboot) | Completed | Routine | 2026-12-09 | Review remaining package and perform approved in-person reboot |
 | [Ubuntu unattended security patching](#ubuntu-unattended-security-patching) | Completed | High | 2026-11-13 | Review latest unattended-upgrades logs |
 | [Docker & Compose production infrastructure](#docker-compose-production-infrastructure) | Completed | High | 2026-12-07 | Maintain nine-container monitoring and preserve OpenGym rollback images after verified update |
 | [Immich photo-management service](#immich-photo-management-service) | Completed | Critical | 2026-12-01 | Test representative photo browsing/upload workflow after v3.4.2 |
 | [Immich full-library weekly backup](#immich-full-library-weekly-backup) | Completed | Critical | 2026-11-29 | Inspect December 6 weekly backup log after scheduled run |
 | [Daily PostgreSQL backup replication](#daily-postgresql-backup-replication) | Completed | Critical | 2026-12-07 | Check a future scheduled archive-integrity result and genuine heartbeat |
-| [Immich patch-only image preparation](#immich-patch-only-image-preparation) | Pending Verification | High | 2026-12-07 | Verify real Dec 9 04:00 scheduled updater execution and patch Push heartbeat; backup timestamp repair passed |
+| [Immich patch-only image preparation](#immich-patch-only-image-preparation) | Completed | High | 2026-12-09 | Continue scheduled patch-only checks; automatic deployment disabled |
 | [Immich 30-day retention expiration verification](#immich-30-day-retention-expiration-verification) | Completed | High | 2026-12-07 | Continue scheduled 30-day cleanup monitoring; proposed 60 days remains research |
 | [Immich full disaster-recovery restore](#immich-full-disaster-recovery-restore) | Completed | Critical | 2026-12-01 | Plan separate full-library/video and second independent recovery exercises; original representative recovery criterion is met |
-| [Immich backup failure-path hardening](#immich-backup-failure-path-hardening) | Pending Verification | High | 2026-11-13 | Review saved script changes and design safe failure-injection test |
-| [Immich external-library re-index investigation](#immich-external-library-re-index-investigation) | Pending Verification | High | 2026-11-03 | Compare documented deleted asset IDs to current DB records read-only |
-| [Burst Review automation](#burst-review-automation) | In Progress | Medium | 2026-11-03 | Run controlled review with kept-photo/album deduplication checks |
-| [Screenshot Review automation](#screenshot-review-automation) | Pending Verification | Medium | 2026-11-03 | Inspect timer and perform single non-destructive album sync test |
-| [Network watchdog](#network-watchdog) | In Progress | Medium | Not verified | Locate actual script/units; test interface→gateway→internet→Tailscale read-only |
+| [Immich backup failure-path hardening](#immich-backup-failure-path-hardening) | Completed | High | 2026-12-08 | Review optional source UUID hardening separately |
+| [Immich external-library re-index investigation](#immich-external-library-re-index-investigation) | Completed | High | 2026-12-09 | Continue read-only observation of external-library behavior |
+| [Burst Review automation](#burst-review-automation) | Pending Verification | Medium | 2026-12-09 | Verify first genuine Dec 10 02:50 PST nightly run |
+| [Screenshot Review automation](#screenshot-review-automation) | Completed | Medium | 2026-12-08 | Reverify after relevant Immich schema upgrades |
+| [Network watchdog](#network-watchdog) | Completed | Medium | 2026-12-09 | Continue five-minute monitoring and review transition logs |
 | [Uptime Kuma monitoring and alerts](#uptime-kuma-monitoring-and-alerts) | Completed | High | 2026-12-02 | Continue periodic monitor and alert tests; track maintenance heartbeats in #15 |
-| [Backup/patch failure notifications](#backuppatch-failure-notifications) | Pending Verification | High | 2026-12-07 | Verify genuine scheduled patch-preparation Push on Dec 9 and inspect 1 UNKNOWN monitor |
+| [Backup/patch failure notifications](#backuppatch-failure-notifications) | Completed | High | 2026-12-09 | Continue routine heartbeat and notification monitoring |
 | [Pi-hole DNS and network infrastructure](#pi-hole-dns-and-network-infrastructure) | Completed | High | 2026-12-01 | Confirm selected clients still use correct Pi-hole filtering |
-| [Tailscale and SSH remote access](#tailscale-and-ssh-remote-access) | Completed | High | 2026-11-29 | Test Tailscale SSH from outside home Wi-Fi before travel |
+| [Tailscale and SSH remote access](#tailscale-and-ssh-remote-access) | Completed | High | 2026-12-09 | Repeat off-LAN SSH check before future travel |
 | [Ansible health-check playbook](#ansible-health-check-playbook) | Completed | High | 2026-12-01 | Run again after next maintenance to confirm clean read-only reporting |
 | [Travel Check Checklist](#travel-check-checklist) | Completed | High | 2026-11-29 | Use checklist on next actual departure and note exceptions |
-| [Expanded Ansible travel readiness](#expanded-ansible-travel-readiness) | Completed | High | 2026-12-08 | Follow up off-LAN test and V3 sudo-rs compatibility limits; readiness ATTENTION |
+| [Expanded Ansible travel readiness](#expanded-ansible-travel-readiness) | Completed | High | 2026-12-09 | Repeat V3 after approved in-person reboot |
 | [Root disk capacity monitoring](#root-disk-capacity-monitoring) | Completed | High | 2026-12-01 | Continue routine disk capacity monitoring; keep rollback images until app functionality verification |
-| [Docker security hardening follow-up](#docker-security-hardening-follow-up) | In Progress | High | 2026-11-10 | Inventory Docker socket mounts and added Linux capabilities |
+| [Docker security hardening follow-up](#docker-security-hardening-follow-up) | In Progress | High | 2026-12-09 | Finalize hardening and rollback plan for in-person maintenance |
 | [Docker network/firewall persistence](#docker-networkfirewall-persistence) | Completed | High | 2026-11-10 | Recheck IPv4/IPv6 DOCKER-USER rules after next Docker update |
 | [Mac Docker/Homelable standalone install](#mac-dockerhomelable-standalone-install) | Completed | Medium | 2026-11-10 | Open localhost UI on Mac before designing rack |
 | [Lenovo M720q TrueNAS controller](#lenovo-m720q-truenas-controller) | Completed | High | 2026-11-06 | Recheck boot and LAN management before new expansion tests |
@@ -105,7 +112,7 @@ Counts are derived solely from the 60 unique entries in the master dashboard. **
 | [Ansible Docker application update checker](#ansible-docker-application-update-checker) | Completed | High | 2026-12-01 | Record next checker run and inspect any UNKNOWN |
 | [Docker/containerd digest comparison fix](#dockercontainerd-digest-comparison-fix) | Completed | Medium | 2026-12-01 | Retain sanitized evidence of both image comparisons |
 | [December 1 production maintenance](#december-1-production-maintenance) | Completed | High | 2026-12-01 | Review maintenance report before next change window |
-| [Docker checker registry failure-path testing](#docker-checker-registry-failure-path-testing) | Planned | High | Not verified | Run isolated registry-offline test and confirm UNKNOWN without changes |
+| [Docker checker registry failure-path testing](#docker-checker-registry-failure-path-testing) | Completed | High | 2026-12-08 | Retain test evidence and rerun after checker changes |
 | [Post-upgrade Uptime Kuma / Portainer functionality](#post-upgrade-uptime-kuma-portainer-functionality) | Completed | High | 2026-12-02 | Continue routine UI/monitor checks; actual scheduled maintenance notifications tracked in #15 |
 | [Publish sanitized Ansible and Python source code](#publish-sanitized-ansible-and-python-source-code) | In Progress | High | 2026-12-08 | Obtain exact six approved staged files; publish, privacy-review, verify links and helper paths |
 
@@ -116,11 +123,12 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 ### 1. Ubuntu maintenance & controlled reboot
 
 - **Status / priority:** Completed / Routine
-- **Last verified:** 2026-12-07 (final snapshot approximately 21:37 PST).
+- **Last verified:** 2026-12-09 (morning audit; prior maintenance Dec 7).
 - **Evidence:** [December 7 Ubuntu and OpenGym maintenance](../maintenance/ubuntu-docker-maintenance-2026-12-07.md) | [Earlier November 29 maintenance](../maintenance/ubuntu-maintenance-2026-11-29.md)
 - **Current accomplishment:** Installed **26 of 30 eligible Ubuntu updates**, leaving **four phased GStreamer packages** deferred without forcing rollout or removing packages. Safely rebooted from kernel **7.0.0-44** to **7.0.0-48-generic**, confirmed running kernel and preserved older kernel for rollback. Nine production containers and expected mounts recovered; failed systemd services **0** after reboot and no new reboot required.
+- **Latest evidence (Dec 9 Build handoff):** Unattended updates succeeded; one remaining update during morning audit; reboot required, deferred until in-person maintenance.
 - **What's missing or ongoing:** Routine system maintenance; four updates remain deferred by Ubuntu phasing. Historical December 2 updater failure remains recorded even though its failed-unit state cleared after reboot.
-- **Next action:** During the next scheduled maintenance window, review phased package eligibility without forcing them; perform routine service/mount checks.
+- **Next action:** Review remaining package and perform approved controlled reboot in person; verify services and mounts.
 - **Dependencies:** Existing apt/unattended upgrades, kernel/reboot controls and backups.
 - **Completion criteria:** Eligible package update, controlled reboot and service recovery verified December 7; future routine maintenance remains ongoing.
 
@@ -181,12 +189,14 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 
 ### 7. Immich patch-only image preparation
 
-- **Status / priority:** Pending Verification / High
-- **Last verified:** 2026-12-07.
+- **Status / priority:** Completed / High
+- **Last verified:** 2026-12-09
+- **Completion date:** 2026-12-09
 - **Evidence:** [Patch preparation](../automation/immich-patch-preparation.md) | [December 2 timestamp failure and repair](../troubleshooting/immich-patch-backup-timestamp-2026-12-02.md)
 - **Current accomplishment:** The December 2 scheduled failure was diagnosed as missing systemd completion timestamps despite successful weekly backup. Fail-closed protection and persistent completion recording were implemented. **December 6 actual weekly backup** ran **03:00:02–03:22:15 PST**, recorded matching persistent completion timestamp; backup prerequisite checker **exit 0**, and DB/full-backup freshness checks passed. December 7 controlled reboot cleared failed systemd state; historic incident retained.
-- **What's missing or ongoing:** **Actual December 9 04:00 scheduled patch-preparation execution and corresponding Push heartbeat remain unverified.** A repaired prerequisite and cleared failed-service status do not prove scheduled patch success.
-- **Next action:** After Dec 9 04:00 PST, read updater service result, journal and exit status; confirm backup preconditions, patch selection, actual image preparation if any, genuine patch notification and no automatic deployment.
+- **Latest evidence (Build handoff):** Dec 9 genuine 04:00 scheduled run passed backup prerequisites; Immich v3.4.2, no eligible patch, no deployment or restart.
+- **What's missing or ongoing:** Routine monitoring; no actual new-image pull was required.
+- **Next action:** Continue scheduled patch-only checks; automatic deployment disabled
 - **Dependencies:** Repaired persistent completion timestamps, backup freshness, Docker/registry and systemd notification handler.
 - **Completion criteria:** Scheduled updater runs normally under enforced prerequisites, sends genuine notification, and does not deploy production Immich. Distinguish valid no-update from an observed image pull.
 
@@ -203,56 +213,65 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 
 ### 9. Immich backup failure-path hardening
 
-- **Status / priority:** Pending Verification / High
-- **Last verified:** 2026-11-13
+- **Status / priority:** Completed / High
+- **Last verified:** 2026-12-08
+- **Completion date:** 2026-12-08
 - **Evidence:** [automation/immich-backup.md](../automation/immich-backup.md)
 - **Current accomplishment:** Removed error masking and improved stopped-state handling; syntax checked
-- **What's missing or ongoing:** Controlled recovery tests with failure scenarios
-- **Next action:** Review saved script changes and design safe failure-injection test
+- **Latest evidence (Build handoff):** 17/17 isolated preflight, recovery and completion-marker tests passed; production script and marker unchanged, backup checker exit 0.
+- **What's missing or ongoing:** Mocked failures, not live interruption; source UUID is not independently validated by weekly script.
+- **Next action:** Review optional source UUID hardening separately
 - **Dependencies:** Backup script copy, safe sandbox
 - **Completion criteria:** Failures leave service/data recoverable; errors surfaced
 
 ### 10. Immich external-library re-index investigation
 
-- **Status / priority:** Pending Verification / High
-- **Last verified:** 2026-11-03
+- **Status / priority:** Completed / High
+- **Last verified:** 2026-12-09
+- **Completion date:** 2026-12-09
 - **Evidence:** [troubleshooting/immich-external-library-reindexing.md](../troubleshooting/immich-external-library-reindexing.md)
 - **Current accomplishment:** Probable re-indexing cause and scanning mitigation identified
-- **What's missing or ongoing:** Confirm no new records; separate Burst/Screenshot workflows; thumbnail errors
-- **Next action:** Compare documented deleted asset IDs to current DB records read-only
+- **Latest evidence (Build handoff):** Read-only investigation found 3,087 photos and 965 videos (4,052 total), both paths accessible, read-only mount, periodic scanning and experimental watching disabled; backup prerequisites passed.
+- **What's missing or ongoing:** No forced re-index or production writes; individual historical deleted-ID comparison and long-term recurrence not established by this handoff.
+- **Next action:** Continue read-only observation of external-library behavior
 - **Dependencies:** Read-only archive, DB inspection
 - **Completion criteria:** Repeat observation confirms mechanism and stable mitigation
 
 ### 11. Burst Review automation
 
-- **Status / priority:** In Progress / Medium
-- **Last verified:** 2026-11-03
+- **Status / priority:** Pending Verification / Medium
+- **Last verified:** 2026-12-09
 - **Evidence:** [automation/immich-burst-review.md](../automation/immich-burst-review.md)
 - **Current accomplishment:** Automation implemented; interacts with re-indexing investigation
-- **What's missing or ongoing:** Validate intentional keeps and rerun behavior after incident
-- **Next action:** Run controlled review with kept-photo/album deduplication checks
+- **Latest evidence (Build handoff):** V2 deployed with approval at ~11:23 PST; 39/39 isolated tests passed; six-second grouping, three-photo minimum, face exclusion, dry-run, deduplication, ownership, pending-request and API validation plus collision guard. Correct album distinguished from duplicate name. 181 candidates, 175 protected, 558 KEEP records, 4,265 seen records; album 69→75, 6/6 additions verified, zero failures/unresolved requests, repeat dry-run zero additions, original integrity 5/5. V1 and historical rollback versions preserved.
+- **What's missing or ongoing:** 13/14 gates passed; first genuine scheduled run Dec 10 at 02:50 PST outstanding.
+- **Next action:** Verify first genuine Dec 10 02:50 PST nightly run
 - **Dependencies:** Immich API and incident resolution
-- **Completion criteria:** No reintroduced unwanted assets or duplicate album entries
+- **Completion criteria:** No reintroduced unwanted assets or duplicate album entries; first genuine scheduled V2 run must pass.
 
 ### 12. Screenshot Review automation
 
-- **Status / priority:** Pending Verification / Medium
-- **Last verified:** 2026-11-03
+- **Status / priority:** Completed / Medium
+- **Last verified:** 2026-12-08
+- **Completion date:** 2026-12-08
 - **Evidence:** [troubleshooting/immich-external-library-reindexing.md](../troubleshooting/immich-external-library-reindexing.md)
 - **Current accomplishment:** Python script/systemd timer identified; no evidence it reuploads files
-- **What's missing or ongoing:** Post-incident rerun and deduplication verification
-- **Next action:** Inspect timer and perform single non-destructive album sync test
+- **Latest evidence (Build handoff):** Daily schedule verified with Dec 6 six additions and Dec 7–8 zero missing; 11/11 isolated tests passed, deduplication and dry-run verified. Read-only elevated query resolved interactive Docker permission issue without changing permissions.
+- **What's missing or ongoing:** Exact screenshot metadata dependency; API requested count is not individual response verification. No production writes during tests.
+- **Next action:** Reverify after relevant Immich schema upgrades
 - **Dependencies:** Immich and archive
 - **Completion criteria:** Expected screenshots added once, no unexpected assets
 
 ### 13. Network watchdog
 
-- **Status / priority:** In Progress / Medium
-- **Last verified:** Not verified
+- **Status / priority:** Completed / Medium
+- **Last verified:** 2026-12-09
+- **Completion date:** 2026-12-08
 - **Evidence:** [automation/network-watchdog.md](../automation/network-watchdog.md)
-- **Current accomplishment:** Layered design documented; production deployment not proven
-- **What's missing or ongoing:** Validated timer, journaling, failures and alerts
-- **Next action:** Locate actual script/units; test interface→gateway→internet→Tailscale read-only
+- **Current accomplishment:** Original layered design documented before V2 deployment
+- **Latest evidence (Build handoff):** V2 added active-interface detection, link/gateway/internet/DNS/Tailscale checks, persistent transitions and atomic state. 17/17 V2 isolated tests passed. Dec 8 scheduled V2 failed twice due to unset HOME under systemd; approved V2.1 removed dependency, preserved rollback, passed targeted tests and scheduled runs at 22:09:48 and 22:14:58 PST. Overnight operation verified Dec 9.
+- **What's missing or ongoing:** Full mocked suite not rerun against V2.1; monitoring primarily IPv4, no automatic network recovery.
+- **Next action:** Continue five-minute monitoring and review transition logs
 - **Dependencies:** Ubuntu systemd
 - **Completion criteria:** 5-minute checks log accurate layer-specific failures without auto-repairs
 
@@ -269,12 +288,14 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 
 ### 15. Backup/patch failure notifications
 
-- **Status / priority:** Pending Verification / High
-- **Last verified:** 2026-12-07.
+- **Status / priority:** Completed / High
+- **Last verified:** 2026-12-09
+- **Completion date:** 2026-12-09
 - **Evidence:** [Immich maintenance notifications](../automation/immich-maintenance-notifications.md)
-- **Current accomplishment:** Three maintenance Push monitors and isolated Python systemd success/failure handler implemented. Genuine **Dec 6 weekly backup** success heartbeat and **daily DB replication** success heartbeats (including Dec 7) observed. Prior controlled UP/DOWN recovery, handler failure isolation and notifications passed. Temporary test monitor removed; **eight permanent monitors**, **7 UP, 0 DOWN, 1 UNKNOWN**.
-- **What's missing or ongoing:** First **genuine successful scheduled patch-preparation heartbeat** remains unverified. Same-host Uptime Kuma dependence still limits full-server failure alerts.
-- **Next action:** Correlate Dec 9 04:00 updater service outcome with real patch Push event and inspect UNKNOWN Uptime Kuma monitor before considering completion.
+- **Current accomplishment:** Three maintenance Push monitors and isolated Python systemd success/failure handler implemented. Genuine **Dec 6 weekly backup** success heartbeat and **daily DB replication** success heartbeats (including Dec 7) observed. Prior controlled UP/DOWN recovery, handler failure isolation and notifications passed. Temporary test monitor removed; December 7 snapshot: **eight permanent monitors**, **7 UP, 0 DOWN, 1 UNKNOWN**.
+- **Latest evidence (Build handoff):** Genuine scheduled patch heartbeat verified Dec 9; all three maintenance notification checks passed, including weekly backup and database replication.
+- **What's missing or ongoing:** Same-host monitoring limitation remains; complete-server outage may prevent alerts.
+- **Next action:** Continue routine heartbeat and notification monitoring
 - **Dependencies:** Patch-updater scheduling and successful repair, systemd success/failure handler, Uptime Kuma monitoring service.
 - **Completion criteria:** Weekly, daily DB and patch genuine scheduled heartbeats verified with correct job outcome and clean test monitor removal; no misleading all-UP status.
 
@@ -292,11 +313,12 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 ### 17. Tailscale and SSH remote access
 
 - **Status / priority:** Completed / High
-- **Last verified:** 2026-11-29
+- **Last verified:** 2026-12-09
 - **Evidence:** [networking/tailscale.md](../networking/tailscale.md)
 - **Current accomplishment:** Tailscale and SSH socket active Nov 29
-- **What's missing or ongoing:** Off-LAN path validation before departure
-- **Next action:** Test Tailscale SSH from outside home Wi-Fi before travel
+- **Latest evidence (Build handoff):** Off-LAN Tailscale SSH verified from a remote location on Dec 9.
+- **What's missing or ongoing:** Routine access checks.
+- **Next action:** Repeat off-LAN SSH check before future travel
 - **Dependencies:** Remote client and tailnet
 - **Completion criteria:** Successful real off-LAN key-based SSH session
 
@@ -325,11 +347,12 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 ### 20. Expanded Ansible travel readiness
 
 - **Status / priority:** Completed / High — original automated readiness assessment scope; V3-compatible enhancement verified.
-- **Last verified:** 2026-12-08, 9:04 PM PST.
+- **Last verified:** 2026-12-09
 - **Evidence:** [V2 architecture](../automation/ansible-health-check-v2.md) | [V3 sudo-rs compatibility](../automation/ansible-health-check-v3.md)
 - **Current accomplishment:** Separate V2 assessment verified on December 7 (19 tasks, ATTENTION). On December 8, combined existing health dashboard and expanded readiness within **`homelab-health-check-v3-compatible.yml`**, preserving V1/V2 and the original Docker checker. First native `become -K` approach had a 12-second privilege-escalation prompt timeout with Ubuntu 26.04.1 / sudo-rs 0.2.13; reverted to proven interactive sudo authentication, one prompt per run, and protected password-bearing tasks with `no_log: true`. Production V3 passed **19 tasks, changed=0 failed=0 unreachable=0 skipped=0**. A separate **120-minute sudo cache** was configured and immediately verified.
-- **What's missing or ongoing:** Full two-hour sudo cache duration not time-tested; longer authorization is a **security tradeoff**, not hardening. Off-LAN Tailscale/SSH access and exhaustive readiness classification testing unverified. Latest result **ATTENTION** with 7 UP/1 UNKNOWN Uptime Kuma monitors and 20 available Ubuntu updates.
-- **Next action:** Use non-production controlled tests to document readiness classification branches and test actual Tailscale SSH from off-home-Wi-Fi; review whether 120-minute cached sudo authentication is still justified.
+- **Latest evidence (Build handoff):** Dec 9 V3-compatible assessment passed 19 tasks, zero changes/failures; independent off-LAN SSH verified.
+- **What's missing or ongoing:** Longer cached authorization is a security tradeoff, not hardening. Full sudo-cache duration and exhaustive classification branches remain untested; reboot required, defer until in person.
+- **Next action:** Repeat V3 after approved in-person reboot
 - **Dependencies:** Local Mac Ansible controller, existing key/interactive sudo workflow, V3 and readiness Python helper. Publication of sanitized source remains **separate Project #60**.
 - **Completion criteria:** Evidence-based read-only readiness assessment and V3 integration successfully executed with safe authentication; original Project #20 completed. Follow-up testing doesn't imply a new completion milestone.
 
@@ -347,11 +370,12 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 ### 22. Docker security hardening follow-up
 
 - **Status / priority:** In Progress / High
-- **Last verified:** 2026-11-10
+- **Last verified:** 2026-12-09
 - **Evidence:** [security/audit-2026-11-10.md](../security/audit-2026-11-10.md)
 - **Current accomplishment:** UFW/SSH and container privilege flags audited
-- **What's missing or ongoing:** Socket/capabilities review and router external-exposure check
-- **Next action:** Inventory Docker socket mounts and added Linux capabilities
+- **Latest evidence (Build handoff):** Nine containers inventoried; no privileged containers identified; socket access, AppArmor/seccomp, IPv4/IPv6 firewall, persistence, Portainer exposure and resource usage assessed.
+- **What's missing or ongoing:** Review unnecessary Portainer published port and image pinning, Netdata privileges, firewall persistence after approved maintenance. No remote security changes.
+- **Next action:** Finalize hardening and rollback plan for in-person maintenance
 - **Dependencies:** Access to host and router
 - **Completion criteria:** Document least-privilege findings and verified reachable surface
 
@@ -731,12 +755,14 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 
 ### 57. Docker checker registry failure-path testing
 
-- **Status / priority:** Planned / High
-- **Last verified:** Not verified
+- **Status / priority:** Completed / High
+- **Last verified:** 2026-12-08
+- **Completion date:** 2026-12-08
 - **Evidence:** [automation/docker-application-update-checker.md](../automation/docker-application-update-checker.md)
 - **Current accomplishment:** Normal registry update detection and image-comparison path proved
-- **What's missing or ongoing:** No simulated registry outage, metadata mismatch, auth error or timeout results
-- **Next action:** Run isolated registry-offline test and confirm UNKNOWN without changes
+- **Latest evidence (Build handoff):** 10/10 isolated registry tests passed, including timeout, connection refusal, HTTP 503, UNKNOWN propagation, unaffected application checks and recovery. Nine production containers running; checker zero updates/unknown.
+- **What's missing or ongoing:** Software-level simulations, not live outage; full before/after image inventory not captured.
+- **Next action:** Retain test evidence and rerun after checker changes
 - **Dependencies:** Non-production test harness
 - **Completion criteria:** Controlled error paths show UNKNOWN and do not alter running containers
 
@@ -783,21 +809,13 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
   - [ ] Final public privacy review passed.
   - [ ] GitHub commit IDs and source URLs returned to Roadmap Chat.
 
-### Phase 1 — Reliability and Protection
+### Phase 1 — Reliability and Protection (software first)
 
-- **Retention gate closed:** December 6 scheduled weekly backup automatically expired the November 1 retention directory, preserved newer directories and created a new December 6 directory. **8/8 gates passed**; preserve the 30-day policy, and keep potential 60-day retention under research.
-
-
-**Start now; independent of NAS purchasing.**
-
-- **Immediate:** On **December 9 at 04:00 PST**, verify scheduled patch updater execution (#7), genuine patch Push heartbeat (#15), and the UNKNOWN monitor. **Dec 6 timestamp recording, weekly backup heartbeat, and auto retention expiration were verified**; #59 and #20 completed Dec 7.
-- **Next:** Prove remaining backup-script failure paths, close external-library re-indexing investigation, inspect the unverified Wednesday Dec 9 patch timer and no-deploy guarantee, and test registry failure behavior of the existing Docker checker.
-- **Then:** Audit Docker socket/capability and router exposure risks; validate actual maintenance heartbeats (controlled alert tests already passed), validate separate V2 classification branches and manual off-LAN remote access and test Docker registry failure paths.
-- **Routine:** Maintain Ubuntu, Docker, unattended security patching, Tailscale, Uptime Kuma, Pi-hole and root-disk capacity. Retain older rollback images until updated app functionality is verified; only remove individually confirmed obsolete images.
-
-**Portfolio / automation:** #60 is a planned high-priority source publication workstream; prepare sanitized copies after pre-travel readiness, coordinate safe tests with #57 and obtain publication approval. No production changes required.
-
-**Parallel work:** Security read-only audits and Ansible playbook design can proceed while waiting for scheduled backup evidence. **Dependency:** Destructive test actions must use isolated expendable data, never production drives.
+- Verify Burst Review V2 first genuine nightly run December 10 at 02:50 PST.
+- Coordinate approved source publication (#60) and portfolio evidence (#53).
+- Research retention capacity (#50) and daily copy-only feasibility (#51); preserve 30-day policy until approved.
+- Complete Docker security hardening (#22) and approved Ubuntu reboot in person; verify services and mounts afterward.
+- Continue routine backup, monitoring and application maintenance. No automatic deployment, pruning, or unapproved production changes.
 
 ### Phase 2 — NAS Hardware
 
@@ -833,14 +851,10 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 
 | Date (2026) | Time | Projects | Required evidence |
 | --- | --- | --- | --- |
-| December 9 | After 04:00 | #7 | Scheduled updater exit status, backup prerequisite success, patch selection/preparation, no auto-deployment |
-| December 9 | After 04:00 | #15 | Genuine patch-preparation Push heartbeat correlated with service result |
-| December 9 | After 04:00 | #20 follow-up | Run V2 again; inspect one UNKNOWN monitor and readiness reason |
-| When appropriate | Off-home-Wi-Fi | #20 follow-up | Manually verify actual Tailscale/SSH client access |
+| December 10 | After 02:50 | #11 | Genuine scheduled Burst Review execution, service result, album safety and deduplication |
+| When physically home | Approved maintenance window | #22 / #1 | Hardening plan, controlled reboot and post-maintenance health |
 
-**Previously scheduled gates now satisfied:** Dec 6 weekly backup timestamp and actual weekly Push, Dec 6 retention expiry, and genuine daily DB replication success notification (most recent Dec 7). Project #7 and #15 stay Pending Verification until their respective patch gate.
-
-**December 7 recorded snapshot (~21:37 PST):** 19 Ansible tasks passed, `changed=0 unreachable=0 failed=0`; kernel `7.0.0-48-generic`, root 52%, photos 35%, backup 12%, nine containers, systemd failures 0, Docker updates/unknown 0, Ubuntu phased packages 4, eight monitors (7 UP/0 DOWN/1 UNKNOWN), readiness **ATTENTION**. A green Ansible task recap does not equal READY.
+December 9 patch execution and maintenance heartbeat gates passed (#7/#15). Off-LAN SSH verified. Next weekly backup: December 13 at 03:00 PST.
 
 ## Milestone history kept in original documents
 
@@ -861,11 +875,17 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 | Dec 7 | Scheduled DB replication/notification verified (03:31:37 PST); Ansible V2 separate implementation tested (19/19 tasks, ATTENTION); 26 eligible Ubuntu packages updated, kernel 7.0.0-48 verified after reboot, OpenGym checked; root 52%, nine containers, monitor inventory 7 UP/1 UNKNOWN |
 | Dec 8, 9:04 PM PST | V3-compatible single-play Ansible run verified (19 read-only tasks); sudo-rs prompt timeout diagnosed and compatible method restored; 120-minute sudo cache immediately tested; readiness ATTENTION with 20 Ubuntu updates and 1 UNKNOWN monitor |
 
+| Dec 8, evening | #57, #9, #12 completed after 10, 17 and 11 isolated tests; #13 watchdog V2 passed 17 tests, scheduled HOME failure repaired in V2.1 and two genuine scheduled runs passed |
+| Dec 9, 04:00 PST onward | #7 scheduled patch preparation and #15 genuine maintenance notifications verified; no eligible patch or automatic deployment |
+| Dec 9, morning | #10 external-library investigation completed read-only; off-LAN SSH and overnight watchdog verified |
+| Dec 9, ~11:23 PST | #11 Burst Review V2 deployed, 39 isolated tests, 6 verified additions, 13/14 gates; scheduled proof pending |
+| Dec 9, 11:24 PST | 30/60 milestone verified by Build handoff; no additional hardware spending |
+
 See the repository [README](../README.md) and linked project files for full evidence, previous versions and incident narratives. These dates must **not** be overwritten by the date of this dashboard.
 
 ## Maintenance protocol for this page
 
-After a meaningful milestone (latest: **December 1, 2026**):
+After a meaningful milestone (latest: **December 9, 2026**):
 1. Capture sanitized evidence (actual commands/log excerpts, screenshots only when safe).
 2. Change **only** the affected project's status once the completion criteria are met.
 3. Record the **actual verification date**, not simply the documentation-edit date.

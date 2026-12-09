@@ -244,3 +244,10 @@ Outside review helped identify retention, synchronization frequency, and restore
 The current implementation is a Sunday 03:00 **rsync-based backup/synchronization workflow** with mount checks, storage validation, systemd scheduling, logging, and 30-day deleted-file retention.
 
 Future improvements remain clearly separate from the deployed design: a longer retention window, optional daily copy-only synchronization, and periodic restore testing.
+
+## December 8 — Backup Failure-Path Testing Complete (#9)
+
+The backup safety and recovery harness passed **17/17 isolated tests**: six prerequisite cases, five failure/recovery cases and six completion-marker cases. Checks covered concurrency locking, source/destination mounts, **destination** drive UUID validation, free-space limits, rsync errors, container restart/health recovery and marker integrity. Production script, marker, retention and original backups were unchanged. **Remaining hardening opportunity:** independent validation of the **source-drive UUID** is not yet implemented.
+
+[Detailed test record](immich-backup-failure-tests-2026-12-08.md)
+

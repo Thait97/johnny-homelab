@@ -1,6 +1,6 @@
 # Johnny's Homelab — Project Status & Roadmap
 
-**Last updated:** December 7, 2026 (post-travel reconciliation and verified V2/retention milestones)  
+**Last updated:** December 8, 2026 (V3 enhancement and source-publication progress)  
 **Repository:** [Thait97/johnny-homelab](https://github.com/Thait97/johnny-homelab)  
 **Purpose:** Single source of truth for documented work, open tasks, blockers, and acceptance criteria.
 
@@ -12,26 +12,26 @@
 | --- | ---: |
 | **Total tracked projects/workstreams** | **60** |
 | Completed | 23 |
-| In Progress | 7 |
+| In Progress | 8 |
 | Pending Verification | 5 |
-| Planned | 9 |
+| Planned | 8 |
 | Research | 12 |
 | Blocked / On Hold | 4 |
-| **Planned + Research combined** | **21** |
+| **Planned + Research combined** | **20** |
 
 Counts are derived solely from the 60 unique entries in the master dashboard. **Completion: 38.3% (23/60)**, calculated from actual Completed status entries, not estimated work effort. Completed implementations can still require routine maintenance; separate unfinished verification projects are tracked independently.
 
 ### Three recommended next projects
 
-1. **#7 — Scheduled patch preparation:** Inspect the actual **December 9 04:00 PST** updater service result, safe prereqs and patch decision. The Dec 6 persistent completion timestamp repair is now verified.
-2. **#15 — Genuine patch notification:** Verify the corresponding **December 9 Push heartbeat** and inspect the one UNKNOWN Uptime Kuma monitor. Weekly-backup and daily DB heartbeats have been verified.
-3. **Travel access and reliability:** Manually test off-home-Wi-Fi Tailscale/SSH, review the ATTENTION classification in completed Ansible V2 (#20), and continue planned code-publication (#60) and failure-path testing (#57).
+1. **#60 — Approved source-code publication:** Obtain the six *actual* sanitized staged files, review them and publish/verify them; **do not fabricate replacements**. Publication is In Progress but incomplete.
+2. **#7 / #15 — December 9 scheduled checks:** Verify genuine patch-preparation service execution and actual matching Uptime Kuma Push heartbeat.
+3. **Readiness follow-up (#20):** Inspect one UNKNOWN monitor, 20 available Ubuntu updates, and verify actual off-LAN access. V3 passed 19 tasks but still reported **ATTENTION**.
 
-**Completed December 7:** #20 expanded readiness assessment and #59 automatic 30-day retention expiration. Existing #1 Ubuntu maintenance, #6 DB replication, and Docker/OpenGym work were verified again but are **not new completion counts**.
+**December 8 evidence:** `homelab-health-check-v3-compatible.yml` passed 19 tasks with no changes/failures. One-password-prompt sudo-rs compatibility was verified; the full 120-minute configured sudo cache duration was not independently time-tested.
 
-**Current recorded state, December 7 ~9:37 PM PST:** Root **52%**, photos **35%**, backup **12%**, RAM **2.4/7.2 GiB**, **nine** production containers running, **zero** failed systemd services, Docker app/UNKNOWN updates **0**, **four phased Ubuntu updates**, kernel **7.0.0-48-generic**, Tailscale backend running, no reboot needed. Monitors **7 UP, 0 DOWN, 1 UNKNOWN**; overall **ATTENTION**, not READY. These are point-in-time findings.
+**Current status snapshot from the December 8, 9:04 PM PST Build handoff:** Nine production containers running; root **51%**, photo **35%**, backup **12%**; **4.2 GiB available RAM**; Docker updates **0**, unknown **0**, failed systemd **0**; Ubuntu updates **20**; Uptime Kuma **7 UP, 1 UNKNOWN**; reboot not required. Overall readiness **ATTENTION**, not READY. **Not a live readout.**
 
-**Projects #7 and #15 remain Pending Verification; Project #60 sanitized source publication remains Planned.** No source code was approved for publication. Hardware spending remains on hold.
+**#20 and #59 remain completed**, **#7/#15 pending verification**, **#60 In Progress until source links and contents are verified**. Hardware spending remains on hold.
 
 ## Status definitions
 
@@ -68,7 +68,7 @@ Counts are derived solely from the 60 unique entries in the master dashboard. **
 | [Tailscale and SSH remote access](#tailscale-and-ssh-remote-access) | Completed | High | 2026-11-29 | Test Tailscale SSH from outside home Wi-Fi before travel |
 | [Ansible health-check playbook](#ansible-health-check-playbook) | Completed | High | 2026-12-01 | Run again after next maintenance to confirm clean read-only reporting |
 | [Travel Check Checklist](#travel-check-checklist) | Completed | High | 2026-11-29 | Use checklist on next actual departure and note exceptions |
-| [Expanded Ansible travel readiness](#expanded-ansible-travel-readiness) | Completed | High | 2026-12-07 | Independently test off-LAN Tailscale access and controlled V2 readiness branches as follow-ups |
+| [Expanded Ansible travel readiness](#expanded-ansible-travel-readiness) | Completed | High | 2026-12-08 | Follow up off-LAN test and V3 sudo-rs compatibility limits; readiness ATTENTION |
 | [Root disk capacity monitoring](#root-disk-capacity-monitoring) | Completed | High | 2026-12-01 | Continue routine disk capacity monitoring; keep rollback images until app functionality verification |
 | [Docker security hardening follow-up](#docker-security-hardening-follow-up) | In Progress | High | 2026-11-10 | Inventory Docker socket mounts and added Linux capabilities |
 | [Docker network/firewall persistence](#docker-networkfirewall-persistence) | Completed | High | 2026-11-10 | Recheck IPv4/IPv6 DOCKER-USER rules after next Docker update |
@@ -107,7 +107,7 @@ Counts are derived solely from the 60 unique entries in the master dashboard. **
 | [December 1 production maintenance](#december-1-production-maintenance) | Completed | High | 2026-12-01 | Review maintenance report before next change window |
 | [Docker checker registry failure-path testing](#docker-checker-registry-failure-path-testing) | Planned | High | Not verified | Run isolated registry-offline test and confirm UNKNOWN without changes |
 | [Post-upgrade Uptime Kuma / Portainer functionality](#post-upgrade-uptime-kuma-portainer-functionality) | Completed | High | 2026-12-02 | Continue routine UI/monitor checks; actual scheduled maintenance notifications tracked in #15 |
-| [Publish sanitized Ansible and Python source code](#publish-sanitized-ansible-and-python-source-code) | Planned | High | Not verified | Inspect original playbook and Python helper read-only; prepare sanitized copies for review |
+| [Publish sanitized Ansible and Python source code](#publish-sanitized-ansible-and-python-source-code) | In Progress | High | 2026-12-08 | Obtain exact six approved staged files; publish, privacy-review, verify links and helper paths |
 
 ## Project details — accomplishments, remaining work and completion gates
 
@@ -324,14 +324,14 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 
 ### 20. Expanded Ansible travel readiness
 
-- **Status / priority:** Completed / High — original automated readiness-assessment scope.
-- **Last verified:** 2026-12-07.
-- **Evidence:** [Separate Ansible Health-Check V2 case study](../automation/ansible-health-check-v2.md) | [Original Ansible health checker](../automation/ansible-health-check.md)
-- **Current accomplishment:** Created **`homelab-health-check-v2.yml`** and **`homelab-readiness.py`** separately; original playbook and Docker checker preserved with SHA-256-confirmed initial backups. Added CPU/uptime/memory, storage mounts/capacity, backups/timers/persistent timestamp, Docker health, failed systemd, Tailscale backend, reboot state, maintenance heartbeats and read-only Uptime Kuma SQLite monitor inventory. SSH-agent key-loading and Pi-hole monitor-name whitespace issues diagnosed/fixed. **19 read-only Ansible tasks passed, changed=0 unreachable=0 failed=0**, monitors **7 UP/0 DOWN/1 UNKNOWN**, and **overall ATTENTION**.
-- **What's missing or ongoing:** Manual off-LAN SSH/Tailscale connectivity not yet verified, exhaustive classification-branch testing not documented; four Ubuntu phased updates and patch scheduling remain open. **V2 did not replace original playbook**; publishing source code is separate Project #60.
-- **Next action:** Perform an actual off-home-Wi-Fi Tailscale/SSH test and document controlled READY/ATTENTION/NOT READY branch tests separately without altering production.
-- **Dependencies:** Existing read-only Ansible SSH access, source backup files, Uptime Kuma read-only SQLite monitor data and Python helper.
-- **Completion criteria:** Automated evidence-backed readiness assessment works without modifying production, and clearly distinguishes clean Ansible task execution from READY status; verified Dec 7. Expanded testing is follow-up.
+- **Status / priority:** Completed / High — original automated readiness assessment scope; V3-compatible enhancement verified.
+- **Last verified:** 2026-12-08, 9:04 PM PST.
+- **Evidence:** [V2 architecture](../automation/ansible-health-check-v2.md) | [V3 sudo-rs compatibility](../automation/ansible-health-check-v3.md)
+- **Current accomplishment:** Separate V2 assessment verified on December 7 (19 tasks, ATTENTION). On December 8, combined existing health dashboard and expanded readiness within **`homelab-health-check-v3-compatible.yml`**, preserving V1/V2 and the original Docker checker. First native `become -K` approach had a 12-second privilege-escalation prompt timeout with Ubuntu 26.04.1 / sudo-rs 0.2.13; reverted to proven interactive sudo authentication, one prompt per run, and protected password-bearing tasks with `no_log: true`. Production V3 passed **19 tasks, changed=0 failed=0 unreachable=0 skipped=0**. A separate **120-minute sudo cache** was configured and immediately verified.
+- **What's missing or ongoing:** Full two-hour sudo cache duration not time-tested; longer authorization is a **security tradeoff**, not hardening. Off-LAN Tailscale/SSH access and exhaustive readiness classification testing unverified. Latest result **ATTENTION** with 7 UP/1 UNKNOWN Uptime Kuma monitors and 20 available Ubuntu updates.
+- **Next action:** Use non-production controlled tests to document readiness classification branches and test actual Tailscale SSH from off-home-Wi-Fi; review whether 120-minute cached sudo authentication is still justified.
+- **Dependencies:** Local Mac Ansible controller, existing key/interactive sudo workflow, V3 and readiness Python helper. Publication of sanitized source remains **separate Project #60**.
+- **Completion criteria:** Evidence-based read-only readiness assessment and V3 integration successfully executed with safe authentication; original Project #20 completed. Follow-up testing doesn't imply a new completion milestone.
 
 ### 21. Root disk capacity monitoring
 
@@ -764,31 +764,24 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 
 ### 60. Publish sanitized Ansible and Python source code
 
-- **Status / priority:** Planned / High
+- **Status / priority:** In Progress / High — publication approved; **GitHub publication not completed**.
 - **Category:** GitHub portfolio / automation
-- **Registered:** 2026-12-03
-- **Start date / completion date:** Unknown / Not completed
-- **Last verified:** Not verified
-- **Evidence:** December 3 GitHub Portfolio → Homelab Roadmap handoff; existing [Ansible health check](../automation/ansible-health-check.md) and [Docker application update checker](../automation/docker-application-update-checker.md) documentation
-- **Objective:** Publish reviewable sanitized versions of the actual working playbook and Python checker, preserving their verified underlying logic.
-- **Current accomplishment:** Publication scope proposed; source inspection, sanitization, testing and publication not yet verified.
-- **Next action:** Ask Homelab Build to inspect the existing `homelab-health-check.yml` and `docker-update-check.py` read-only and prepare separate sanitized copies.
-- **Dependencies:** Existing projects #18 and #54; access to original source; safe isolated tests coordinated with #57; secret review and publication approval.
-- **Suggested deliverables:** `examples/ansible-health-check/` containing the playbook, Python checker, README, example inventory, sanitized sample output and optional controlled test examples.
-- **Safety:** Never modify production scripts or services; remove secrets, personal hostnames, sensitive paths, real inventory, notification endpoints and private data. Tests must not deploy, delete resources, change firewall rules or modify backups.
+- **Registered:** 2026-12-03.
+- **Technical preparation / user publication approval:** 2026-12-08.
+- **Last verified:** 2026-12-08 (preparation attested in Roadmap handoff; source files themselves not supplied to Portfolio chat).
+- **Evidence:** [Ansible V3 case study](../automation/ansible-health-check-v3.md) | [Docker checker design](../automation/docker-application-update-checker.md)
+- **Objective:** Publish actual, independently reviewable sanitized Ansible and Python automation instead of summaries alone.
+- **Current accomplishment:** User explicitly approved six locally staged files: `automation/README.md`, `automation/.gitignore`, `automation/ansible/homelab-health-check.yml`, `automation/ansible/inventory.example.ini`, `automation/python/docker-update-check.py`, `automation/python/homelab-readiness.py`. Handoff reports **174-line** V3-compatible Ansible playbook, **197-line** Docker checker, **309-line** readiness helper (**680 source lines total**), and 152-line README. Sanitized Python/Ansible syntax checks passed, original production checksums preserved, and six-file credential-pattern scan returned zero matches.
+- **What's missing or ongoing:** The **actual approved staged file contents have not been transferred to this GitHub Portfolio session**, so the six source files are not yet in GitHub. Therefore repository content integrity, relative Python helper paths, published-source behavior, live links and final privacy review cannot be confirmed. Pre-publication pattern scanning is not a comprehensive audit, nor production execution of the sanitized files.
+- **Next action:** Obtain the **exact six staged files** from Homelab Build/Mac without inventing or rewriting code, inspect them securely, publish only the approved package, verify content integrity, relative paths, links and final public-facing privacy scan.
+- **Dependencies:** Original six staged sanitized files; approval already recorded; GitHub write access; privacy review and safe test evidence. Do not modify original production source/scripts.
 - **Completion criteria:**
-  - [ ] Original working files inspected.
-  - [ ] Sanitized Ansible playbook committed.
-  - [ ] Sanitized Python checker committed.
-  - [ ] Example inventory included.
-  - [ ] README explains architecture, prerequisites, usage and safety.
-  - [ ] Non-destructive tests and expected results documented.
-  - [ ] All files and outputs reviewed for exposed secrets.
-  - [ ] GitHub links verified.
-  - [ ] Technical reviewer can understand the code and reproduce non-destructive tests.
-- **Ownership:** Roadmap tracks; Build inspects and tests; GitHub Portfolio publishes after approval.
-
-## Four-phase priority roadmap
+  - [ ] All six original approved files committed.
+  - [ ] Published file contents inspected/verified against staged copies.
+  - [ ] Relative helper paths and example inventory checked.
+  - [ ] Automation README and root README source links work.
+  - [ ] Final public privacy review passed.
+  - [ ] GitHub commit IDs and source URLs returned to Roadmap Chat.
 
 ### Phase 1 — Reliability and Protection
 
@@ -866,6 +859,7 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 | Dec 2, evening | Implemented persistent timestamp recording; manual updater dry run exit 0 (no eligible patch, no deployment); Uptime Kuma five original monitors, manual iPhone notification, Mac-observed DOWN/UP events and Portainer functions verified; three maintenance Push monitors controlled-tested, scheduled run proof pending |
 | Dec 6, 03:00–03:22 PST | Scheduled full Immich backup completed; persistent completion timestamp correctly recorded, November 1 retention directory automatically expired, newer retention preserved and genuine weekly Push confirmed |
 | Dec 7 | Scheduled DB replication/notification verified (03:31:37 PST); Ansible V2 separate implementation tested (19/19 tasks, ATTENTION); 26 eligible Ubuntu packages updated, kernel 7.0.0-48 verified after reboot, OpenGym checked; root 52%, nine containers, monitor inventory 7 UP/1 UNKNOWN |
+| Dec 8, 9:04 PM PST | V3-compatible single-play Ansible run verified (19 read-only tasks); sudo-rs prompt timeout diagnosed and compatible method restored; 120-minute sudo cache immediately tested; readiness ATTENTION with 20 Ubuntu updates and 1 UNKNOWN monitor |
 
 See the repository [README](../README.md) and linked project files for full evidence, previous versions and incident narratives. These dates must **not** be overwritten by the date of this dashboard.
 

@@ -311,3 +311,24 @@ The workflow now automatically identifies likely burst-photo sequences and place
 It also remembers previously reviewed assets so intentionally kept photos are not repeatedly surfaced.
 
 The project evolved from a simple photo-detection script into a state-aware automation system built around database records
+
+## December 9 — Burst Review V2 Controlled Deployment (#11 Pending Verification)
+
+An approved V2 deployment was completed at approximately **11:23 AM PST**. The Python workflow uses **six-second** grouping, a **three-photo** minimum, face exclusion, dry-run mode, duplicate prevention, album ownership validation, pending-request tracking, API result verification and maintenance collision prevention.
+
+Two albums had the same display name; the intended album was distinguished by its UUID, which is **not published**. Ownership protection also handles empty albums.
+
+| Observed result | Value |
+| --- | ---: |
+| Isolated regression tests | **39/39 pass** |
+| Eligible candidates | 181 |
+| Protected candidates | 175 |
+| Existing KEEP records | 558 |
+| Seen-history records | 4,265 |
+| Album membership | **69 → 75** |
+| Controlled additions | **6/6 successful** |
+| API failures / unresolved requests | 0 / 0 |
+| Second dry-run additional proposals | 0 |
+| Original-file integrity sampling | **5/5 pass** |
+
+V1 and three historic rollback versions preserved. **13/14 completion gates satisfied.** The remaining gate is the **first real scheduled December 10 02:50 PST nightly run**. Do not declare Project #11 completed based on the manual deployment or isolated tests alone. No production asset deletion or bulk changes are authorized by this documentation.

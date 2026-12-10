@@ -280,3 +280,10 @@ portainer:9443
 instead of depending on changing container IP addresses.
 
 This was a useful lesson in Docker networking and service-name
+
+## December 9 Evening — Eight Monitors UP, Portainer 2.45.5
+
+The controlled security-maintenance verification at approximately **20:38 PST** recorded **8/8 Uptime Kuma monitors UP** after the Portainer CE **2.45.4 → 2.45.5** upgrade. Portainer management access over HTTPS **9443** was verified and unused published port **8000** was removed. Existing Portainer configuration and rollback resources were preserved. This is a **dated post-maintenance snapshot**, not proof of indefinite monitor availability.
+
+[Portainer/Docker security validation](../security/docker-security-hardening-2026-12-09.md).
+

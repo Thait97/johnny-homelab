@@ -251,3 +251,26 @@ The backup safety and recovery harness passed **17/17 isolated tests**: six prer
 
 [Detailed test record](immich-backup-failure-tests-2026-12-08.md)
 
+## December 9 Evening — Longer Retention and Daily Backup Research (#50 and #51)
+
+### Project #50 — Approved 90-day target, not deployed
+
+**Status: In Progress — paused.** Current production deleted-file retention is **30 days**, unchanged. A read-only capacity review recorded:
+
+| Measure | Recorded |
+| --- | ---: |
+| Current retention storage | 5.5 GiB |
+| Retained files | 3,337 |
+| Dated retention directories | 6 |
+| Projected storage at 90 days | 16.5 GiB |
+| Estimated additional capacity | 11 GiB |
+| Available independent backup space | 769 GiB |
+
+The **16.5 GiB** estimate assumes similar future retention volume; it is a **projection**, not a measurement of 90-day operation. The user approved a **90-day target subject to isolated expiration testing and preservation of all backups**. No production retention setting was changed. Next: controlled test of age-based expiry/recovery behavior, then separately approve/verify any deployment.
+
+### Project #51 — Daily copy-only backup, assessment only
+
+**Status: In Progress — paused.** Proposed daily copy-only protection would preserve the Sunday full backup, avoid deleting or overwriting existing backups, validate both storage mounts and coordinate with the shared maintenance lock. An estimated **201 GiB outside the currently backed-up Immich directory** needs an independent coverage inventory before designing capacity or scope.
+
+No daily photo copy job or timer has been deployed. A ~24-hour copy recovery-point goal is **conditional** on completing and successfully running a future implementation; it is not an achieved recovery objective. Isolated tests, a production dry run and user authorization would be prerequisites.
+

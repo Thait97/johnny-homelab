@@ -68,3 +68,10 @@ Post-travel maintenance was successful, but **the single UNKNOWN monitor, off-LA
 ## What was learned
 
 Phased apt updates should not be forced merely to force a zero-updates counter; controlled kernel reboots require service and mount checks; application rollback preparation is separate from image update success; and green Ansible task status must not be confused with an all-clear readiness assessment.
+
+## December 9 Evening — Later Ubuntu Security Maintenance and Controlled Reboot
+
+A subsequent approved Ubuntu security update and controlled reboot were completed. Post-reboot checks verified photo and independent backup mounts, backup prerequisites, timer schedules and **IPv4/IPv6 firewall persistence**. The host reported **zero outstanding APT updates**, **no additional reboot required**, **zero failed systemd units** and **nine running production containers**.
+
+This is distinct from the **December 7** entry above, which correctly recorded four phased updates at that earlier observation. The evening **December 9** results supersede those values *for that specific snapshot*, not for the historical Dec 7 event. [Companion Docker/Portainer security case study](../security/docker-security-hardening-2026-12-09.md).
+

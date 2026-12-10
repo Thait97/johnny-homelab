@@ -67,7 +67,7 @@ My change workflow is **inspect → isolate the fault → validate prerequisites
 
 ## December 9, 2026 — 50% milestone
 
-**30 of 60 roadmap projects verified completed (50.0%), with no additional hardware spending.** The [master tracker](docs/PROJECT-STATUS.md) was reconciled separately by the Roadmap chat; this README summarizes its documented milestones.
+**30 of 60 roadmap projects were verified completed at the earlier 50.0% checkpoint, with no additional hardware spending; the later evening milestone is 31/60 (51.7%)**. The [master tracker](docs/PROJECT-STATUS.md) was reconciled separately by the Roadmap chat; this README summarizes its documented milestones.
 
 - **Safety under failure:** [10/10 Docker registry simulations](troubleshooting/docker-registry-failure-testing-2026-12-08.md) and [17/17 backup failure tests](automation/immich-backup-failure-tests-2026-12-08.md) passed. Tests were isolated, not production network or drive outages.
 - **Scheduled automation:** [Screenshot Review](automation/screenshot-review-verification-2026-12-08.md) passed 11/11 isolated tests and demonstrated successful scheduled album synchronization without duplicate entries.
@@ -78,9 +78,17 @@ My change workflow is **inspect → isolate the fault → validate prerequisites
 
 **Engineering evidence:** 94 isolated tests passed across registry (10), backup (17), screenshot (11), watchdog V2 (17) and Burst V2 (39). Not all 94 tests were production execution tests.
 
+## December 9 Evening — Security Hardening and 51.7% Completion
+
+The Roadmap Chat verified **31 of 60 projects completed (51.7%)** after scoped [Docker and Portainer hardening](security/docker-security-hardening-2026-12-09.md) passed **10/10 gates**. Portainer CE **2.45.5** is pinned to an exact image digest, unused port **8000** is no longer published, and HTTPS management on **9443** was verified. Firewall persistence, protected rollback resources, access and nine running containers were checked. **Eight Uptime Kuma monitors were UP** at the evening verification. Residual socket, TLS trust and off-LAN access risks remain documented.
+
+[Ubuntu maintenance follow-up](maintenance/ubuntu-docker-maintenance-2026-12-07.md) records the later approved security update and controlled reboot. **Project #50:** a 90-day retention *target* has been approved for testing, but production stays at **30 days**. **Project #51:** daily copy-only photo backup is assessment-only and not installed. Both are paused. **Project #11:** Burst Review V2 is still awaiting its genuine December 10 02:50 PST scheduled check. **Project #60:** approved sanitized code is not yet published.
+
+This milestone used **$0 additional hardware spending**; hardware purchases remain on hold.
+
 ## Status, roadmap and contact
 
-[**Project Status & Roadmap**](docs/PROJECT-STATUS.md) is the single project register. It distinguishes completed implementations from pending verification, research and hardware holds. The December 9 morning handoff reported **nine running production containers**, a clean 19-task Ansible V3-compatible check, and actual off-LAN Tailscale SSH access. It also recorded **one outstanding Ubuntu update and a pending reboot**. This is dated evidence, **not live monitoring** or a new READY classification.
+[**Project Status & Roadmap**](docs/PROJECT-STATUS.md) is the single project register. It distinguishes completed implementations from pending verification, research and hardware holds. The December 9 **evening post-reboot** handoff reported nine running production containers, eight Uptime Kuma monitors UP, 19 Ansible tasks passed, no failed systemd services, no remaining APT updates and no new reboot requirement. Earlier morning pending-update/reboot findings remain valid as historical observations. This is **dated evidence**, not live monitoring or a fresh READY classification.
 
 **Career focus:** Help Desk, IT Support, IT Operations and Junior Linux Administration.  
 **LinkedIn:** [Thai Tran](https://www.linkedin.com/in/thai-tran-a00534214/)

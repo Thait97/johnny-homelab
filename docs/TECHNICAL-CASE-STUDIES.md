@@ -1,6 +1,6 @@
 # Technical Case Studies
 
-Six selected projects from a personally operated Linux homelab. Each entry links to deeper evidence and identifies the tested scope and untested limitations. These are **personal infrastructure projects**, not claims of enterprise production experience.
+Selected projects from a personally operated Linux homelab. Each entry links to deeper evidence and identifies the tested scope and untested limitations. These are **personal infrastructure projects**, not claims of enterprise production experience.
 
 ## 1. Linux root storage expansion — LVM and ext4
 
@@ -139,6 +139,22 @@ Six selected projects from a personally operated Linux homelab. Each entry links
 **Interview question:** How do you simulate a missing backup mount safely without disconnecting a real production storage drive?
 
 [Registry test record](../troubleshooting/docker-registry-failure-testing-2026-12-08.md) · [Backup test record](../automation/immich-backup-failure-tests-2026-12-08.md) · [Screenshot Review verification](../automation/screenshot-review-verification-2026-12-08.md)
+
+## 9. Docker and Portainer Security Hardening — scoped risk reduction
+
+**Problem:** The personal Ubuntu host's Docker and Portainer management surfaces needed a controlled security review and reduced unnecessary exposure.
+
+**Investigation:** Inventoried all nine containers, checked privileged flags and Docker API listener exposure, audited IPv4/IPv6 firewall persistence and Portainer access/rollback readiness.
+
+**Decision:** Preserve the HTTPS management surface on **9443** but remove unused port **8000**; pin the Portainer **2.45.5** image by exact digest, verify configuration backup and independent data volume, and preserve rollback containers/images through the controlled upgrade.
+
+**Evidence:** At the December 9 **20:38 PST** verification, **10/10 scoped gates passed**, nine containers ran, eight Uptime Kuma monitors were UP, 19 Ansible tasks passed, no failed systemd services, and the unused port refused connection. Firewall rules persisted across reboot.
+
+**Limits:** Docker socket permissions, TLS trust and independent post-reboot off-LAN testing remain security considerations. No penetration test or global hardening guarantee is implied.
+
+**Technical interview question:** Why does removing Docker API TCP listeners not eliminate the security risk of mounting the Docker socket into another container?
+
+[Security case study](../security/docker-security-hardening-2026-12-09.md) · [Original audit](../security/audit-2026-11-10.md)
 
 ## Architecture and verification boundaries
 

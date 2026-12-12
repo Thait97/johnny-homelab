@@ -1,6 +1,6 @@
 # Johnny's Homelab — Project Status & Roadmap
 
-**Last updated:** December 9, 2026 (evening security maintenance; 51.7%)
+**Last updated:** December 11, 2026 (sanitized source publication verified; 53.3%)
 **Repository:** [Thait97/johnny-homelab](https://github.com/Thait97/johnny-homelab)  
 **Purpose:** Single source of truth for documented work, open tasks, blockers, and acceptance criteria.
 
@@ -11,24 +11,24 @@
 | Metric | Count |
 | --- | ---: |
 | **Total tracked projects/workstreams** | **60** |
-| Completed | 31 |
-| In Progress | 7 |
+| Completed | 32 |
+| In Progress | 6 |
 | Pending Verification | 1 |
 | Planned | 7 |
 | Research | 10 |
 | Blocked / On Hold | 4 |
 | **Planned + Research combined** | **17** |
 
-Counts are derived solely from the 60 unique entries in the master dashboard. **Completion: 51.7% (31/60)**, calculated from actual Completed status entries, not estimated work effort. Completed implementations can still require routine maintenance; separate unfinished verification projects are tracked independently.
+Counts are derived solely from the 60 unique entries in the master dashboard. **Completion: 53.3% (32/60)**, calculated from actual Completed status entries, not estimated work effort. Completed implementations can still require routine maintenance; separate unfinished verification projects are tracked independently.
 
 ### Software-first roadmap — Road to 60%
 
-**31 completed, 29 remaining (5 software and 24 hardware-dependent projects).** No additional hardware spending. Hardware purchases remain on hold.
+**32 completed, 28 remaining (4 software and 24 hardware-dependent projects).** No additional hardware spending. Hardware purchases remain on hold.
 
 | Software project | Status | Next action |
 | --- | --- | --- |
 | #11 Burst Review | Pending Verification | Verify Dec 10 02:50 PST genuine non-skipped run |
-| #60 Source publication | In Progress | Publish exact six approved files and verify |
+| #60 Source publication | Completed | Exact six approved ZIP files publicly published and verified December 11 |
 | #53 Portfolio evidence | In Progress | Coordinate sanitized evidence |
 | #50 Retention review | In Progress — paused | Approved 90-day target; test before deployment; production remains 30 days |
 | #51 Daily copy-only backup | In Progress — paused | Assessment complete; implementation and verification pending |
@@ -113,7 +113,7 @@ Hardware-dependent projects: #26–49 (24). Completing five remaining software w
 | [December 1 production maintenance](#december-1-production-maintenance) | Completed | High | 2026-12-01 | Review maintenance report before next change window |
 | [Docker checker registry failure-path testing](#docker-checker-registry-failure-path-testing) | Completed | High | 2026-12-08 | Retain test evidence and rerun after checker changes |
 | [Post-upgrade Uptime Kuma / Portainer functionality](#post-upgrade-uptime-kuma-portainer-functionality) | Completed | High | 2026-12-02 | Continue routine UI/monitor checks; actual scheduled maintenance notifications tracked in #15 |
-| [Publish sanitized Ansible and Python source code](#publish-sanitized-ansible-and-python-source-code) | In Progress | High | 2026-12-08 | Obtain exact six approved staged files; publish, privacy-review, verify links and helper paths |
+| [Publish sanitized Ansible and Python source code](#publish-sanitized-ansible-and-python-source-code) | Completed | High | 2026-12-11 | Retain reviewed source history and recheck privacy for future changes |
 
 ## Project details — accomplishments, remaining work and completion gates
 
@@ -798,63 +798,15 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 
 ### 60. Publish sanitized Ansible and Python source code
 
-- **Status / priority:** In Progress / High — publication approved; **GitHub publication not completed**.
-- **Category:** GitHub portfolio / automation
-- **Registered:** 2026-12-03.
-- **Technical preparation / user publication approval:** 2026-12-08.
-- **Last verified:** 2026-12-08 (preparation attested in Roadmap handoff; source files themselves not supplied to Portfolio chat).
-- **Evidence:** [Ansible V3 case study](../automation/ansible-health-check-v3.md) | [Docker checker design](../automation/docker-application-update-checker.md)
-- **Objective:** Publish actual, independently reviewable sanitized Ansible and Python automation instead of summaries alone.
-- **Current accomplishment:** User explicitly approved six locally staged files: `automation/README.md`, `automation/.gitignore`, `automation/ansible/homelab-health-check.yml`, `automation/ansible/inventory.example.ini`, `automation/python/docker-update-check.py`, `automation/python/homelab-readiness.py`. Handoff reports **174-line** V3-compatible Ansible playbook, **197-line** Docker checker, **309-line** readiness helper (**680 source lines total**), and 152-line README. Sanitized Python/Ansible syntax checks passed, original production checksums preserved, and six-file credential-pattern scan returned zero matches.
-- **What's missing or ongoing:** The **actual approved staged file contents have not been transferred to this GitHub Portfolio session**, so the six source files are not yet in GitHub. Therefore repository content integrity, relative Python helper paths, published-source behavior, live links and final privacy review cannot be confirmed. Pre-publication pattern scanning is not a comprehensive audit, nor production execution of the sanitized files.
-- **Next action:** Obtain the **exact six staged files** from Homelab Build/Mac without inventing or rewriting code, inspect them securely, publish only the approved package, verify content integrity, relative paths, links and final public-facing privacy scan.
-- **Dependencies:** Original six staged sanitized files; approval already recorded; GitHub write access; privacy review and safe test evidence. Do not modify original production source/scripts.
-- **Completion criteria:**
-  - [ ] All six original approved files committed.
-  - [ ] Published file contents inspected/verified against staged copies.
-  - [ ] Relative helper paths and example inventory checked.
-  - [ ] Automation README and root README source links work.
-  - [ ] Final public privacy review passed.
-  - [ ] GitHub commit IDs and source URLs returned to Roadmap Chat.
-
-### Phase 1 — Reliability and Protection (software first)
-
-- Verify Burst Review V2 first genuine nightly execution December 10, 02:50 PST.
-- Coordinate approved source publication (#60) and portfolio evidence (#53).
-- Resume paused #50 and #51 only in a later authorized session. Approved retention target is 90 days; production remains 30 days. Preserve existing backup files and weekly schedule.
-- Assess independent backup coverage of approximately 201 GiB outside the currently backed-up Immich directory.
-- Docker security hardening (#22) and Ubuntu maintenance completed Dec 9; verify off-LAN connectivity after reboot and retain residual security considerations.
-- No automatic deployments, pruning, purchases or unapproved production modifications.
-
-### Phase 2 — NAS Hardware
-
-**On hold for purchases; safe research/CAD work can proceed independently.**
-
-- Compare **five-bay shelf cage** against **six-bay printed enclosure**, and decide whether a custom 2U mounting concept is physically plausible.
-- Establish measured M720q SATA boot-carrier, riser, HBA/ASM1166, lid and fan clearances; do not assume dual compatibility.
-- Complete six-drive power/spin-up budget, safe wiring, protection and shutdown sequencing; model HDD airflow and cooling.
-- Select direct-disk controller and verified connectors; only then approve parts/HDD purchases and validate individual disk/SMART visibility.
-- Create ZFS layout on verified **new empty** disks, then test scrubs, SMB/NFS access and **independent** backup/restore.
-
-**Hard dependencies:** Enclosure choice → controller connectors and drive-power design → safe assembly → ZFS pool → shares. Never format either existing M720q SSD or current Ubuntu photo/backup disks.
-
-### Phase 3 — Rack Infrastructure
-
-**Concept work can run in parallel with Phase 2; purchases depend on verified dimensions.**
-
-- Finalize all-black 18U/19-inch layout, equipment heights, rack depth, airflow, shelf loads and cables.
-- Build/export rack visualization in Homelable on the Mac; validate real-world clearances in Onshape/Fusion only when real CAD files exist.
-- Choose rack-ready patch panel, switch/2.5GbE adapters, dashboard display and UPS after port/power/space budgets.
-- Test safe wiring, sustained airflow and UPS behavior before trusting rack operation unattended.
-
-### Phase 4 — Future Compute and Services
-
-**Research can proceed; deployment is dependent on stable NAS and network.**
-
-- Scope Intel Quick Sync Jellyfin mini PC and expected local metadata/transcode needs.
-- Decide if dedicated infrastructure mini PCs/Raspberry Pi improve resilience; do not duplicate healthy services merely to use hardware.
-- Keep AI/RTX 3090 workstation explicitly optional and power/cooling/budget-gated.
-- Only attempt media/Immich migration after tested NAS shares, complete independent backups, documented rollback and verified restore.
+- **Status / priority:** Completed / High — all original publication gates satisfied.
+- **Registered:** December 3, 2026; **user approval:** December 8, 2026.
+- **Actual completion date:** **December 11, 2026**.
+- **Evidence:** [Automation README](../automation/README.md) | [Ansible playbook](../automation/ansible/homelab-health-check.yml) | [Docker checker](../automation/python/docker-update-check.py) | [Readiness checker](../automation/python/homelab-readiness.py) | [Example inventory](../automation/ansible/inventory.example.ini) | [Ignore rules](../automation/.gitignore).
+- **Verified accomplishment:** Exactly six approved sanitized files were extracted from the user-supplied `homelab-source-20261211.zip`, inspected and published without modifications. After publishing, all six files were fetched independently from GitHub and **each Git blob SHA matched the source ZIP byte-for-byte**. Relative Python helper paths in the Ansible playbook and documentation links were verified. Both Python scripts passed syntax parsing, Ansible YAML parsed as one play with 19 tasks, and a sensitive-pattern scan/manual review found no obvious embedded credentials, tokens, SSH keys or private inventory.
+- **Published code:** Ansible playbook **174 lines**; updated December 11 Docker update checker **257 lines** (with GHCR reliability improvements); readiness Python helper **309 lines**. The three source-code files total **740 lines**.
+- **Limitations:** Privacy review is not a comprehensive security audit. These examples assume local backup scripts, container names, monitoring schema and other environment-specific dependencies. **Original production execution and syntax checking of sanitized published copies are separate facts.** No production server was modified during publication.
+- **Completion gate:** Six source files published and content independently verified; example inventory/relative links checked; final public-facing privacy review and root README navigation completed; commit references returned. **Completed December 11.**
+- **Next action:** Feature source links in recruiting material; require new privacy/syntax review for future source changes.
 
 ## Next scheduled verification (Pacific Standard Time)
 
@@ -892,12 +844,13 @@ No further production changes authorized for Dec 9 evening.
 | Dec 9, 11:24 PST | 30/60 milestone verified by Build handoff; no additional hardware spending |
 
 | Dec 9, 20:38 PST | #22 completed 10/10 gates; approved Ubuntu security update and reboot, Portainer CE 2.45.5 digest pin and unused port removal verified; 31/60 (51.7%). #50 90-day target approved but not deployed; #51 assessment paused. |
+| Dec 11 | #60 sanitized automation publication completed; six exact ZIP sources verified against public Git blob hashes; README navigation linked; **32/60 (53.3%)** |
 
 See the repository [README](../README.md) and linked project files for full evidence, previous versions and incident narratives. These dates must **not** be overwritten by the date of this dashboard.
 
 ## Maintenance protocol for this page
 
-After a meaningful milestone (latest: **December 9, 2026**):
+After a meaningful milestone (latest: **December 11, 2026**):
 1. Capture sanitized evidence (actual commands/log excerpts, screenshots only when safe).
 2. Change **only** the affected project's status once the completion criteria are met.
 3. Record the **actual verification date**, not simply the documentation-edit date.

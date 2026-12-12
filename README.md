@@ -50,11 +50,18 @@ Mac / Ansible controller ---- SSH / Tailscale ---- Ubuntu + Docker
 
 ## Automation source code
 
-**Publication in progress — Project #60.** Six sanitized automation files have been prepared and approved for publication, but the actual staged files have **not yet been received in this GitHub documentation session**, so their source contents are **not currently in this repository**. No unreviewed replacement code is presented as authentic.
+**Project #60 completed December 11, 2026.** The six user-approved sanitized files have been published and independently fetched from GitHub. **All six published Git blob hashes match the original ZIP archive exactly.** No substitute code was invented.
 
-The publication package will include a V3-compatible Ansible playbook, example inventory, Python Docker update checker, Python readiness helper, README and `.gitignore`. The sanitized files have reportedly passed syntax checks and a credential-pattern scan; **this is not a comprehensive security audit or production execution of the sanitized copies**.
+| Source file | Purpose |
+| --- | --- |
+| [Automation README](automation/README.md) | Architecture, setup, safeguards and validation boundaries |
+| [Ansible playbook](automation/ansible/homelab-health-check.yml) | Health dashboard and expanded readiness orchestration |
+| [Example inventory](automation/ansible/inventory.example.ini) | Reserved documentation-only address |
+| [Docker update checker](automation/python/docker-update-check.py) | Registry/OCI comparison and GHCR reliability logic |
+| [Readiness checker](automation/python/homelab-readiness.py) | Docker, storage, backup, timer, Uptime Kuma and readiness assessment |
+| [.gitignore](automation/.gitignore) | Excludes local inventory, secrets, database copies and caches |
 
-Until the source files are available, see [Ansible V3 design](automation/ansible-health-check-v3.md), [V2 readiness](automation/ansible-health-check-v2.md), and [Docker checker design](automation/docker-application-update-checker.md). The [project tracker](docs/PROJECT-STATUS.md) records the publication gates.
+Both Python files passed syntax parsing, the playbook's YAML structure and 19 tasks were verified, and imports and relative helper paths were checked. The uploaded files were reviewed for obvious secrets and personal infrastructure information. This is **not** a comprehensive security audit or production execution test of the sanitized copies. See the [automation README](automation/README.md) for operating restrictions.
 
 ## Operational approach and selected investigations
 
@@ -74,7 +81,7 @@ My change workflow is **inspect → isolate the fault → validate prerequisites
 - **Networking:** [Network Watchdog V2.1](troubleshooting/network-watchdog-v21-2026-12-08.md) fixed a real systemd environment error (missing `HOME`), then passed targeted tests and actual five-minute scheduled checks. No automatic network restarts enabled.
 - **Immich maintenance:** [Scheduled patch preparation](automation/immich-patch-preparation.md) ran successfully on December 9 with **no eligible patch, download or deployment**; [all three maintenance Push heartbeat types](automation/immich-maintenance-notifications.md) were verified.
 - **External library:** [Read-only investigation](troubleshooting/immich-external-library-reindexing.md) verified 4,052 indexed external assets and disabled automated scanning/watch behavior for the investigated setup. No claim of permanent prevention.
-- **Still pending:** [Burst Review V2](automation/immich-burst-review.md) passed 39 isolated tests and a controlled six-photo addition, but its **first December 10 nightly execution** has not yet been verified. Project #60 source code is still unpublished; [Docker security hardening](security/audit-2026-11-10.md) still requires planned in-person work.
+- **Still pending:** [Burst Review V2](automation/immich-burst-review.md) passed 39 isolated tests and a controlled six-photo addition, but its **first December 10 nightly execution** has not yet been verified. Project #60 source is now published and independently verified; [Docker security hardening](security/audit-2026-11-10.md) still requires planned in-person work.
 
 **Engineering evidence:** 94 isolated tests passed across registry (10), backup (17), screenshot (11), watchdog V2 (17) and Burst V2 (39). Not all 94 tests were production execution tests.
 

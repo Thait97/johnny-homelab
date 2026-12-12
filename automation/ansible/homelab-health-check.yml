@@ -1,0 +1,174 @@
+---
+- name: Homelab health check
+  hosts: homelab
+  gather_facts: false
+
+  vars_prompt:
+    - name: sudo_password
+      prompt: "Enter admin sudo password"
+      private: true
+
+  tasks:
+    - name: Get uptime
+      ansible.builtin.command: uptime -p
+      register: uptime_result
+      changed_when: false
+
+    - name: Get memory
+      ansible.builtin.shell: free -h | awk '/^Mem:/ {print $3 " used / " $2 " total | " $7 " available"}'
+      register: memory_result
+      changed_when: false
+
+    - name: Get root disk usage
+      ansible.builtin.shell: df -h / | awk 'NR==2 {print $5 " used (" $3 " / " $2 ")"}'
+      register: root_disk_result
+      changed_when: false
+
+    - name: Get photo drive usage
+      ansible.builtin.shell: df -h /mnt/photos | awk 'NR==2 {print $5 " used (" $3 " / " $2 ")"}'
+      register: photos_disk_result
+      changed_when: false
+
+    - name: Get backup drive usage
+      ansible.builtin.shell: df -h /mnt/immich-backup | awk 'NR==2 {print $5 " used (" $3 " / " $2 ")"}'
+      register: backup_disk_result
+      changed_when: false
+
+    - name: Get Docker container count
+      ansible.builtin.command:
+        argv:
+          - sudo
+          - -S
+          - -p
+          - ""
+          - docker
+          - ps
+          - -q
+        stdin: "{{ sudo_password }}"
+        stdin_add_newline: true
+      register: docker_result
+      changed_when: false
+      no_log: true
+
+    - name: Get Tailscale status
+      ansible.builtin.command: tailscale status
+      register: tailscale_result
+      changed_when: false
+
+    - name: Get Immich backup timer
+      ansible.builtin.command: systemctl is-active immich-weekly-backup.timer
+      register: backup_timer_result
+      changed_when: false
+
+    - name: Get next Immich backup
+      ansible.builtin.command: systemctl show immich-weekly-backup.timer --property=NextElapseUSecRealtime --value
+      register: backup_next_result
+      changed_when: false
+
+    - name: Get failed systemd services
+      ansible.builtin.shell: systemctl --failed --no-legend --no-pager | grep -c '●' || true
+      register: failed_services_result
+      changed_when: false
+
+    - name: Get available updates
+      ansible.builtin.shell: apt list --upgradable 2>/dev/null | tail -n +2 | wc -l
+      register: updates_result
+      changed_when: false
+
+    - name: Check Docker application updates
+      ansible.builtin.command:
+        argv:
+          - timeout
+          - "150"
+          - sudo
+          - -S
+          - -p
+          - ""
+          - python3
+          - -c
+          - "{{ lookup('file', playbook_dir + '/../python/docker-update-check.py') }}"
+        stdin: "{{ sudo_password }}"
+        stdin_add_newline: true
+      register: docker_updates_result
+      changed_when: false
+      failed_when: false
+      no_log: true
+
+    - name: Process Docker update results
+      ansible.builtin.set_fact:
+        docker_updates: "{{ (docker_updates_result.stdout | from_json) if docker_updates_result.rc == 0 else {} }}"
+
+    - name: Homelab dashboard
+      ansible.builtin.debug:
+        msg:
+          - "========================================"
+          - "        HOMELAB HEALTH DASHBOARD"
+          - "========================================"
+          - "Server:        Example Homelab"
+          - "Uptime:        {{ uptime_result.stdout }}"
+          - "Memory:        {{ memory_result.stdout }}"
+          - "Root disk:     {{ 'OK' if (root_disk_result.stdout.split('%')[0] | int) < 65 else 'WATCH' if (root_disk_result.stdout.split('%')[0] | int) < 80 else 'ALERT' }} — {{ root_disk_result.stdout }}"
+          - "Photos:        {{ 'OK' if (photos_disk_result.stdout.split('%')[0] | int) < 80 else 'WATCH' if (photos_disk_result.stdout.split('%')[0] | int) < 90 else 'ALERT' }} — {{ photos_disk_result.stdout }}"
+          - "Photo Backup:  {{ 'OK' if (backup_disk_result.stdout.split('%')[0] | int) < 80 else 'WATCH' if (backup_disk_result.stdout.split('%')[0] | int) < 90 else 'ALERT' }} — {{ backup_disk_result.stdout }}"
+          - "Docker:        {{ 'OK' if (docker_result.stdout_lines | length) > 0 else 'ALERT' }} — {{ docker_result.stdout_lines | length }} containers running"
+          - "Tailscale:     {{ 'OK' if tailscale_result.rc == 0 else 'ALERT' }}"
+          - "Backup timer:  {{ 'OK' if backup_timer_result.stdout == 'active' else 'ALERT' }} — {{ backup_timer_result.stdout }}"
+          - "Next backup:   {{ backup_next_result.stdout }}"
+          - "Systemd:       {{ 'OK' if (failed_services_result.stdout | int) == 0 else 'ALERT' }} — {{ failed_services_result.stdout }} failed"
+          - "APT updates:       {{ 'OK' if (updates_result.stdout | int) == 0 else 'NOTICE' }} — {{ updates_result.stdout }} available"
+          - "Docker updates: {{ docker_updates.get('Updates', 'UNKNOWN') }}"
+          - "Unknown checks: {{ docker_updates.get('Unknown', 'UNKNOWN') }}"
+          - "Immich: {{ docker_updates.get('Immich', 'UNKNOWN') }}"
+          - "Pi-hole: {{ docker_updates.get('Pi-hole', 'UNKNOWN') }}"
+          - "Uptime Kuma: {{ docker_updates.get('Uptime Kuma', 'UNKNOWN') }}"
+          - "Portainer: {{ docker_updates.get('Portainer', 'UNKNOWN') }}"
+          - "OpenGym: {{ docker_updates.get('OpenGym', 'UNKNOWN') }}"
+          - "Postgres/Valkey: PROTECTED - not checked"
+          - "========================================"
+
+    - name: Run expanded read-only health checks
+      ansible.builtin.command:
+        argv:
+          - sudo
+          - -S
+          - -p
+          - ""
+          - python3
+          - -c
+          - "{{ lookup('file', playbook_dir + '/../python/homelab-readiness.py') }}"
+        stdin: "{{ sudo_password }}"
+        stdin_add_newline: true
+      register: readiness_result
+      changed_when: false
+      failed_when: false
+      no_log: true
+
+    - name: Validate readiness checker execution
+      ansible.builtin.assert:
+        that:
+          - readiness_result.rc == 0
+        fail_msg: "NOT READY - readiness checker execution failed"
+        success_msg: "Readiness checker executed successfully"
+
+    - name: Process readiness results
+      ansible.builtin.set_fact:
+        readiness: "{{ readiness_result.stdout | from_json }}"
+
+    - name: Expanded health-check results
+      ansible.builtin.debug:
+        msg: "{{ item.status }} | {{ item.check }} | {{ item.detail }}"
+      loop: "{{ readiness.checks }}"
+      loop_control:
+        label: "{{ item.check }}"
+
+    - name: Overall Homelab readiness
+      ansible.builtin.debug:
+        msg: >-
+          OVERALL STATUS:
+          {{ 'NOT READY' if readiness.readiness == 'NOT READY'
+             else 'ATTENTION' if
+             readiness.readiness == 'ATTENTION'
+             or docker_updates.get('Unknown', 'UNKNOWN') | string != '0'
+             or docker_updates.get('Updates', 'UNKNOWN') | string != '0'
+             or updates_result.stdout | trim != '0'
+             else 'READY' }}

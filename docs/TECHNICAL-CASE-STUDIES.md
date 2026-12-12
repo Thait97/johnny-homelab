@@ -48,7 +48,7 @@ Selected projects from a personally operated Linux homelab. Each entry links to 
 
 **Implementation and proof:** V2 reported **19 passing read-only tasks** and **ATTENTION** with 7 UP/1 UNKNOWN monitor. V3-compatible combined play also passed **19 tasks**, `changed=0 failed=0 unreachable=0` on December 8, while maintaining one password prompt. A separately configured 120-minute sudo cache was immediately verified, though its full duration was not time-tested.
 
-**Tradeoff/limit:** ATTENTION is not READY; actual off-LAN client access and all classifier branches remain unverified. Longer sudo caching widens the privileged-session exposure window. Sanitized public source is still awaiting publication.
+**Tradeoff/limit:** ATTENTION is not READY; actual off-LAN client access and all classifier branches remain unverified. Longer sudo caching widens the privileged-session exposure window. Sanitized public source was published and independently verified on December 11.
 
 **Relevant concepts:** Ansible, SSH agents, least privilege, observability, evidence-based readiness.
 
@@ -175,4 +175,4 @@ Ubuntu Server — Docker services, systemd
 
 A Lenovo M720q running TrueNAS SCALE has been installed and accessed through its UI, but **NAS drive expansion, pools and media migration are not deployed**. Future rack, network and compute designs are not part of this live production layout.
 
-For current project statuses, see the [Project Status & Roadmap](PROJECT-STATUS.md). The original approved six-file source publication package is still pending transfer and public verification under Project #60; case-study descriptions are not substitutes for source code.
+For current project statuses, see the [Project Status & Roadmap](PROJECT-STATUS.md). The approved six-file source publication package was published and independently verified December 11. Review the [Ansible playbook](../automation/ansible/homelab-health-check.yml), [Docker checker](../automation/python/docker-update-check.py) and [readiness checker](../automation/python/homelab-readiness.py).

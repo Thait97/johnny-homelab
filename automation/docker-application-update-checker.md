@@ -8,7 +8,7 @@
 
 Extended the existing [Ansible health-check playbook](ansible-health-check.md) without replacing its original infrastructure checks. It now reports **APT updates separately from Docker application updates**, grouping related containers by application rather than counting each image as an individual application.
 
-Local controller files (not published as source by this report):
+Historical local controller file layout (the approved sanitized code was subsequently published December 11):
 
 ```text
 ~/ansible-homelab/
@@ -75,3 +75,6 @@ These were **software-level failure simulations**, not a production network disc
 
 [Detailed test report](../troubleshooting/docker-registry-failure-testing-2026-12-08.md)
 
+## December 11 — Sanitized Source Published
+
+The [Docker update-checker source](python/docker-update-check.py) and [Ansible orchestration](ansible/homelab-health-check.yml) were published from the approved six-file ZIP and independently matched using Git blob hashes. The checker contains the December 11 GHCR registry reliability improvement. The sanitized code was syntax checked, but no production execution of these published copies was performed as part of GitHub publication.

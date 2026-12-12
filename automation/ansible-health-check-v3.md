@@ -2,7 +2,7 @@
 
 **Evidence date:** December 8, 2026, 9:04 PM PST  
 **Project:** #20 — Expansion of existing health/readiness checking  
-**Status:** Working V3-compatible implementation verified in the personal homelab. Public source publication is a separate, unfinished Project #60.
+**Status:** Working V3-compatible implementation verified in the personal homelab. The approved sanitized source was subsequently published under completed Project #60.
 
 ## Problem
 
@@ -21,7 +21,7 @@ Rather than enable passwordless sudo or replace sudo-rs, the implemented compati
 - Preserved V1, V2 and the unsuccessful initial V3 revision for comparison.
 - Kept health checks read-only; no automatic service changes or application deployments.
 
-**Verified working local playbook:** `homelab-health-check-v3-compatible.yml`. The proposed public sanitized playbook is derived from this version, but its code remains **unpublished** pending receipt of the actual approved files and public-content verification.
+**Verified working local playbook:** `homelab-health-check-v3-compatible.yml`. The approved [sanitized public playbook](ansible/homelab-health-check.yml) was published December 11 and its content independently verified against the original ZIP. This is not production execution of the sanitized version.
 
 ## Production result (December 8, 21:04 PST)
 

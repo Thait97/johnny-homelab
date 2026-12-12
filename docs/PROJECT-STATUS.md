@@ -1,6 +1,6 @@
 # Johnny's Homelab — Project Status & Roadmap
 
-**Last updated:** December 11, 2026 (sanitized source publication verified; 53.3%)
+**Last updated:** December 11, 2026 (56.7%; two scheduled backup gates remaining)
 **Repository:** [Thait97/johnny-homelab](https://github.com/Thait97/johnny-homelab)  
 **Purpose:** Single source of truth for documented work, open tasks, blockers, and acceptance criteria.
 
@@ -11,33 +11,30 @@
 | Metric | Count |
 | --- | ---: |
 | **Total tracked projects/workstreams** | **60** |
-| Completed | 32 |
-| In Progress | 6 |
-| Pending Verification | 1 |
+| Completed | 34 |
+| In Progress | 3 |
+| Pending Verification | 2 |
 | Planned | 7 |
 | Research | 10 |
 | Blocked / On Hold | 4 |
 | **Planned + Research combined** | **17** |
 
-Counts are derived solely from the 60 unique entries in the master dashboard. **Completion: 53.3% (32/60)**, calculated from actual Completed status entries, not estimated work effort. Completed implementations can still require routine maintenance; separate unfinished verification projects are tracked independently.
+Counts are derived solely from the 60 unique entries in the master dashboard. **Completion: 56.7% (34/60)**, calculated from actual Completed status entries, not estimated work effort. Completed implementations can still require routine maintenance; separate unfinished verification projects are tracked independently.
 
 ### Software-first roadmap — Road to 60%
 
-**32 completed, 28 remaining (4 software and 24 hardware-dependent projects).** No additional hardware spending. Hardware purchases remain on hold.
+**34 completed, 26 remaining (2 software and 24 hardware-dependent projects).** No additional hardware spending; hardware purchases remain on hold.
 
 | Software project | Status | Next action |
 | --- | --- | --- |
-| #11 Burst Review | Pending Verification | Verify Dec 10 02:50 PST genuine non-skipped run |
-| #60 Source publication | Completed | Exact six approved ZIP files publicly published and verified December 11 |
-| #53 Portfolio evidence | In Progress | Coordinate sanitized evidence |
-| #50 Retention review | In Progress — paused | Approved 90-day target; test before deployment; production remains 30 days |
-| #51 Daily copy-only backup | In Progress — paused | Assessment complete; implementation and verification pending |
+| #51 Daily copy-only backup | Pending Verification (90%) | Verify Dec 12 after 05:00 PST |
+| #50 Retention review | Pending Verification (87.5%) | Verify Dec 13 weekly backup and completion recorder after 03:00 PST |
 
-Hardware-dependent projects: #26–49 (24). Completing five remaining software workstreams yields 36/60 (60%).
+Hardware-dependent projects: #26–49 (24). Both remaining software gates must pass to reach 36/60 (60%).
 
-**Dec 8 closures:** #57, #9, #12, #13. **Dec 9 closures:** #7, #15, #10, #22. The morning 50% milestone is preserved. Burst Review V2 remains at 13/14 gates; 94 isolated tests passed across five projects (V2 watchdog suite not fully rerun on V2.1).
+**Dec 11 closures:** #60 source publication, #11 Burst Review V2 (14/14 gates, two scheduled runs), #53 portfolio evidence (8/8 gates). Earlier milestones preserved.
 
-**Recorded Dec 9 evening snapshot (~20:38 PST):** Nine production containers running, eight monitors UP, zero failed system services, 19 Ansible tasks passed, zero APT updates at post-reboot check, no reboot required. Root 51% (44 GiB available), photo 34% (575 GiB available), backup 12% (769 GiB available). Portainer CE 2.45.5. Post-reboot off-LAN SSH remains unverified. No fresh overall readiness classification supplied. Historical evidence, not live monitoring.
+**Recorded Dec 11 21:12 PST snapshot:** 19 Ansible tasks successful, zero changes/failures, nine running containers, eight monitors UP, zero APT updates and zero unknown Docker checks. Readiness ATTENTION because independent off-LAN access remains unverified. Historical evidence, not live monitoring.
 
 ## Status definitions
 
@@ -65,7 +62,7 @@ Hardware-dependent projects: #26–49 (24). Completing five remaining software w
 | [Immich full disaster-recovery restore](#immich-full-disaster-recovery-restore) | Completed | Critical | 2026-12-01 | Plan separate full-library/video and second independent recovery exercises; original representative recovery criterion is met |
 | [Immich backup failure-path hardening](#immich-backup-failure-path-hardening) | Completed | High | 2026-12-08 | Review optional source UUID hardening separately |
 | [Immich external-library re-index investigation](#immich-external-library-re-index-investigation) | Completed | High | 2026-12-09 | Continue read-only observation of external-library behavior |
-| [Burst Review automation](#burst-review-automation) | Pending Verification | Medium | 2026-12-09 | Verify first genuine Dec 10 02:50 PST nightly run |
+| [Burst Review automation](#burst-review-automation) | Completed | Medium | 2026-12-11 | Continue routine nightly monitoring |
 | [Screenshot Review automation](#screenshot-review-automation) | Completed | Medium | 2026-12-08 | Reverify after relevant Immich schema upgrades |
 | [Network watchdog](#network-watchdog) | Completed | Medium | 2026-12-09 | Continue five-minute monitoring and review transition logs |
 | [Uptime Kuma monitoring and alerts](#uptime-kuma-monitoring-and-alerts) | Completed | High | 2026-12-02 | Continue periodic monitor and alert tests; track maintenance heartbeats in #15 |
@@ -104,10 +101,10 @@ Hardware-dependent projects: #26–49 (24). Completing five remaining software w
 | [AI RTX 3090 workstation](#ai-rtx-3090-workstation) | Blocked / On Hold | Low | Not verified | Record power, cooling and 4U case budget before any purchase |
 | [Centralized NAS/media architecture](#centralized-nasmedia-architecture) | Planned | Medium | 2026-11-06 design | Document which workloads keep local DB/metadata vs NAS originals |
 | [Future Immich/Jellyfin service migration](#future-immichjellyfin-service-migration) | Blocked / On Hold | High | Not verified | Write non-destructive cutover/rollback checklist for photo and media data |
-| [Immich 60–90-day retention review](#immich-6090-day-retention-review) | In Progress | Low | 2026-12-09 | Paused: resume isolated expiration tests before deploying approved 90-day policy. |
-| [Additional daily photo copy-only backup](#additional-daily-photo-copy-only-backup) | In Progress | Low | 2026-12-09 | Paused: design mount and concurrency safeguards; assess unprotected data. |
+| [Immich 60–90-day retention review](#immich-6090-day-retention-review) | Pending Verification | Low | 2026-12-11 | Verify Dec 13 weekly backup and completion recorder after 03:00 PST |
+| [Additional daily photo copy-only backup](#additional-daily-photo-copy-only-backup) | Pending Verification | Low | 2026-12-11 | Verify genuine Dec 12 daily copy-only run after 05:00 PST |
 | [Immich v3.4.2 deployment](#immich-v342-deployment) | Completed | Medium | 2026-12-01 | Check representative photo workflow while retaining prior images |
-| [Portfolio evidence/screenshots](#portfolio-evidencescreenshots) | In Progress | Low | 2026-11-29 | Choose sanitized evidence for three strongest case studies |
+| [Portfolio evidence/screenshots](#portfolio-evidencescreenshots) | Completed | Low | 2026-12-11 | Maintain sanitized evidence as new milestones occur |
 | [Ansible Docker application update checker](#ansible-docker-application-update-checker) | Completed | High | 2026-12-01 | Record next checker run and inspect any UNKNOWN |
 | [Docker/containerd digest comparison fix](#dockercontainerd-digest-comparison-fix) | Completed | Medium | 2026-12-01 | Retain sanitized evidence of both image comparisons |
 | [December 1 production maintenance](#december-1-production-maintenance) | Completed | High | 2026-12-01 | Review maintenance report before next change window |
@@ -240,13 +237,15 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 
 ### 11. Burst Review automation
 
-- **Status / priority:** Pending Verification / Medium
+- **Status / priority:** Completed / Medium
 - **Last verified:** 2026-12-09
+- **Completion date (reconciled):** 2026-12-11
 - **Evidence:** [automation/immich-burst-review.md](../automation/immich-burst-review.md)
 - **Current accomplishment:** Automation implemented; interacts with re-indexing investigation
+- **December 11 evidence:** December 11 reconciliation: 14/14 gates, 39 isolated tests, two genuine scheduled executions verified.
 - **Latest evidence (Build handoff):** V2 deployed with approval at ~11:23 PST; 39/39 isolated tests passed; six-second grouping, three-photo minimum, face exclusion, dry-run, deduplication, ownership, pending-request and API validation plus collision guard. Correct album distinguished from duplicate name. 181 candidates, 175 protected, 558 KEEP records, 4,265 seen records; album 69→75, 6/6 additions verified, zero failures/unresolved requests, repeat dry-run zero additions, original integrity 5/5. V1 and historical rollback versions preserved.
-- **What's missing or ongoing:** 13/14 gates passed; first genuine scheduled run Dec 10 at 02:50 PST outstanding.
-- **Next action:** Verify first genuine Dec 10 02:50 PST nightly run
+- **What's missing or ongoing:** Routine monitoring.
+- **Next action:** Continue routine nightly monitoring
 - **Dependencies:** Immich API and incident resolution
 - **Completion criteria:** No reintroduced unwanted assets or duplicate album entries; first genuine scheduled V2 run must pass.
 
@@ -684,25 +683,27 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 
 ### 50. Immich 60–90-day retention review
 
-- **Status / priority:** In Progress / Low
+- **Status / priority:** Pending Verification / Low
 - **Last verified:** 2026-12-09 (evening handoff).
 - **Evidence:** [automation/immich-backup.md](../automation/immich-backup.md)
 - **Current accomplishment:** 30 days still active; longer retention recommended for future
+- **December 11 evidence:** December 11 Build handoff reports 87.5% progress toward approved 90-day retention; scheduled weekly execution and completion-recorder verification remain outstanding.
 - **December 9 evening evidence:** Dec 9 capacity assessment: 916 GiB backup drive, 101 GiB used, 769 GiB available, 5.5 GiB retained across 3,337 files and six directories. Estimated 90-day retention 16.5 GiB, incremental 11 GiB (projection, not measured future use). User approved 90-day target subject to safety testing and preservation of backups.
-- **What's missing or ongoing:** Paused by session end; production still 30 days. Isolated expiration tests, approved deployment and recovery behavior verification remain.
-- **Next action:** Paused: resume isolated expiration tests before deploying approved 90-day policy.
+- **What's missing or ongoing:** Do not claim scheduled expiration or recovery behavior verified; confirm actual deployed policy and scheduled result.
+- **Next action:** Verify Dec 13 weekly backup and completion recorder after 03:00 PST
 - **Dependencies:** Backup-drive free space
 - **Completion criteria:** Approved retention implemented and recovery behavior tested
 
 ### 51. Additional daily photo copy-only backup
 
-- **Status / priority:** In Progress / Low
+- **Status / priority:** Pending Verification / Low
 - **Last verified:** 2026-12-09 (evening handoff).
 - **Evidence:** [automation/immich-backup.md](../automation/immich-backup.md)
 - **Current accomplishment:** Optional enhancement suggested; not deployed
+- **December 11 evidence:** December 11 Build handoff reports 90% progress; first scheduled daily copy-only verification pending.
 - **December 9 evening evidence:** Dec 9 assessment: proposed daily copy-only backup with no deletion or overwriting, weekly sync preserved, mount validation/shared lock, isolated tests and production dry run. Approximately 201 GiB outside current Immich backup directory requires separate coverage assessment. Target ~24-hour recovery point for newly copied files only when successful.
-- **What's missing or ongoing:** Paused; no daily job installed. Assess capacity, collision handling, other data coverage, test and verify before closure.
-- **Next action:** Paused: design mount and concurrency safeguards; assess unprotected data.
+- **What's missing or ongoing:** Confirm genuine scheduled success, safety checks and preservation of existing backups; other data coverage assessment remains separate.
+- **Next action:** Verify genuine Dec 12 daily copy-only run after 05:00 PST
 - **Dependencies:** Reliable existing weekly backup
 - **Completion criteria:** Decision documented, if adopted job verified
 
@@ -719,12 +720,14 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 
 ### 53. Portfolio evidence/screenshots
 
-- **Status / priority:** In Progress / Low
+- **Status / priority:** Completed / Low
 - **Last verified:** 2026-11-29
+- **Completion date (reconciled):** 2026-12-11
 - **Evidence:** [README.md](../README.md)
 - **Current accomplishment:** Dated milestone pages documented; screenshots/exports remain optional
-- **What's missing or ongoing:** Sanitization and image capture
-- **Next action:** Choose sanitized evidence for three strongest case studies
+- **December 11 evidence:** 8/8 gates; three sanitized technical case studies published and independently verified. [Evidence](portfolio-evidence-2026-12-11.md), publication commit 47524d0b6718c154606a778d677935d2266c8311; README navigation c729c878de4aeb9acc42e394363578e18af02815. Six supporting links verified; no private screenshots or infrastructure identifiers published.
+- **What's missing or ongoing:** Routine evidence maintenance.
+- **Next action:** Maintain sanitized evidence as new milestones occur
 - **Dependencies:** Safe redaction
 - **Completion criteria:** Linked sanitized proof supports documented results
 
@@ -812,11 +815,9 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 
 | Date (2026) | Time | Projects | Required evidence |
 | --- | --- | --- | --- |
-| December 10 | After 02:50 | #11 | Genuine scheduled non-skipped Burst Review V2 run, service result, album safety and deduplication |
-| When practical | Off-LAN | #17 / #20 follow-up | Verify remote access after Dec 9 evening reboot |
-| December 13 | After 03:00 | #5 | Routine weekly backup verification |
-
-No further production changes authorized for Dec 9 evening.
+| December 12 | After 05:00 | #51 | Genuine scheduled daily copy-only success and safety checks |
+| December 13 | After 03:00 | #50 | Scheduled weekly backup success and completion recorder verification; confirm retention safeguards |
+| When practical | Off-LAN | #17 / #20 follow-up | Independent remote access after reboot |
 
 ## Milestone history kept in original documents
 
@@ -845,6 +846,8 @@ No further production changes authorized for Dec 9 evening.
 
 | Dec 9, 20:38 PST | #22 completed 10/10 gates; approved Ubuntu security update and reboot, Portainer CE 2.45.5 digest pin and unused port removal verified; 31/60 (51.7%). #50 90-day target approved but not deployed; #51 assessment paused. |
 | Dec 11 | #60 sanitized automation publication completed; six exact ZIP sources verified against public Git blob hashes; README navigation linked; **32/60 (53.3%)** |
+
+| Dec 11 | #11 Burst Review V2 14/14 gates and two scheduled runs; #53 portfolio evidence 8/8 gates, three published case studies; #60 source publication completed. Reconciled 34/60 (56.7%); backup projects pending scheduled proof. |
 
 See the repository [README](../README.md) and linked project files for full evidence, previous versions and incident narratives. These dates must **not** be overwritten by the date of this dashboard.
 

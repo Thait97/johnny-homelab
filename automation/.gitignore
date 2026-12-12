@@ -1,0 +1,11 @@
+inventory.ini
+.env
+.env.*
+*.pem
+*.key
+*.retry
+__pycache__/
+ansible.log
+*.db
+*.db-*
+backups/

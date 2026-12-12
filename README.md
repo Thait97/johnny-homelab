@@ -6,6 +6,8 @@ I'm developing practical IT skills by operating and troubleshooting a self-hoste
 
 **Start here:** [Six technical case studies](docs/TECHNICAL-CASE-STUDIES.md) · [Project roadmap](docs/PROJECT-STATUS.md) · [Current architecture](architecture/current-homelab.md)
 
+**Verified evidence:** [December 11 sanitized portfolio evidence](docs/portfolio-evidence-2026-12-11.md) — representative recovery, Ansible health checks and Docker registry troubleshooting.
+
 ## Technical skills demonstrated
 
 | Area | Hands-on examples |

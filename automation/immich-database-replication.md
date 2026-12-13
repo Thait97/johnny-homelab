@@ -2,6 +2,12 @@
 
 **Status:** Implemented, tested through systemd, and **scheduled run verified December 1, 2026**. Ongoing checks and a full restore test remain open.
 
+## December 13 — Complementary media backup layers
+
+Native PostgreSQL backup replication is **separate from** the Sunday full-photo synchronization and the Monday–Saturday daily copy-only media protection added December 11. The December 13 Roadmap handoff reports the native database backup verified but does not supply a fresh scheduled replication timestamp; the genuine December 7 archive-integrity/notification evidence remains historical proof. A photo copy is **not** a database-consistent recovery snapshot.
+
+[Backup architecture](../docs/backup-architecture-2026-12-13.md).
+
 ## Goal
 
 Replicate Immich's daily PostgreSQL backup files from the primary photo drive to an independent physical backup drive without changing Immich's database or replacing the weekly full-library backup.

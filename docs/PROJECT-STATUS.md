@@ -1,6 +1,6 @@
 # Johnny's Homelab — Project Status & Roadmap
 
-**Last updated:** December 11, 2026 (56.7%; two scheduled backup gates remaining)
+**Last updated:** December 13, 2026 (60% software-first milestone)
 **Repository:** [Thait97/johnny-homelab](https://github.com/Thait97/johnny-homelab)  
 **Purpose:** Single source of truth for documented work, open tasks, blockers, and acceptance criteria.
 
@@ -11,30 +11,24 @@
 | Metric | Count |
 | --- | ---: |
 | **Total tracked projects/workstreams** | **60** |
-| Completed | 34 |
+| Completed | 36 |
 | In Progress | 3 |
-| Pending Verification | 2 |
+| Pending Verification | 0 |
 | Planned | 7 |
 | Research | 10 |
 | Blocked / On Hold | 4 |
 | **Planned + Research combined** | **17** |
 
-Counts are derived solely from the 60 unique entries in the master dashboard. **Completion: 56.7% (34/60)**, calculated from actual Completed status entries, not estimated work effort. Completed implementations can still require routine maintenance; separate unfinished verification projects are tracked independently.
+Counts are derived solely from the 60 unique entries in the master dashboard. **Completion: 60.0% (36/60)**, calculated from actual Completed status entries, not estimated work effort. Completed implementations can still require routine maintenance; separate unfinished verification projects are tracked independently.
 
-### Software-first roadmap — Road to 60%
+### Software-first roadmap — 60% achieved
 
-**34 completed, 26 remaining (2 software and 24 hardware-dependent projects).** No additional hardware spending; hardware purchases remain on hold.
+**36 completed, 24 remaining (all hardware-dependent workstreams #26–49).** No additional hardware spending; purchasing remains on hold. Software-first projects complete for their defined scopes; routine maintenance and outstanding observations continue.
 
-| Software project | Status | Next action |
-| --- | --- | --- |
-| #51 Daily copy-only backup | Pending Verification (90%) | Verify Dec 12 after 05:00 PST |
-| #50 Retention review | Pending Verification (87.5%) | Verify Dec 13 weekly backup and completion recorder after 03:00 PST |
+- #51 completed December 12: genuine copy-only scheduled run 05:00–05:02:35 PST, no deletions across three media directories.
+- #50 completed December 13: genuine weekly run 03:00:02–03:32:54 PST, 90-day configuration and preservation beyond the former 30-day threshold verified, completion recorder and validator passed. Actual scheduled expiration beyond 90 days remains unobserved.
 
-Hardware-dependent projects: #26–49 (24). Both remaining software gates must pass to reach 36/60 (60%).
-
-**Dec 11 closures:** #60 source publication, #11 Burst Review V2 (14/14 gates, two scheduled runs), #53 portfolio evidence (8/8 gates). Earlier milestones preserved.
-
-**Recorded Dec 11 21:12 PST snapshot:** 19 Ansible tasks successful, zero changes/failures, nine running containers, eight monitors UP, zero APT updates and zero unknown Docker checks. Readiness ATTENTION because independent off-LAN access remains unverified. Historical evidence, not live monitoring.
+**Dec 13 10:04 PST handoff snapshot:** Four Immich containers healthy, photo drive 35%, backup 12%, DB/full-library backups and completion recorder verified. One unrelated failed systemd unit, `fwupd-refresh.service`, pending investigation. Weekly backup service description still says 30 days; verified script says 90. Dec 12 iPhone upload interruption resolved by reconnecting Tailscale; 915 selected assets backed up, zero remaining, no server changes. Dec 11 local firewall audit passed; independent external exposure and post-reboot off-LAN verification outstanding. No fresh overall readiness classification supplied; historical evidence, not live monitoring.
 
 ## Status definitions
 
@@ -55,10 +49,10 @@ Hardware-dependent projects: #26–49 (24). Both remaining software gates must p
 | [Ubuntu unattended security patching](#ubuntu-unattended-security-patching) | Completed | High | 2026-11-13 | Review latest unattended-upgrades logs |
 | [Docker & Compose production infrastructure](#docker-compose-production-infrastructure) | Completed | High | 2026-12-07 | Maintain nine-container monitoring and preserve OpenGym rollback images after verified update |
 | [Immich photo-management service](#immich-photo-management-service) | Completed | Critical | 2026-12-01 | Test representative photo browsing/upload workflow after v3.4.2 |
-| [Immich full-library weekly backup](#immich-full-library-weekly-backup) | Completed | Critical | 2026-11-29 | Inspect December 6 weekly backup log after scheduled run |
+| [Immich full-library weekly backup](#immich-full-library-weekly-backup) | Completed | Critical | 2026-12-13 | Continue weekly backup and completion-recorder monitoring |
 | [Daily PostgreSQL backup replication](#daily-postgresql-backup-replication) | Completed | Critical | 2026-12-07 | Check a future scheduled archive-integrity result and genuine heartbeat |
 | [Immich patch-only image preparation](#immich-patch-only-image-preparation) | Completed | High | 2026-12-09 | Continue scheduled patch-only checks; no automatic deployment. |
-| [Immich 30-day retention expiration verification](#immich-30-day-retention-expiration-verification) | Completed | High | 2026-12-07 | Continue scheduled 30-day cleanup monitoring; approved 90-day target remains undeployed |
+| [Immich 30-day retention expiration verification](#immich-30-day-retention-expiration-verification) | Completed | High | 2026-12-07 | Historical 30-day milestone; monitor current 90-day policy under #50 |
 | [Immich full disaster-recovery restore](#immich-full-disaster-recovery-restore) | Completed | Critical | 2026-12-01 | Plan separate full-library/video and second independent recovery exercises; original representative recovery criterion is met |
 | [Immich backup failure-path hardening](#immich-backup-failure-path-hardening) | Completed | High | 2026-12-08 | Review optional source UUID hardening separately |
 | [Immich external-library re-index investigation](#immich-external-library-re-index-investigation) | Completed | High | 2026-12-09 | Continue read-only observation of external-library behavior |
@@ -101,8 +95,8 @@ Hardware-dependent projects: #26–49 (24). Both remaining software gates must p
 | [AI RTX 3090 workstation](#ai-rtx-3090-workstation) | Blocked / On Hold | Low | Not verified | Record power, cooling and 4U case budget before any purchase |
 | [Centralized NAS/media architecture](#centralized-nasmedia-architecture) | Planned | Medium | 2026-11-06 design | Document which workloads keep local DB/metadata vs NAS originals |
 | [Future Immich/Jellyfin service migration](#future-immichjellyfin-service-migration) | Blocked / On Hold | High | Not verified | Write non-destructive cutover/rollback checklist for photo and media data |
-| [Immich 60–90-day retention review](#immich-6090-day-retention-review) | Pending Verification | Low | 2026-12-11 | Verify Dec 13 weekly backup and completion recorder after 03:00 PST |
-| [Additional daily photo copy-only backup](#additional-daily-photo-copy-only-backup) | Pending Verification | Low | 2026-12-11 | Verify genuine Dec 12 daily copy-only run after 05:00 PST |
+| [Immich 60–90-day retention review](#immich-6090-day-retention-review) | Completed | Low | 2026-12-13 | Monitor first genuine expiration beyond 90 days; correct outdated service description separately. |
+| [Additional daily photo copy-only backup](#additional-daily-photo-copy-only-backup) | Completed | Low | 2026-12-12 | Monitor Monday–Saturday 05:00 copy-only runs and weekly backup compatibility. |
 | [Immich v3.4.2 deployment](#immich-v342-deployment) | Completed | Medium | 2026-12-01 | Check representative photo workflow while retaining prior images |
 | [Portfolio evidence/screenshots](#portfolio-evidencescreenshots) | Completed | Low | 2026-12-11 | Maintain sanitized evidence as new milestones occur |
 | [Ansible Docker application update checker](#ansible-docker-application-update-checker) | Completed | High | 2026-12-01 | Record next checker run and inspect any UNKNOWN |
@@ -165,11 +159,12 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 ### 5. Immich full-library weekly backup
 
 - **Status / priority:** Completed / Critical
-- **Last verified:** 2026-11-29
+- **Last verified:** 2026-12-13
 - **Evidence:** [maintenance/ubuntu-docker-maintenance-2026-12-01.md](../maintenance/ubuntu-docker-maintenance-2026-12-01.md)
 - **Current accomplishment:** Scheduled November 29 Sunday backup completed at 03:30:12; 30-day deleted-file retention kept
-- **What's missing or ongoing:** Ongoing scheduled checks; distinct backup failure-hardening and restoration tasks still open
-- **Next action:** Inspect December 6 weekly backup log after scheduled run
+- **December 13 evidence:** Weekly backup 03:00:02–03:32:54 PST, completion recorder and safety validator passed; 90-day policy confirmed.
+- **What's missing or ongoing:** Routine scheduled checks.
+- **Next action:** Continue weekly backup and recorder monitoring under 90-day policy.
 - **Dependencies:** Both drive UUIDs, Immich Compose
 - **Completion criteria:** Documented scheduled full-backup success, with future checks recurring
 
@@ -683,27 +678,29 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 
 ### 50. Immich 60–90-day retention review
 
-- **Status / priority:** Pending Verification / Low
-- **Last verified:** 2026-12-09 (evening handoff).
+- **Status / priority:** Completed / Low
+- **Last verified:** 2026-12-13
+- **Completion date:** 2026-12-13.
 - **Evidence:** [automation/immich-backup.md](../automation/immich-backup.md)
-- **Current accomplishment:** 30 days still active; longer retention recommended for future
+- **Current accomplishment:** 90-day policy implemented December 11; genuine Sunday run Dec 13 03:00:02–03:32:54 PST, `-mtime +90` confirmed, Nov 8/10 directories preserved beyond former policy, Dec 13 directory created, persistent completion timestamp recorded, safety validator passed; isolated boundary tests previously passed.
 - **December 11 evidence:** December 11 Build handoff reports 87.5% progress toward approved 90-day retention; scheduled weekly execution and completion-recorder verification remain outstanding.
 - **December 9 evening evidence:** Dec 9 capacity assessment: 916 GiB backup drive, 101 GiB used, 769 GiB available, 5.5 GiB retained across 3,337 files and six directories. Estimated 90-day retention 16.5 GiB, incremental 11 GiB (projection, not measured future use). User approved 90-day target subject to safety testing and preservation of backups.
-- **What's missing or ongoing:** Do not claim scheduled expiration or recovery behavior verified; confirm actual deployed policy and scheduled result.
-- **Next action:** Verify Dec 13 weekly backup and completion recorder after 03:00 PST
+- **What's missing or ongoing:** Actual scheduled expiration beyond 90 days remains unobserved; service description still references 30 days.
+- **Next action:** Monitor first genuine expiration beyond 90 days; correct outdated service description separately.
 - **Dependencies:** Backup-drive free space
-- **Completion criteria:** Approved retention implemented and recovery behavior tested
+- **Completion criteria:** Approved retention implemented, isolated boundary tests passed, scheduled backup and completion recorder verified; actual >90-day expiration remains a later operational observation.
 
 ### 51. Additional daily photo copy-only backup
 
-- **Status / priority:** Pending Verification / Low
-- **Last verified:** 2026-12-09 (evening handoff).
+- **Status / priority:** Completed / Low
+- **Last verified:** 2026-12-12
+- **Completion date:** 2026-12-12.
 - **Evidence:** [automation/immich-backup.md](../automation/immich-backup.md)
-- **Current accomplishment:** Optional enhancement suggested; not deployed
+- **Current accomplishment:** Implemented Dec 11; genuine Dec 12 run at 05:00 PST completed 05:02:35 in apply mode, zero deletions across three media directories; earlier controlled copying passed and weekly integrity preserved. Schedule Monday–Saturday 05:00 Pacific.
 - **December 11 evidence:** December 11 Build handoff reports 90% progress; first scheduled daily copy-only verification pending.
 - **December 9 evening evidence:** Dec 9 assessment: proposed daily copy-only backup with no deletion or overwriting, weekly sync preserved, mount validation/shared lock, isolated tests and production dry run. Approximately 201 GiB outside current Immich backup directory requires separate coverage assessment. Target ~24-hour recovery point for newly copied files only when successful.
-- **What's missing or ongoing:** Confirm genuine scheduled success, safety checks and preservation of existing backups; other data coverage assessment remains separate.
-- **Next action:** Verify genuine Dec 12 daily copy-only run after 05:00 PST
+- **What's missing or ongoing:** Routine monitoring; separate assessment of other data coverage remains outstanding.
+- **Next action:** Monitor Monday–Saturday 05:00 copy-only runs and weekly backup compatibility.
 - **Dependencies:** Reliable existing weekly backup
 - **Completion criteria:** Decision documented, if adopted job verified
 
@@ -794,8 +791,8 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 - **Last verified:** 2026-12-07 (automatic scheduled cleanup executed December 6).
 - **Evidence:** [Immich backup and retention documentation](../automation/immich-backup.md)
 - **Current accomplishment:** The **December 6 actual scheduled full backup succeeded** and automatically removed the previously aged **November 1** top-level retention directory; newer directories remained and a **December 6 retention directory** was created. Correct production/independent backup mounts verified. The December 1 retained JPEG sample restoration with matching SHA-256 and 7/8 earlier gates remain historically documented.
-- **What's missing or ongoing:** Routine weekly monitoring only. Current **30-day policy unchanged**; possible 60-day expansion remains research-only under #50.
-- **Next action:** Monitor future weekly retention cleanup results through normal scheduled reports; do not change retention length without separate approval.
+- **What's missing or ongoing:** Routine weekly monitoring only. Historical 30-day verification remains completed; policy subsequently changed to 90 days under #50.
+- **Next action:** Monitor current 90-day policy under #50; retain this historical milestone.
 - **Dependencies:** Existing weekly rsync backup/retention logic, correct source and independent backup mounts, age-eligible top-level directory mtimes.
 - **Completion criteria:** **8/8: Actual scheduled expiration of eligible old retention directory with preservation of newer directories and successful backup**, verified Dec 7 from Dec 6 run.
 
@@ -815,9 +812,12 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 
 | Date (2026) | Time | Projects | Required evidence |
 | --- | --- | --- | --- |
-| December 12 | After 05:00 | #51 | Genuine scheduled daily copy-only success and safety checks |
-| December 13 | After 03:00 | #50 | Scheduled weekly backup success and completion recorder verification; confirm retention safeguards |
-| When practical | Off-LAN | #17 / #20 follow-up | Independent remote access after reboot |
+| December 14 | After 05:00 | #51 routine | Next scheduled copy-only result |
+| December 20 | After 03:00 | #5 / #50 routine | Weekly backup, completion recorder and retention safety |
+| When eligible | Weekly schedule | #50 routine | Observe actual expiration beyond 90 days |
+| When practical | Off-LAN | #17 / #20 follow-up | Independent remote access and external exposure checks |
+
+Both December 12–13 completion gates passed. Investigate unrelated fwupd-refresh failure and outdated service description separately.
 
 ## Milestone history kept in original documents
 
@@ -848,6 +848,9 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 | Dec 11 | #60 sanitized automation publication completed; six exact ZIP sources verified against public Git blob hashes; README navigation linked; **32/60 (53.3%)** |
 
 | Dec 11 | #11 Burst Review V2 14/14 gates and two scheduled runs; #53 portfolio evidence 8/8 gates, three published case studies; #60 source publication completed. Reconciled 34/60 (56.7%); backup projects pending scheduled proof. |
+
+| Dec 12 | #51 genuine daily copy-only run passed (05:00–05:02:35 PST); zero deletions; iPhone upload recovered after Tailscale reconnect, 915 assets backed up |
+| Dec 13 | #50 genuine weekly backup passed (03:00:02–03:32:54 PST); 90-day policy and completion recorder verified; 36/60 (60%) software-first milestone |
 
 See the repository [README](../README.md) and linked project files for full evidence, previous versions and incident narratives. These dates must **not** be overwritten by the date of this dashboard.
 

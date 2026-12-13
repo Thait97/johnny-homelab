@@ -1,7 +1,13 @@
 # Immich Maintenance Job Notification Architecture — December 2, 2026
 
 **Project:** #15 — Backup and Patch Failure Notifications
-**Status:** **Implemented and controlled-tested; Pending Verification of actual scheduled-job heartbeats.**
+**Status:** **Completed** against its scheduled heartbeat gate: genuine weekly backup, daily DB replication and patch-preparation Push events verified by December 9, 2026.
+
+## Current backup system — December 13
+
+This system's three monitored maintenance jobs are **weekly full-library backup, native daily PostgreSQL backup replication and patch-image preparation**. Their genuine scheduled Push heartbeats have been previously verified. The **new Monday–Saturday 05:00 copy-only photo backup** is an additional production backup layer, but this handoff does **not** establish a dedicated Push monitor for that new job. Uptime Kuma runs on the monitored host, limiting independent whole-host failure detection.
+
+[Backup architecture diagram and dated evidence](../docs/backup-architecture-2026-12-13.md).
 
 ## Goal and architecture
 

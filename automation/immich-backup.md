@@ -2,6 +2,20 @@
 
 **Skills demonstrated:** Linux | Bash | rsync | systemd | Storage | Backup design | Verification
 
+## Current backup design — verified December 13, 2026
+
+**#50 90-day retention: Completed December 13 (implemented December 11).** The genuine Sunday full-library backup ran **03:00:02–03:32:54 PST** successfully, with `-mtime +90` confirmed. November 8 and November 10 retained folders were preserved, a December 13 retention directory was created, the persistent completion timestamp recorded, and the safety validator passed. Prior isolated boundary tests passed. **No actual expiry of an age-eligible directory after >90 days has yet been observed.**
+
+**#51 daily copy-only: Completed December 12 (implemented December 11).** Monday–Saturday **05:00 Pacific**, with actual December 12 scheduled apply run completed at **05:02:35 PST**, zero deletions across **three configured media directories**, and a previous controlled run proving successful file copying. The Sunday full backup remains intact. Neither the three-directory daily copy nor weekly Immich backup is evidence that all data elsewhere is protected.
+
+**Layered protection:** independent native PostgreSQL backup replication, weekly rsync full-library synchronization, daily copy-only media files, 90-day deleted-original retention, mount validation/shared maintenance locks, persistent completion marker, and maintenance Uptime Kuma Push notifications for weekly backup/DB replication/patch preparation. The handoff does **not** verify a dedicated Push integration for the newer daily copy-only job.
+
+**Outstanding wording-only follow-up:** `immich-weekly-backup.service` human-readable description still mentions 30 days; the actual active cleanup rule is **90 days**. A change to the service description requires separately authorized production maintenance.
+
+**Historical context:** The previous 30-day policy and proposals for daily copying described below refer to the dates of those earlier investigations. Project #59's completed Dec 6 30-day expiration test remains valid history.
+
+[December 13 layered backup diagram](../docs/backup-architecture-2026-12-13.md) · [Database backup replication](immich-database-replication.md) · [Backup failure-path tests](immich-backup-failure-tests-2026-12-08.md)
+
 ## Project Overview
 
 I built an automated **weekly rsync-based Immich backup/synchronization workflow with retention and systemd scheduling**.
@@ -253,7 +267,7 @@ The backup safety and recovery harness passed **17/17 isolated tests**: six prer
 
 ## December 9 Evening — Longer Retention and Daily Backup Research (#50 and #51)
 
-### Project #50 — Approved 90-day target, not deployed
+### Project #50 — December 9 planning snapshot (superseded December 13)
 
 **Status: In Progress — paused.** Current production deleted-file retention is **30 days**, unchanged. A read-only capacity review recorded:
 
@@ -268,7 +282,7 @@ The backup safety and recovery harness passed **17/17 isolated tests**: six prer
 
 The **16.5 GiB** estimate assumes similar future retention volume; it is a **projection**, not a measurement of 90-day operation. The user approved a **90-day target subject to isolated expiration testing and preservation of all backups**. No production retention setting was changed. Next: controlled test of age-based expiry/recovery behavior, then separately approve/verify any deployment.
 
-### Project #51 — Daily copy-only backup, assessment only
+### Project #51 — December 9 assessment snapshot (superseded December 12)
 
 **Status: In Progress — paused.** Proposed daily copy-only protection would preserve the Sunday full backup, avoid deleting or overwriting existing backups, validate both storage mounts and coordinate with the shared maintenance lock. An estimated **201 GiB outside the currently backed-up Immich directory** needs an independent coverage inventory before designing capacity or scope.
 

@@ -124,6 +124,35 @@ Immich is also protected by a separate backup process using another physical dri
 
 The [November 10 upgrade case study](../troubleshooting/immich-3.4.0-ghcr-ipv6-2026-11-10.md) documents resolution of an IPv6-related GHCR image-pull failure; IPv6 was restored after upgrading and four Immich containers were healthy at verification.
 
+## Deployed backup architecture — verified December 13, 2026
+
+```text
+                         Ubuntu / Immich
+                       Primary photo HDD
+                              |
+                 +------------+-------------+
+                 |                          |
+        Weekly full-library          Daily copy-only media
+       Sunday 03:00 Pacific         Mon–Sat 05:00 Pacific
+                 |                          |
+                 +------------+-------------+
+                              |
+                      Independent backup HDD
+                              |
+                      90-day retention
+                        (-mtime +90)
+
+  Native PostgreSQL backups -> independent daily replication
+  Weekly backup success -> persistent completion timestamp
+  Weekly/DB/patch jobs -> systemd Uptime Kuma Push notifications
+```
+
+**Verified:** Dec 13 weekly backup **03:00:02–03:32:54 PST** successful, active 90-day retention, older Nov 8/Nov 10 folders preserved, new Dec 13 folder created, completion marker and safety validation passed. Dec 12 daily copy-only backup **05:00–05:02:35 PST** succeeded in apply mode with zero deletions across three configured media directories.
+
+**Boundaries:** No observed actual expiration after >90 days; daily copy-only coverage limited to configured directories. The weekly systemd service's text description still references 30 days and needs an approved documentation/configuration follow-up. Historical Dec 13 snapshot includes one failed `fwupd-refresh.service`; four Immich containers healthy. Earlier dated descriptions below are preserved as historical snapshots.
+
+[Detailed layered backup diagram](../docs/backup-architecture-2026-12-13.md).
+
 ## Immich Backup
 
 The Immich photo library is backed up to:

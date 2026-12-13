@@ -1,0 +1,72 @@
+# Software Roadmap — Phase 1 and Phase 2
+
+**Updated:** December 13, 2026 · **Canonical source of project status:** [Master project register](PROJECT-STATUS.md)
+
+This is a **software-only navigation dashboard**, not a second independent status register. Change project statuses, dates and completion evidence in the master register first, then reconcile this view. Hardware-dependent projects are excluded from every software progress denominator.
+
+## Overall software completion
+
+**36 of 51 software projects verified completed — 70.6%**
+
+| Metric | Value |
+| --- | ---: |
+| Verified completed software projects | **36** |
+| Phase 2 approved software projects, all Planned | 15 |
+| Total software projects | **51** |
+| Remaining software projects | **15** |
+| Primary software completion | **36/51 — 70.6%** |
+
+🟩🟩🟩🟩🟩🟩🟩🟨🟨🟨 **70.6%**, approximated in ten segments. Green = verified complete; yellow = remaining. The numeric fraction is authoritative.
+
+## Phase completion
+
+| Phase | Completed | Total | Result |
+| --- | ---: | ---: | --- |
+| **Phase 1 — Production Infrastructure** | **36** | **36** | **100% complete** |
+| **Phase 2 — Advanced Software & IT Operations** | **0** | **15** | **0% complete; all Planned** |
+
+**Phase 1:** Completed defined-scope software-first workstreams from the original register, **excluding hardware-dependent IDs #26–49**. These include some hardware-controller setup and desktop-lab software tasks classified in the original software-first completion count. The classification retains the approved 36-project baseline; it does not claim that every Phase 1 task was exclusively code.
+
+**Phase 2:** Transition from initial infrastructure deployment to more advanced professional systems operations, monitoring, security verification, CI, recovery, IAM and service desk skills. **Planned work is not implemented experience.**
+
+### Phase 2 — approved register
+
+| ID | Planned work | Priority | Status |
+| --- | --- | --- | --- |
+| [#61](PROJECT-STATUS.md#61-smart-disk-monitoring-and-alerts) | SMART Disk Monitoring and Alerts | Critical | Planned |
+| [#62](PROJECT-STATUS.md#62-automated-configuration-backups) | Automated Configuration Backups | Critical | Planned |
+| [#63](PROJECT-STATUS.md#63-non-immich-data-backup-coverage) | Non-Immich Data Backup Coverage | Critical | Planned |
+| [#64](PROJECT-STATUS.md#64-github-actions-and-automated-testing) | GitHub Actions and Automated Testing | High | Planned |
+| [#65](PROJECT-STATUS.md#65-centralized-logging) | Centralized Logging | High | Planned |
+| [#66](PROJECT-STATUS.md#66-full-immich-recovery-exercise) | Full Immich Recovery Exercise | Critical | Planned |
+| [#67](PROJECT-STATUS.md#67-external-network-and-firewall-validation) | External Network and Firewall Validation | High | Planned |
+| [#68](PROJECT-STATUS.md#68-vulnerability-scanning-and-remediation) | Vulnerability Scanning and Remediation | High | Planned |
+| [#69](PROJECT-STATUS.md#69-advanced-ansible-configuration-management) | Advanced Ansible Configuration Management | High | Planned |
+| [#70](PROJECT-STATUS.md#70-full-host-recovery-and-rebuilding) | Full Host Recovery and Rebuilding | High | Planned |
+| [#71](PROJECT-STATUS.md#71-independent-infrastructure-monitoring) | Independent Infrastructure Monitoring | High | Planned |
+| [#72](PROJECT-STATUS.md#72-linux-performance-and-capacity-analysis) | Linux Performance and Capacity Analysis | Medium | Planned |
+| [#73](PROJECT-STATUS.md#73-identity-and-access-management-lab) | Identity and Access Management Lab | Medium | Planned |
+| [#74](PROJECT-STATUS.md#74-it-service-desk-and-incident-management) | IT Service Desk and Incident Management | Medium | Planned |
+| [#75](PROJECT-STATUS.md#75-dns-https-and-tls-certificate-management) | DNS, HTTPS and TLS Certificate Management | Medium | Planned |
+
+### Approved implementation order
+
+1. **#61** — SMART Disk Monitoring and Alerts.
+2. **#62** — Automated Configuration Backups.
+3. **#64** — GitHub Actions and Automated Testing.
+4. **#63** — Non-Immich Data Backup Coverage.
+
+All four remain **Planned** until independently verified Build handoffs satisfy their acceptance criteria. The master register includes each project's objective, dependencies, difficulty, estimated effort, no-cost resources, next step, completion gates and recruiting value.
+
+## Historical milestones
+
+**December 13, 2026: 36/60 — 60.0% overall** under the original 60-project structure. Software-first Phase 1 reached its defined-scope 36/36 completion without additional hardware spending. The 24 unfinished original hardware-dependent projects are preserved in the separate [Hardware Roadmap](HARDWARE-ROADMAP.md).
+
+**After Phase 2 approval:** The administrative inventory contains **75 unique projects**, comprising **51 software** and **24 unfinished hardware-dependent** records. **No combined inventory percentage replaces the primary software progress indicator**.
+
+## Verification and cost boundaries
+
+- Historical project completion does not mean all host services remain healthy continuously; consult dated evidence.
+- The new software projects have no implementation dates, completion dates or deployed configurations.
+- Hardware purchases and paid subscriptions remain unapproved.
+- [Read actual project evidence and status](PROJECT-STATUS.md) · [Hardware-only dashboard](HARDWARE-ROADMAP.md) · [Recruiter-facing home](../README.md).

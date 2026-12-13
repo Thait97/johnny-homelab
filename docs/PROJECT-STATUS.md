@@ -1,34 +1,51 @@
 # Johnny's Homelab — Project Status & Roadmap
 
-**Last updated:** December 13, 2026 (60% software-first milestone)
+**Last updated:** December 13, 2026 (Phase 2 software roadmap approved; software 36/51 — 70.6%)
 **Repository:** [Thait97/johnny-homelab](https://github.com/Thait97/johnny-homelab)  
-**Purpose:** Single source of truth for documented work, open tasks, blockers, and acceptance criteria.
+**Purpose:** Single authoritative register for software and hardware project IDs, statuses, evidence, dependencies and acceptance criteria. [Software dashboard](SOFTWARE-ROADMAP.md) · [Hardware dashboard](HARDWARE-ROADMAP.md).
 
 > **Evidence boundary:** Statuses reflect repository documentation and supplied build handoffs, not live inspection of the Ubuntu server, Mac or NAS. **Last verified** means the last dated evidence in the documentation, not the date this page was written. When a design was only discussed, the entry says **Not verified**. Unproven CAD, purchases and scheduled jobs are not marked complete.
 
 ## Portfolio progress at a glance
 
+### Primary: Software roadmap — Phase 1 + Phase 2
+
 | Metric | Count |
 | --- | ---: |
-| **Total tracked projects/workstreams** | **60** |
+| **Completed software projects** | **36** |
+| Approved Phase 2 software projects (Planned) | 15 |
+| **Total software projects** | **51** |
+| **Remaining software projects** | **15** |
+| **Software completion** | **36/51 — 70.6%** |
+
+**Software progress (verified completion vs remaining):** 🟩🟩🟩🟩🟩🟩🟩🟨🟨🟨 **36/51 — 70.6%**. Green = verified completed; yellow = remaining, with blocks rounded for display. The numeric fraction is authoritative.
+
+| Phase | Completed | Total | Progress |
+| --- | ---: | ---: | --- |
+| **Phase 1 — Production Infrastructure** | **36** | **36** | **100%** 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| **Phase 2 — Advanced Software & IT Operations** | **0** | **15** | **0%** 🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨 |
+
+**Software goal:** **51/51 (100%)**, subject to actual project completion evidence. Phase 2 is approved planning, **not deployed experience**. [Software-only roadmap](SOFTWARE-ROADMAP.md).
+
+### Separate: Hardware and hardware-dependent roadmap
+
+**24 remaining hardware-dependent projects (existing IDs #26–49)** — 3 In Progress (planning/design), 7 Planned, 10 Research, 4 Blocked / On Hold. **Purchases remain on hold; $0 additional hardware spending for the December 13 software milestone.** Hardware projects are excluded from the software progress denominator. [Hardware roadmap](HARDWARE-ROADMAP.md).
+
+### Combined administrative inventory (not the primary progress metric)
+
+| Status | Count |
+| --- | ---: |
+| **Total registered projects** | **75** |
 | Completed | 36 |
 | In Progress | 3 |
 | Pending Verification | 0 |
-| Planned | 7 |
+| Planned | 22 |
 | Research | 10 |
 | Blocked / On Hold | 4 |
-| **Planned + Research combined** | **17** |
 
-Counts are derived solely from the 60 unique entries in the master dashboard. **Completion: 60.0% (36/60)**, calculated from actual Completed status entries, not estimated work effort. Completed implementations can still require routine maintenance; separate unfinished verification projects are tracked independently.
+Counts derive from the 75 unique entries below: **51 software projects (36 completed, 15 planned)** plus **24 unfinished hardware-dependent projects**. No combined completion percentage is used as the primary milestone.
 
-### Software-first roadmap — 60% achieved
-
-**36 completed, 24 remaining (all hardware-dependent workstreams #26–49).** No additional hardware spending; purchasing remains on hold. Software-first projects complete for their defined scopes; routine maintenance and outstanding observations continue.
-
-- #51 completed December 12: genuine copy-only scheduled run 05:00–05:02:35 PST, no deletions across three media directories.
-- #50 completed December 13: genuine weekly run 03:00:02–03:32:54 PST, 90-day configuration and preservation beyond the former 30-day threshold verified, completion recorder and validator passed. Actual scheduled expiration beyond 90 days remains unobserved.
-
-**Dec 13 10:04 PST handoff snapshot:** Four Immich containers healthy, photo drive 35%, backup 12%, DB/full-library backups and completion recorder verified. One unrelated failed systemd unit, `fwupd-refresh.service`, pending investigation. Weekly backup service description still says 30 days; verified script says 90. Dec 12 iPhone upload interruption resolved by reconnecting Tailscale; 915 selected assets backed up, zero remaining, no server changes. Dec 11 local firewall audit passed; independent external exposure and post-reboot off-LAN verification outstanding. No fresh overall readiness classification supplied; historical evidence, not live monitoring.
+**Historical checkpoint:** **36/60 — 60.0%**, achieved **December 13, 2026**, before Phase 2 expansion. This is preserved as an authentic dated milestone, not the current denominator.
 
 ## Status definitions
 
@@ -42,6 +59,8 @@ Counts are derived solely from the 60 unique entries in the master dashboard. **
 **Priorities:** Critical = protect irreplaceable data; High = security/reliability blockers or important dependencies; Medium = useful next build; Low = optional/capability later.
 
 ## Master project dashboard
+
+**Authoritative register:** All original 60 records remain intact below; new Phase 2 Planned entries #61–75 are appended at the end of the table. [Software-only summary](SOFTWARE-ROADMAP.md) · [Hardware-only summary](HARDWARE-ROADMAP.md).
 
 | Project | Status | Priority | Last verified | Next action |
 | --- | --- | --- | --- | --- |
@@ -105,6 +124,21 @@ Counts are derived solely from the 60 unique entries in the master dashboard. **
 | [Docker checker registry failure-path testing](#docker-checker-registry-failure-path-testing) | Completed | High | 2026-12-08 | Retain test evidence and rerun after checker changes |
 | [Post-upgrade Uptime Kuma / Portainer functionality](#post-upgrade-uptime-kuma-portainer-functionality) | Completed | High | 2026-12-02 | Continue routine UI/monitor checks; actual scheduled maintenance notifications tracked in #15 |
 | [Publish sanitized Ansible and Python source code](#publish-sanitized-ansible-and-python-source-code) | Completed | High | 2026-12-11 | Retain reviewed source history and recheck privacy for future changes |
+| [#61 — SMART Disk Monitoring and Alerts](#61-smart-disk-monitoring-and-alerts) | Planned | Critical | Not verified | Inventory each production disk read-only and establish supported SMART attributes and self-test coverage. |
+| [#62 — Automated Configuration Backups](#62-automated-configuration-backups) | Planned | Critical | Not verified | List configuration assets and sensitive fields; define encrypted backup, retention and restore acceptance criteria. |
+| [#63 — Non-Immich Data Backup Coverage](#63-nonimmich-data-backup-coverage) | Planned | Critical | Not verified | Map the approximately 201 GiB previously identified outside the Immich backup scope without assuming all must be copied. |
+| [#64 — GitHub Actions and Automated Testing](#64-github-actions-and-automated-testing) | Planned | High | Not verified | Select lint, Python syntax and mocked/offline tests; define branches and required evidence. |
+| [#65 — Centralized Logging](#65-centralized-logging) | Planned | High | Not verified | Measure log volume and select minimal architecture; document privacy and retention. |
+| [#66 — Full Immich Recovery Exercise](#66-full-immich-recovery-exercise) | Planned | Critical | Not verified | Inventory actual backup completeness, storage needed and isolated restore environment without touching production. |
+| [#67 — External Network and Firewall Validation](#67-external-network-and-firewall-validation) | Planned | High | Not verified | Document allowed ports and test scope; choose independent off-LAN vantage point. |
+| [#68 — Vulnerability Scanning and Remediation](#68-vulnerability-scanning-and-remediation) | Planned | High | Not verified | Choose scoped, non-disruptive image/host scanning methods and severity policy. |
+| [#69 — Advanced Ansible Configuration Management](#69-advanced-ansible-configuration-management) | Planned | High | Not verified | Select one low-risk configuration target and define dry-run and rollback gates. |
+| [#70 — Full Host Recovery and Rebuilding](#70-full-host-recovery-and-rebuilding) | Planned | High | Not verified | Create bare-host inventory and ordered rebuild dependency graph. |
+| [#71 — Independent Infrastructure Monitoring](#71-independent-infrastructure-monitoring) | Planned | High | Not verified | Identify which failure modes same-host monitors miss; inspect existing independent options. |
+| [#72 — Linux Performance and Capacity Analysis](#72-linux-performance-and-capacity-analysis) | Planned | Medium | Not verified | Collect repeatable baseline under normal load and choose safe test window. |
+| [#73 — Identity and Access Management Lab](#73-identity-and-access-management-lab) | Planned | Medium | Not verified | Define hypothetical user roles, permissions, offboarding and audit scenarios. |
+| [#74 — IT Service Desk and Incident Management](#74-it-service-desk-and-incident-management) | Planned | Medium | Not verified | Select sample help desk incidents and ticket fields; define severity and escalation. |
+| [#75 — DNS, HTTPS and TLS Certificate Management](#75-dns-https-and-tls-certificate-management) | Planned | Medium | Not verified | Design a non-production HTTPS hostname and identify DNS/certificate trust boundaries. |
 
 ## Project details — accomplishments, remaining work and completion gates
 
@@ -808,6 +842,215 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 - **Completion gate:** Six source files published and content independently verified; example inventory/relative links checked; final public-facing privacy review and root README navigation completed; commit references returned. **Completed December 11.**
 - **Next action:** Feature source links in recruiting material; require new privacy/syntax review for future source changes.
 
+### 61. SMART Disk Monitoring and Alerts
+
+- **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations.
+- **Status / priority:** Planned / Critical. **Implementation date:** Not started. **Completion date:** Not assigned. **Last verified:** Not verified.
+- **Objective:** Collect reliable SMART health, temperature, error and self-test evidence for production disks; alert on meaningful deterioration.
+- **Dependencies:** Identify drives and SMART passthrough capabilities; working alert destination; logging and permission policy.
+- **Difficulty:** Intermediate; **estimated hands-on implementation time:** 4–8 hours (planning estimate, not a delivery commitment).
+- **Resources / cost:** smartmontools or existing equivalents, systemd and monitoring integrations; no purchase. No paid subscriptions or new hardware authorized.
+- **Next action:** Inventory each production disk read-only and establish supported SMART attributes and self-test coverage.
+- **Completion gates:** SMART inventory documented; safe scheduled checks; representative healthy/failed-condition tests; notification delivery and false-positive handling verified; no production disk interruption.
+- **Portfolio value:** Storage reliability, Linux diagnostics and actionable alert engineering.
+- **Evidence:** Not yet collected. Do not describe as implemented.
+
+
+### 62. Automated Configuration Backups
+
+- **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations.
+- **Status / priority:** Planned / Critical. **Implementation date:** Not started. **Completion date:** Not assigned. **Last verified:** Not verified.
+- **Objective:** Create recoverable, versioned backups of server, Docker and automation configurations without leaking secrets.
+- **Dependencies:** Inventory config sources/ownership, exclusions, destination capacity and encryption/restore policy; preserve existing backups.
+- **Difficulty:** Intermediate; **estimated hands-on implementation time:** 6–12 hours (planning estimate, not a delivery commitment).
+- **Resources / cost:** Existing storage, Bash/Python/Ansible and scheduled jobs; no new hardware. No paid subscriptions or new hardware authorized.
+- **Next action:** List configuration assets and sensitive fields; define encrypted backup, retention and restore acceptance criteria.
+- **Completion gates:** Authorized backup runs automatically; integrity checks and isolated restore demonstrate required configs; secrets protected; failure conditions reported.
+- **Portfolio value:** Systems administration, recovery planning and secure automation.
+- **Evidence:** Not yet collected. Do not describe as implemented.
+
+
+### 63. Non-Immich Data Backup Coverage
+
+- **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations.
+- **Status / priority:** Planned / Critical. **Implementation date:** Not started. **Completion date:** Not assigned. **Last verified:** Not verified.
+- **Objective:** Identify and protect important data not included in Immich's configured backup directories.
+- **Dependencies:** Read-only inventory of non-Immich datasets, storage budget, ownership, scope and retention requirements.
+- **Difficulty:** Intermediate–Advanced; **estimated hands-on implementation time:** 8–16 hours (planning estimate, not a delivery commitment).
+- **Resources / cost:** Existing drives and backup tools, capacity assessment; no purchases. No paid subscriptions or new hardware authorized.
+- **Next action:** Map the approximately 201 GiB previously identified outside the Immich backup scope without assuming all must be copied.
+- **Completion gates:** Data inventory and explicit inclusion/exclusion decisions; copy integrity and isolated restore tests; scheduled verification and no unintended deletion.
+- **Portfolio value:** Data protection, backup gap analysis and recovery validation.
+- **Evidence:** Not yet collected. Do not describe as implemented.
+
+
+### 64. GitHub Actions and Automated Testing
+
+- **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations.
+- **Status / priority:** Planned / High. **Implementation date:** Not started. **Completion date:** Not assigned. **Last verified:** Not verified.
+- **Objective:** Introduce safe CI checks for the published sanitized Ansible and Python source without touching production hosts.
+- **Dependencies:** Existing approved source, secret-free test fixtures and read-only repository workflow permissions.
+- **Difficulty:** Intermediate; **estimated hands-on implementation time:** 5–10 hours (planning estimate, not a delivery commitment).
+- **Resources / cost:** GitHub Actions within available free usage, Python validation tools and Ansible syntax checking. No paid subscriptions or new hardware authorized.
+- **Next action:** Select lint, Python syntax and mocked/offline tests; define branches and required evidence.
+- **Completion gates:** GitHub workflow committed; successful and intentionally failed test runs evidenced; no real server secrets or deployment credentials; CI documented.
+- **Portfolio value:** CI/CD fundamentals, test design and change quality.
+- **Evidence:** Not yet collected. Do not describe as implemented.
+
+
+### 65. Centralized Logging
+
+- **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations.
+- **Status / priority:** Planned / High. **Implementation date:** Not started. **Completion date:** Not assigned. **Last verified:** Not verified.
+- **Objective:** Collect and search relevant system/container/service logs while controlling storage growth and access.
+- **Dependencies:** Inventory existing journal/Docker logs, retention needs, disk capacity and sensitive-data risks.
+- **Difficulty:** Intermediate–Advanced; **estimated hands-on implementation time:** 8–16 hours (planning estimate, not a delivery commitment).
+- **Resources / cost:** Existing Ubuntu/Docker resources; lightweight log collector/storage within current capacity. No paid subscriptions or new hardware authorized.
+- **Next action:** Measure log volume and select minimal architecture; document privacy and retention.
+- **Completion gates:** Representative logs centrally visible and time-correlated; access controls and retention applied; fault-recovery tested; no sensitive logs published.
+- **Portfolio value:** Operational observability, investigation and data retention.
+- **Evidence:** Not yet collected. Do not describe as implemented.
+
+
+### 66. Full Immich Recovery Exercise
+
+- **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations.
+- **Status / priority:** Planned / Critical. **Implementation date:** Not started. **Completion date:** Not assigned. **Last verified:** Not verified.
+- **Objective:** Extend prior representative restore validation to a documented full-library, database and application recovery exercise.
+- **Dependencies:** Verified backups, adequate isolated storage/compute, version compatibility, preservation of production and rollback artifacts.
+- **Difficulty:** Advanced; **estimated hands-on implementation time:** 12–24 hours (planning estimate, not a delivery commitment).
+- **Resources / cost:** Existing recovery tooling and sufficient spare test capacity; no new purchase authorized. No paid subscriptions or new hardware authorized.
+- **Next action:** Inventory actual backup completeness, storage needed and isolated restore environment without touching production.
+- **Completion gates:** Restore full in-scope media plus database in isolation; verify representative counts, asset integrity and application access; record RTO/RPO and gaps.
+- **Portfolio value:** Disaster recovery, data integrity and operational risk management.
+- **Evidence:** Not yet collected. Do not describe as implemented.
+
+
+### 67. External Network and Firewall Validation
+
+- **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations.
+- **Status / priority:** Planned / High. **Implementation date:** Not started. **Completion date:** Not assigned. **Last verified:** Not verified.
+- **Objective:** Independently verify exposure and remote-access reachability from outside the homelab network.
+- **Dependencies:** Approved test scope, external network/client access, current UFW/DOCKER-USER/Tailscale configuration.
+- **Difficulty:** Intermediate; **estimated hands-on implementation time:** 4–8 hours (planning estimate, not a delivery commitment).
+- **Resources / cost:** Existing phone/hotspot or approved independent external client; no paid scanning service. No paid subscriptions or new hardware authorized.
+- **Next action:** Document allowed ports and test scope; choose independent off-LAN vantage point.
+- **Completion gates:** Inbound reachability and unexpected exposure tested from off-LAN; findings documented; safe mitigations revalidated; no unauthorized scanning.
+- **Portfolio value:** Network security, firewall verification and evidence-based troubleshooting.
+- **Evidence:** Not yet collected. Do not describe as implemented.
+
+
+### 68. Vulnerability Scanning and Remediation
+
+- **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations.
+- **Status / priority:** Planned / High. **Implementation date:** Not started. **Completion date:** Not assigned. **Last verified:** Not verified.
+- **Objective:** Establish repeatable authorized vulnerability checks and safe remediation prioritization.
+- **Dependencies:** Software inventory, approval for scan intensity, baseline backups and rollback procedures.
+- **Difficulty:** Intermediate–Advanced; **estimated hands-on implementation time:** 8–16 hours (planning estimate, not a delivery commitment).
+- **Resources / cost:** Free/open-source scanners where feasible, existing host resources. No paid subscriptions or new hardware authorized.
+- **Next action:** Choose scoped, non-disruptive image/host scanning methods and severity policy.
+- **Completion gates:** Repeatable scan reports with triage; at least one controlled remediation/retest if supported; accepted risks documented; no unapproved production changes.
+- **Portfolio value:** Security operations, risk prioritization and patch verification.
+- **Evidence:** Not yet collected. Do not describe as implemented.
+
+
+### 69. Advanced Ansible Configuration Management
+
+- **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations.
+- **Status / priority:** Planned / High. **Implementation date:** Not started. **Completion date:** Not assigned. **Last verified:** Not verified.
+- **Objective:** Move beyond read-only checks to safely manage selected configuration with idempotent, reviewed playbooks.
+- **Dependencies:** Existing V3 playbook and inventory, safe lab target, role design, privilege model, backup/rollback plan.
+- **Difficulty:** Advanced; **estimated hands-on implementation time:** 10–18 hours (planning estimate, not a delivery commitment).
+- **Resources / cost:** Existing Ansible/Python and test environment; no purchases. No paid subscriptions or new hardware authorized.
+- **Next action:** Select one low-risk configuration target and define dry-run and rollback gates.
+- **Completion gates:** Idempotent repeated runs; check/diff safety; versioned changes; controlled failure and rollback evidence; no secrets committed.
+- **Portfolio value:** Infrastructure as code, configuration drift and change control.
+- **Evidence:** Not yet collected. Do not describe as implemented.
+
+
+### 70. Full Host Recovery and Rebuilding
+
+- **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations.
+- **Status / priority:** Planned / High. **Implementation date:** Not started. **Completion date:** Not assigned. **Last verified:** Not verified.
+- **Objective:** Document and rehearse restoring the Ubuntu host, application configs and dependencies on isolated infrastructure.
+- **Dependencies:** Configuration backups (#62), data coverage (#63), recovery runbook and available test capacity.
+- **Difficulty:** Advanced; **estimated hands-on implementation time:** 12–24 hours (planning estimate, not a delivery commitment).
+- **Resources / cost:** Existing VM/host test resources, backup media and documented environment. No paid subscriptions or new hardware authorized.
+- **Next action:** Create bare-host inventory and ordered rebuild dependency graph.
+- **Completion gates:** Isolated rebuild of critical services, networking and selected data; repeatable procedure, measured restoration, failure gaps and rollback.
+- **Portfolio value:** Disaster recovery, Linux provisioning and infrastructure rebuilds.
+- **Evidence:** Not yet collected. Do not describe as implemented.
+
+
+### 71. Independent Infrastructure Monitoring
+
+- **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations.
+- **Status / priority:** Planned / High. **Implementation date:** Not started. **Completion date:** Not assigned. **Last verified:** Not verified.
+- **Objective:** Add failure alerts that do not rely solely on Uptime Kuma running on the monitored production host.
+- **Dependencies:** Existing monitored services, alert routing, independent permitted device/endpoint, testable failure signals.
+- **Difficulty:** Intermediate; **estimated hands-on implementation time:** 6–12 hours (planning estimate, not a delivery commitment).
+- **Resources / cost:** Existing independent device or free hosted mechanism if approved; no new hardware purchases. No paid subscriptions or new hardware authorized.
+- **Next action:** Identify which failure modes same-host monitors miss; inspect existing independent options.
+- **Completion gates:** Monitoring remains effective during simulated primary host outage; alert delivery, recovery and false-alert controls verified.
+- **Portfolio value:** Reliability engineering, alerting architecture and outage detection.
+- **Evidence:** Not yet collected. Do not describe as implemented.
+
+
+### 72. Linux Performance and Capacity Analysis
+
+- **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations.
+- **Status / priority:** Planned / Medium. **Implementation date:** Not started. **Completion date:** Not assigned. **Last verified:** Not verified.
+- **Objective:** Measure CPU, memory, disk I/O, network and service resource trends to plan capacity.
+- **Dependencies:** Stable monitoring baseline, system permissions and read-only measurement tools.
+- **Difficulty:** Intermediate; **estimated hands-on implementation time:** 5–10 hours (planning estimate, not a delivery commitment).
+- **Resources / cost:** Existing Linux metrics tools and storage; no subscriptions. No paid subscriptions or new hardware authorized.
+- **Next action:** Collect repeatable baseline under normal load and choose safe test window.
+- **Completion gates:** Written baseline, bottleneck analysis, thresholds, non-disruptive benchmark or trend evaluation, and recommendations with evidence.
+- **Portfolio value:** Performance diagnostics and capacity planning.
+- **Evidence:** Not yet collected. Do not describe as implemented.
+
+
+### 73. Identity and Access Management Lab
+
+- **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations.
+- **Status / priority:** Planned / Medium. **Implementation date:** Not started. **Completion date:** Not assigned. **Last verified:** Not verified.
+- **Objective:** Practice account lifecycle, least privilege and auditable authorization without affecting household users.
+- **Dependencies:** Isolated lab or non-production test accounts, role/access plan and safe credential handling.
+- **Difficulty:** Intermediate; **estimated hands-on implementation time:** 6–12 hours (planning estimate, not a delivery commitment).
+- **Resources / cost:** Local Linux test accounts, SSH and sudo; optional free tools. No paid subscriptions or new hardware authorized.
+- **Next action:** Define hypothetical user roles, permissions, offboarding and audit scenarios.
+- **Completion gates:** Create/remove test identities, show group/sudo/SSH least-privilege controls, verify revocation and audit logs, restore lab baseline.
+- **Portfolio value:** IAM, Linux security and service desk account administration.
+- **Evidence:** Not yet collected. Do not describe as implemented.
+
+
+### 74. IT Service Desk and Incident Management
+
+- **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations.
+- **Status / priority:** Planned / Medium. **Implementation date:** Not started. **Completion date:** Not assigned. **Last verified:** Not verified.
+- **Objective:** Simulate realistic ticket intake, triage, troubleshooting, resolution and knowledge-base workflows.
+- **Dependencies:** Sanitized scenario data, a free/local ticket workflow and incident classification rules.
+- **Difficulty:** Beginner–Intermediate; **estimated hands-on implementation time:** 5–10 hours (planning estimate, not a delivery commitment).
+- **Resources / cost:** Free/local ticketing software or documented issue templates; no paid license. No paid subscriptions or new hardware authorized.
+- **Next action:** Select sample help desk incidents and ticket fields; define severity and escalation.
+- **Completion gates:** At least three documented fictional/sanitized tickets from intake to closure; evidence, communication, SLA assumptions and knowledge articles included.
+- **Portfolio value:** Help Desk, user communication, incident response and documentation.
+- **Evidence:** Not yet collected. Do not describe as implemented.
+
+
+### 75. DNS, HTTPS and TLS Certificate Management
+
+- **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations.
+- **Status / priority:** Planned / Medium. **Implementation date:** Not started. **Completion date:** Not assigned. **Last verified:** Not verified.
+- **Objective:** Demonstrate safe DNS troubleshooting, HTTPS termination and certificate lifecycle management.
+- **Dependencies:** Existing Pi-hole/DNS topology, approved test hostname, isolation and certificate trust design.
+- **Difficulty:** Intermediate; **estimated hands-on implementation time:** 7–14 hours (planning estimate, not a delivery commitment).
+- **Resources / cost:** Existing network, free local CA or permitted free certificate tooling; no domain purchase required. No paid subscriptions or new hardware authorized.
+- **Next action:** Design a non-production HTTPS hostname and identify DNS/certificate trust boundaries.
+- **Completion gates:** Test DNS resolution, valid HTTPS, expiry/renewal handling, trust failure and recovery with no unapproved public exposure.
+- **Portfolio value:** Network troubleshooting, PKI basics and secure service operations.
+- **Evidence:** Not yet collected. Do not describe as implemented.
+
 ## Next scheduled verification (Pacific Standard Time)
 
 | Date (2026) | Time | Projects | Required evidence |
@@ -856,7 +1099,7 @@ See the repository [README](../README.md) and linked project files for full evid
 
 ## Maintenance protocol for this page
 
-After a meaningful milestone (latest: **December 11, 2026**):
+After a meaningful milestone (latest: **December 13, 2026**):
 1. Capture sanitized evidence (actual commands/log excerpts, screenshots only when safe).
 2. Change **only** the affected project's status once the completion criteria are met.
 3. Record the **actual verification date**, not simply the documentation-edit date.

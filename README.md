@@ -8,6 +8,20 @@ I'm developing practical IT skills by operating and troubleshooting a self-hoste
 
 **Verified evidence:** [December 11 sanitized portfolio evidence](docs/portfolio-evidence-2026-12-11.md) — representative recovery, Ansible health checks and Docker registry troubleshooting.
 
+## December 13, 2026 — 60% milestone and current backup engineering
+
+**36/60 documented projects completed (60.0%)**; all **36 software-first workstreams** completed against their defined acceptance criteria, with **$0 additional hardware purchases**. Remaining **24** projects are hardware/hardware-dependent and purchases remain on hold. See the [master roadmap](docs/PROJECT-STATUS.md).
+
+The deployed [backup architecture](docs/backup-architecture-2026-12-13.md) now combines **Sunday 03:00 Pacific full-library rsync**, **Monday–Saturday 05:00 copy-only media protection**, independent native PostgreSQL backup replication, a persistent successful-backup completion timestamp, and systemd/Uptime Kuma maintenance notifications. Isolated backup failure-path tests previously passed **17/17**.
+
+**#50 — 90-day retention completed December 13:** implemented December 11, verified during the December 13 genuine weekly run (**03:00:02–03:32:54 PST**), with active `-mtime +90`; November 8 and November 10 folders preserved and December 13 folder created. **Actual automatic expiration after more than 90 days is still unobserved**. December 6's successful 30-day expiration remains a historical milestone.
+
+**#51 — daily copy-only completed December 12:** implemented December 11. The real 05:00 scheduled **apply-mode** run completed at **05:02:35 PST**, with zero deleted files across **three configured media directories**. Earlier controlled copy tests passed. It is complementary to weekly full sync and database replication, **not proof of complete backup coverage outside the configured paths**.
+
+**December 13 operating evidence:** Four Immich containers healthy; photo/backup drives **35% / 12%** used; DB archive, full-photo backup, and completion recorder verified. **One unrelated failed systemd unit, `fwupd-refresh.service`, is awaiting investigation**. These readings are historical, not live monitoring.
+
+**Additional investigations:** December 12 iPhone Immich upload interruption resolved by reconnecting Tailscale; all **915 selected assets** backed up with zero remaining. A December 11 local firewall configuration audit passed, but independent external-exposure testing remains outstanding.
+
 ## Technical skills demonstrated
 
 | Area | Hands-on examples |
@@ -21,7 +35,7 @@ I'm developing practical IT skills by operating and troubleshooting a self-hoste
 
 ## Current infrastructure
 
-The operating Ubuntu server runs **nine production Docker containers** (Immich services, Pi-hole, Uptime Kuma, Portainer and OpenGym). Photo originals and the independent backup reside on separate physical HDDs. systemd schedules weekly full-library backups, daily PostgreSQL replication and patch-image preparation; Uptime Kuma receives maintenance heartbeats.
+The operating Ubuntu server runs **nine production Docker containers** (Immich services, Pi-hole, Uptime Kuma, Portainer and OpenGym). Photo originals and the independent backup reside on separate HDDs. systemd schedules Sunday full-library backups, Monday–Saturday daily copy-only media protection, independent daily PostgreSQL replication and patch-image preparation; Uptime Kuma receives maintenance heartbeats.
 
 ```text
 Mac / Ansible controller ---- SSH / Tailscale ---- Ubuntu + Docker
@@ -45,7 +59,7 @@ Mac / Ansible controller ---- SSH / Tailscale ---- Ubuntu + Docker
 | [Isolated Immich disaster recovery](troubleshooting/immich-disaster-recovery-2026-12-01.md) | Restored a PostgreSQL database and **10 original photos**, with **10/10** authenticated download checksums matching |
 | [Ansible health checks V1–V3](automation/ansible-health-check-v3.md) | Resolved sudo-rs escalation issues and executed **19 read-only tasks**; separate readiness assessment correctly reported **ATTENTION** |
 | [Docker image update detection](troubleshooting/docker-containerd-image-digest-comparison.md) | Corrected false AVAILABLE results using OCI configuration/layer comparisons; differentiated **AVAILABLE, STAGED and OK** |
-| [Weekly backups and 30-day retention](automation/immich-backup.md) | Verified retained-photo recovery and **actual scheduled expiration** of an aged directory while preserving newer ones |
+| [Weekly + daily backups and 90-day retention](docs/backup-architecture-2026-12-13.md) | Real scheduled weekly/daily runs verified; 90-day policy confirmed; actual >90-day expiration remains unobserved |
 | [Maintenance success/failure alerts](automation/immich-maintenance-notifications.md) | Controlled DOWN/UP alert tests and genuine backup/DB heartbeats; patch notification still awaiting scheduled verification |
 
 [Read all six as technical case studies, with decisions, limitations and review questions](docs/TECHNICAL-CASE-STUDIES.md).
@@ -74,7 +88,7 @@ My change workflow is **inspect → isolate the fault → validate prerequisites
 - [Ansible V3 sudo-rs prompt compatibility](automation/ansible-health-check-v3.md) — preserved interactive authorization; documented the tradeoff of longer sudo caching.
 - [Read-only security review](security/audit-2026-11-10.md) — SSH/UFW/container configuration checks with explicitly limited conclusions.
 
-## December 9, 2026 — 50% milestone
+## Historical milestone — December 9, 2026 (50%)
 
 **30 of 60 roadmap projects were verified completed at the earlier 50.0% checkpoint, with no additional hardware spending; the later evening milestone is 31/60 (51.7%)**. The [master tracker](docs/PROJECT-STATUS.md) was reconciled separately by the Roadmap chat; this README summarizes its documented milestones.
 
@@ -83,21 +97,21 @@ My change workflow is **inspect → isolate the fault → validate prerequisites
 - **Networking:** [Network Watchdog V2.1](troubleshooting/network-watchdog-v21-2026-12-08.md) fixed a real systemd environment error (missing `HOME`), then passed targeted tests and actual five-minute scheduled checks. No automatic network restarts enabled.
 - **Immich maintenance:** [Scheduled patch preparation](automation/immich-patch-preparation.md) ran successfully on December 9 with **no eligible patch, download or deployment**; [all three maintenance Push heartbeat types](automation/immich-maintenance-notifications.md) were verified.
 - **External library:** [Read-only investigation](troubleshooting/immich-external-library-reindexing.md) verified 4,052 indexed external assets and disabled automated scanning/watch behavior for the investigated setup. No claim of permanent prevention.
-- **Still pending:** [Burst Review V2](automation/immich-burst-review.md) passed 39 isolated tests and a controlled six-photo addition, but its **first December 10 nightly execution** has not yet been verified. Project #60 source is now published and independently verified; [Docker security hardening](security/audit-2026-11-10.md) still requires planned in-person work.
+- **At this December 9 checkpoint:** Burst Review V2 still awaited scheduled verification; #60 source publication and #22 scoped Docker hardening subsequently completed. See [master roadmap](docs/PROJECT-STATUS.md) for current statuses.
 
 **Engineering evidence:** 94 isolated tests passed across registry (10), backup (17), screenshot (11), watchdog V2 (17) and Burst V2 (39). Not all 94 tests were production execution tests.
 
-## December 9 Evening — Security Hardening and 51.7% Completion
+## Historical milestone — December 9 evening (51.7%)
 
 The Roadmap Chat verified **31 of 60 projects completed (51.7%)** after scoped [Docker and Portainer hardening](security/docker-security-hardening-2026-12-09.md) passed **10/10 gates**. Portainer CE **2.45.5** is pinned to an exact image digest, unused port **8000** is no longer published, and HTTPS management on **9443** was verified. Firewall persistence, protected rollback resources, access and nine running containers were checked. **Eight Uptime Kuma monitors were UP** at the evening verification. Residual socket, TLS trust and off-LAN access risks remain documented.
 
-[Ubuntu maintenance follow-up](maintenance/ubuntu-docker-maintenance-2026-12-07.md) records the later approved security update and controlled reboot. **Project #50:** a 90-day retention *target* has been approved for testing, but production stays at **30 days**. **Project #51:** daily copy-only photo backup is assessment-only and not installed. Both are paused. **Project #11:** Burst Review V2 is still awaiting its genuine December 10 02:50 PST scheduled check. **Project #60:** approved sanitized code is not yet published.
+[Ubuntu maintenance follow-up](maintenance/ubuntu-docker-maintenance-2026-12-07.md) records the later approved security update and controlled reboot. **As of December 9 only:** Retention expansion and daily copy-only backup had not been deployed; both are now verified as completed December 12–13 (see current section above). **As of December 9 only:** Burst Review V2 awaited its first scheduled run and #60 source publication was not yet complete; the current master tracker records both as completed.
 
 This milestone used **$0 additional hardware spending**; hardware purchases remain on hold.
 
 ## Status, roadmap and contact
 
-[**Project Status & Roadmap**](docs/PROJECT-STATUS.md) is the single project register. It distinguishes completed implementations from pending verification, research and hardware holds. The December 9 **evening post-reboot** handoff reported nine running production containers, eight Uptime Kuma monitors UP, 19 Ansible tasks passed, no failed systemd services, no remaining APT updates and no new reboot requirement. Earlier morning pending-update/reboot findings remain valid as historical observations. This is **dated evidence**, not live monitoring or a fresh READY classification.
+[**Project Status & Roadmap**](docs/PROJECT-STATUS.md) is the single project register. It distinguishes completed implementations from pending verification, research and hardware holds. The historical December 9 **evening post-reboot** handoff reported nine running production containers, eight Uptime Kuma monitors UP, 19 Ansible tasks passed, no failed systemd services, no remaining APT updates and no new reboot requirement. Earlier morning pending-update/reboot findings remain valid as historical observations. This is **dated evidence**, not live monitoring or a fresh READY classification.
 
 **Career focus:** Help Desk, IT Support, IT Operations and Junior Linux Administration.  
 **LinkedIn:** [Thai Tran](https://www.linkedin.com/in/thai-tran-a00534214/)

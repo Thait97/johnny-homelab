@@ -4,13 +4,36 @@
 
 I'm developing practical IT skills by operating and troubleshooting a self-hosted Ubuntu server. This repository documents what I configured, what failed, how I investigated it, and the evidence I used to verify fixes. It is a **personal homelab**, not a claim of enterprise employment or enterprise-grade reliability.
 
-**Start here:** [Six technical case studies](docs/TECHNICAL-CASE-STUDIES.md) · [Project roadmap](docs/PROJECT-STATUS.md) · [Current architecture](architecture/current-homelab.md)
+**Start here:** [Software roadmap (36/51 — 70.6%)](docs/SOFTWARE-ROADMAP.md) · [Hardware roadmap](docs/HARDWARE-ROADMAP.md) · [Master project register](docs/PROJECT-STATUS.md) · [Technical case studies](docs/TECHNICAL-CASE-STUDIES.md) · [Current architecture](architecture/current-homelab.md)
 
 **Verified evidence:** [December 11 sanitized portfolio evidence](docs/portfolio-evidence-2026-12-11.md) — representative recovery, Ansible health checks and Docker registry troubleshooting.
 
-## December 13, 2026 — 60% milestone and current backup engineering
+## Software portfolio progress — Phase 1 + Phase 2
 
-**36/60 documented projects completed (60.0%)**; all **36 software-first workstreams** completed against their defined acceptance criteria, with **$0 additional hardware purchases**. Remaining **24** projects are hardware/hardware-dependent and purchases remain on hold. See the [master roadmap](docs/PROJECT-STATUS.md).
+**Primary metric: 36/51 completed software projects — 70.6%.** The software roadmap is intentionally separate from **24 unfinished hardware-dependent projects**.
+
+**Software progress:** 🟩🟩🟩🟩🟩🟩🟩🟨🟨🟨 **36/51 (70.6%)** — green = verified completed, yellow = planned remaining (ten-segment visualization is rounded).
+
+| Phase | Verified completed | Total | Status |
+| --- | ---: | ---: | --- |
+| **Phase 1 — Production Infrastructure** | **36** | **36** | **100%** 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
+| **Phase 2 — Advanced Software & IT Operations** | **0** | **15** | **0%** 🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨 |
+
+**Phase 2 is an approved plan, not completed work.** The 15 new projects (#61–75) expand the lab toward SMART disk monitoring, configuration/data backups, automated CI tests, centralized logging, full recovery, external firewall validation, vulnerability scanning, advanced Ansible management, independent monitoring, performance analysis, IAM, service desk and TLS administration.
+
+**Approved initial Build order:** #61 SMART monitoring → #62 configuration backups → #64 GitHub Actions/automated testing → #63 non-Immich backup coverage. All remain **Planned** pending real evidence.
+
+**Documentation:** [Software Phase 1/2 roadmap](docs/SOFTWARE-ROADMAP.md) · [Separate hardware roadmap](docs/HARDWARE-ROADMAP.md) · [Canonical master register with completion gates](docs/PROJECT-STATUS.md).
+
+**Historical milestone, December 13, 2026:** **36/60 (60.0%)** under the prior combined project register, completed with **$0 additional hardware spending**. That dated achievement is preserved; **36/51 (70.6%) is the current primary software progress indicator**.
+
+## Hardware roadmap — separately tracked
+
+**24 existing unfinished hardware-dependent projects (#26–49):** 3 In Progress (planning/design), 7 Planned, 10 Research and 4 Blocked / On Hold. **Hardware purchasing remains on hold.** Dedicated NAS expansion, the 18U rack, additional mini PCs, Jellyfin compute, an RTX 3090 workstation and switching/rack equipment remain unpurchased or unbuilt plans where indicated in the tracker. These 24 projects do not contribute to the 51-project software denominator. [Hardware project dashboard](docs/HARDWARE-ROADMAP.md).
+
+## Historical December 13, 2026 — 60% milestone and backup engineering
+
+**At the original December 13 checkpoint, 36/60 projects (60.0%) were completed**, including all 36 software-first Phase 1 workstreams, with **$0 additional hardware purchases**. The then-remaining 24 hardware-dependent projects were held for future phases. The later-approved Phase 2 software plan changed the *current software denominator* to **36/51 (70.6%)**; see the dashboards above.
 
 The deployed [backup architecture](docs/backup-architecture-2026-12-13.md) now combines **Sunday 03:00 Pacific full-library rsync**, **Monday–Saturday 05:00 copy-only media protection**, independent native PostgreSQL backup replication, a persistent successful-backup completion timestamp, and systemd/Uptime Kuma maintenance notifications. Isolated backup failure-path tests previously passed **17/17**.
 

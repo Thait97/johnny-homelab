@@ -2,6 +2,18 @@
 
 Selected projects from a personally operated Linux homelab. Each entry links to deeper evidence and identifies the tested scope and untested limitations. These are **personal infrastructure projects**, not claims of enterprise production experience.
 
+## December 13 — Layered Backup Engineering (Projects #50 and #51)
+
+**Challenge:** Reduce exposure between weekly full-library photo backups while preserving deleted originals and validating independent PostgreSQL recovery archives.
+
+**Design:** Continue Sunday **03:00 Pacific** full-library rsync, add Monday–Saturday **05:00** copy-only media backup across three configured directories, keep native daily PostgreSQL replication independent, and increase deleted-file directory retention from 30 to **90 days** (`-mtime +90`). Use mount checks, shared maintenance locks, persistent backup completion recording and maintenance notifications.
+
+**Verification:** December 12 real daily apply-mode run ended **05:02:35 PST** with **zero deletions**; December 13 scheduled weekly run ended **03:32:54 PST**, verified the new retention setting, preserved November 8/10 directories and created a December 13 directory. Isolated failure-path tests previously passed **17/17**.
+
+**Limitations:** No actual scheduled >90-day expiration has yet been observed. Daily copy-only protection applies only to configured directories, not the entire 201 GiB previously identified outside the original Immich backup scope. `fwupd-refresh.service` failed in the dated Dec 13 host snapshot; avoid characterizing every systemd unit as healthy.
+
+[Architecture diagram](backup-architecture-2026-12-13.md) · [Detailed backup evidence](../automation/immich-backup.md)
+
 ## 1. Linux root storage expansion — LVM and ext4
 
 **Problem:** After Docker application updates, the Ubuntu root filesystem reached **84%** usage (8.4 GiB free). Deleting old images would have destroyed useful rollback options.
@@ -80,11 +92,11 @@ Selected projects from a personally operated Linux homelab. Each entry links to 
 
 **Investigation:** Verified actual mounts, source/destination consistency, backup service result and age-based directory cleanup. Inspected retained directories and tested sample recovery.
 
-**Decision:** Use a Sunday **03:00** rsync-based workflow, shared maintenance locking, separate independent backup drive and **30-day** deleted-file retention based on top-level retention-directory mtime.
+**Original decision (historical):** Use Sunday **03:00** rsync, a shared lock, independent backup drive and **30-day** deleted-file retention; later increased to 90 days and supplemented with daily copying (see December 13 section).
 
 **Implementation and proof:** December 1 tested a single retained JPEG recovery with matching SHA-256. On **December 6**, actual scheduled backup automatically removed the old November 1 retention directory, preserved newer directories, and created a December 6 directory. All eight expiration verification gates were met.
 
-**Tradeoff/limit:** The 30-day policy is retained; 60-day extension is research only. Full-library restore and controlled backup-script failure-path tests remain separate work.
+**Tradeoff/limit (current):** Active retention is 90 days, but actual >90-day expiration hasn't been observed; controlled backup failure-path tests passed 17/17. Comprehensive full-library recovery remains untested.
 
 **Relevant concepts:** rsync, systemd timers, mount validation, retention, recovery testing.
 
@@ -167,7 +179,7 @@ Ubuntu Server — Docker services, systemd
        |-- Immich (server / machine learning / PostgreSQL / Valkey)
        |      |
        |      +-- Primary photo HDD
-       |      +-- Independent backup HDD (weekly rsync + daily DB copy)
+       |      +-- Independent backup HDD (weekly rsync + daily media copy + DB replication + 90-day retention)
        |-- Pi-hole, Uptime Kuma, Portainer, OpenGym
        |-- systemd jobs -> Python notification handler -> Uptime Kuma Push
        '-- Ansible read-only status -> Python readiness classification

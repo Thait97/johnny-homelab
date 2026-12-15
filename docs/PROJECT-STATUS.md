@@ -1,6 +1,6 @@
 # Johnny's Homelab — Project Status & Roadmap
 
-**Last updated:** December 13, 2026 (Phase 2 software roadmap approved; software 36/51 — 70.6%)
+**Last updated:** December 14, 2026 (#61 verified complete; software 37/51 — 72.5%)
 **Repository:** [Thait97/johnny-homelab](https://github.com/Thait97/johnny-homelab)  
 **Purpose:** Single authoritative register for software and hardware project IDs, statuses, evidence, dependencies and acceptance criteria. [Software dashboard](SOFTWARE-ROADMAP.md) · [Hardware dashboard](HARDWARE-ROADMAP.md).
 
@@ -12,20 +12,20 @@
 
 | Metric | Count |
 | --- | ---: |
-| **Completed software projects** | **36** |
-| Approved Phase 2 software projects (Planned) | 15 |
+| **Completed software projects** | **37** |
+| Approved Phase 2 software projects | 15 |
 | **Total software projects** | **51** |
-| **Remaining software projects** | **15** |
-| **Software completion** | **36/51 — 70.6%** |
+| **Remaining software projects** | **14** |
+| **Software completion** | **37/51 — 72.5%** |
 
-**Software progress (verified completion vs remaining):** 🟩🟩🟩🟩🟩🟩🟩🟨🟨🟨 **36/51 — 70.6%**. Green = verified completed; yellow = remaining, with blocks rounded for display. The numeric fraction is authoritative.
+**Software progress (verified completion vs remaining):** 🟩🟩🟩🟩🟩🟩🟩🟨🟨🟨 **37/51 — 72.5%**. Green = verified completed; yellow = remaining, with blocks rounded for display. The numeric fraction is authoritative.
 
 | Phase | Completed | Total | Progress |
 | --- | ---: | ---: | --- |
 | **Phase 1 — Production Infrastructure** | **36** | **36** | **100%** 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| **Phase 2 — Advanced Software & IT Operations** | **0** | **15** | **0%** 🟨🟨🟨🟨🟨🟨🟨🟨🟨🟨 |
+| **Phase 2 — Advanced Software & IT Operations** | **1** | **15** | **6.7%** 🟩🟨🟨🟨🟨🟨🟨🟨🟨🟨 |
 
-**Software goal:** **51/51 (100%)**, subject to actual project completion evidence. Phase 2 is approved planning, **not deployed experience**. [Software-only roadmap](SOFTWARE-ROADMAP.md).
+**Software goal:** **51/51 (100%)**, subject to actual project completion evidence. Phase 2 has one verified completion; remaining planned work is not deployed experience. [Software-only roadmap](SOFTWARE-ROADMAP.md).
 
 ### Separate: Hardware and hardware-dependent roadmap
 
@@ -36,14 +36,14 @@
 | Status | Count |
 | --- | ---: |
 | **Total registered projects** | **75** |
-| Completed | 36 |
+| Completed | 37 |
 | In Progress | 3 |
 | Pending Verification | 0 |
-| Planned | 22 |
+| Planned | 21 |
 | Research | 10 |
 | Blocked / On Hold | 4 |
 
-Counts derive from the 75 unique entries below: **51 software projects (36 completed, 15 planned)** plus **24 unfinished hardware-dependent projects**. No combined completion percentage is used as the primary milestone.
+Counts derive from the 75 unique entries below: **51 software projects (37 completed, 14 planned)** plus **24 unfinished hardware-dependent projects**. No combined completion percentage is used as the primary milestone.
 
 **Historical checkpoint:** **36/60 — 60.0%**, achieved **December 13, 2026**, before Phase 2 expansion. This is preserved as an authentic dated milestone, not the current denominator.
 
@@ -60,7 +60,7 @@ Counts derive from the 75 unique entries below: **51 software projects (36 compl
 
 ## Master project dashboard
 
-**Authoritative register:** All original 60 records remain intact below; new Phase 2 Planned entries #61–75 are appended at the end of the table. [Software-only summary](SOFTWARE-ROADMAP.md) · [Hardware-only summary](HARDWARE-ROADMAP.md).
+**Authoritative register:** All original 60 records remain intact below; Phase 2 entries #61–75 are appended at the end of the table. [Software-only summary](SOFTWARE-ROADMAP.md) · [Hardware-only summary](HARDWARE-ROADMAP.md).
 
 | Project | Status | Priority | Last verified | Next action |
 | --- | --- | --- | --- | --- |
@@ -124,7 +124,7 @@ Counts derive from the 75 unique entries below: **51 software projects (36 compl
 | [Docker checker registry failure-path testing](#docker-checker-registry-failure-path-testing) | Completed | High | 2026-12-08 | Retain test evidence and rerun after checker changes |
 | [Post-upgrade Uptime Kuma / Portainer functionality](#post-upgrade-uptime-kuma-portainer-functionality) | Completed | High | 2026-12-02 | Continue routine UI/monitor checks; actual scheduled maintenance notifications tracked in #15 |
 | [Publish sanitized Ansible and Python source code](#publish-sanitized-ansible-and-python-source-code) | Completed | High | 2026-12-11 | Retain reviewed source history and recheck privacy for future changes |
-| [#61 — SMART Disk Monitoring and Alerts](#61-smart-disk-monitoring-and-alerts) | Planned | Critical | Not verified | Inventory each production disk read-only and establish supported SMART attributes and self-test coverage. |
+| [#61 — SMART Disk Monitoring and Alerts](#61-smart-disk-monitoring-and-alerts) | Completed | Critical | 2026-12-14 | Monitor SMART trends and prioritize replacement of aging USB backup HDD when purchases are approved. |
 | [#62 — Automated Configuration Backups](#62-automated-configuration-backups) | Planned | Critical | Not verified | List configuration assets and sensitive fields; define encrypted backup, retention and restore acceptance criteria. |
 | [#63 — Non-Immich Data Backup Coverage](#63-nonimmich-data-backup-coverage) | Planned | Critical | Not verified | Map the approximately 201 GiB previously identified outside the Immich backup scope without assuming all must be copied. |
 | [#64 — GitHub Actions and Automated Testing](#64-github-actions-and-automated-testing) | Planned | High | Not verified | Select lint, Python syntax and mocked/offline tests; define branches and required evidence. |
@@ -845,15 +845,17 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 ### 61. SMART Disk Monitoring and Alerts
 
 - **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations.
-- **Status / priority:** Planned / Critical. **Implementation date:** Not started. **Completion date:** Not assigned. **Last verified:** Not verified.
+- **Status / priority:** Completed / Critical. **Implementation start date:** Not supplied. **Completion date:** 2026-12-14, 21:30:02 PST. **Last verified:** 2026-12-14 (Build handoff).
 - **Objective:** Collect reliable SMART health, temperature, error and self-test evidence for production disks; alert on meaningful deterioration.
 - **Dependencies:** Identify drives and SMART passthrough capabilities; working alert destination; logging and permission policy.
 - **Difficulty:** Intermediate; **estimated hands-on implementation time:** 4–8 hours (planning estimate, not a delivery commitment).
 - **Resources / cost:** smartmontools or existing equivalents, systemd and monitoring integrations; no purchase. No paid subscriptions or new hardware authorized.
-- **Next action:** Inventory each production disk read-only and establish supported SMART attributes and self-test coverage.
+- **Next action:** Review SMART trends and prioritize replacement of the aging USB backup HDD when purchasing is approved.
 - **Completion gates:** SMART inventory documented; safe scheduled checks; representative healthy/failed-condition tests; notification delivery and false-positive handling verified; no production disk interruption.
 - **Portfolio value:** Storage reliability, Linux diagnostics and actionable alert engineering.
-- **Evidence:** Not yet collected. Do not describe as implemented.
+- **Evidence:** December 14 Build → Roadmap handoff: all three physical drives inventoried and baselined; existing Smartmontools monitoring extended to USB backup HDD; persistent drive identifiers and original configuration backup preserved. Python SMART monitor scheduled via systemd every 30 minutes; Uptime Kuma Push credentials protected with root-only permissions. Dedicated monitor, controlled DOWN/UP transitions and phone alerts verified; first genuine scheduled execution at 21:30:02 PST and heartbeat passed.
+- **Verification snapshot:** Boot SSD PASS; photo HDD PASS; USB backup HDD CAUTION (20 previously known reallocated sectors). Zero failed systemd units; nine of nine Uptime Kuma monitors UP at latest dashboard check. No Docker or Immich restarts, changes to backup schedules or retention, new purchases or subscriptions; $0 additional spending.
+- **Limitations:** Monitoring does not guarantee prevention of disk failure. Long-term reliability and actual standby behavior remain to be observed; controlled alert tests are not actual disk failure. Backup HDD replacement is a priority, not purchase authorization.
 
 
 ### 62. Automated Configuration Backups
@@ -1095,11 +1097,13 @@ Both December 12–13 completion gates passed. Investigate unrelated fwupd-refre
 | Dec 12 | #51 genuine daily copy-only run passed (05:00–05:02:35 PST); zero deletions; iPhone upload recovered after Tailscale reconnect, 915 assets backed up |
 | Dec 13 | #50 genuine weekly backup passed (03:00:02–03:32:54 PST); 90-day policy and completion recorder verified; 36/60 (60%) software-first milestone |
 
+| Dec 14, 21:30:02 PST | #61 completed; first scheduled SMART heartbeat and controlled phone alerts verified; USB backup HDD CAUTION (20 previously known reallocated sectors); 37/51 software (72.5%), Phase 2 1/15 (6.7%). |
+
 See the repository [README](../README.md) and linked project files for full evidence, previous versions and incident narratives. These dates must **not** be overwritten by the date of this dashboard.
 
 ## Maintenance protocol for this page
 
-After a meaningful milestone (latest: **December 13, 2026**):
+After a meaningful milestone (latest: **December 14, 2026**):
 1. Capture sanitized evidence (actual commands/log excerpts, screenshots only when safe).
 2. Change **only** the affected project's status once the completion criteria are met.
 3. Record the **actual verification date**, not simply the documentation-edit date.

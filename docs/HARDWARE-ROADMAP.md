@@ -14,7 +14,7 @@ This dashboard inventories the **24 existing unfinished hardware-dependent works
 | Blocked / On Hold | **4** |
 | **Hardware-dependent unfinished total** | **24** |
 
-**Purchasing: HOLD.** The December 13 software-first milestone required **$0 additional hardware spending**. No rack, new mini PC, AI workstation, upgraded DAS or switch purchase is authorized by this plan. Hardware project counts **never enter the 36/51 software denominator**.
+**Purchasing: HOLD.** The December 13 software-first milestone required **$0 additional hardware spending**. No rack, new mini PC, AI workstation, upgraded DAS or switch purchase is authorized by this plan. Hardware project counts **never enter the 51-project software denominator**.
 
 ## Existing inventory (#26–49)
 
@@ -55,6 +55,6 @@ This dashboard inventories the **24 existing unfinished hardware-dependent works
 
 **Migration:** Do not move Immich media or metadata until backup/recovery, permissions and safe rollback have been validated.
 
-**Historical preservation:** The original **36/60 — 60%** milestone remains recorded in the [master project history](PROJECT-STATUS.md), even though the new primary **software** progress denominator is **36/51 — 70.6%**.
+**Historical preservation:** The original **36/60 — 60%** milestone remains recorded in the [master project history](PROJECT-STATUS.md), even though the primary **software** progress is tracked separately in the [Software Roadmap](SOFTWARE-ROADMAP.md).
 
 [Software dashboard](SOFTWARE-ROADMAP.md) · [Master project status](PROJECT-STATUS.md) · [Repository README](../README.md).

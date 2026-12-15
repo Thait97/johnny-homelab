@@ -2,6 +2,18 @@
 
 Selected projects from a personally operated Linux homelab. Each entry links to deeper evidence and identifies the tested scope and untested limitations. These are **personal infrastructure projects**, not claims of enterprise production experience.
 
+## December 14 — SMART Disk Monitoring and Alerts (Project #61)
+
+**Problem:** Make degradation of production storage drives visible before problems are noticed only through failed backups or application errors, including an aging USB-connected backup HDD.
+
+**Implementation:** Inventoried and baselined **three physical drives**, preserved stable drive identifiers and the previous Smartmontools configuration, extended USB HDD coverage, and installed **Python SMART checks on a 30-minute systemd schedule**. A dedicated Uptime Kuma Push monitor uses credentials protected by root-only permissions.
+
+**Verified:** Boot SSD **PASS**; primary Immich HDD **PASS**; USB backup HDD **CAUTION** (**20 previously known reallocated sectors**). Controlled **DOWN/UP** transitions and **phone alert delivery** passed. A genuine scheduled run and heartbeat were verified **December 14 at 21:30:02 PST**. The dated snapshot recorded **9/9 monitors UP** and **zero failed systemd units**.
+
+**Limits:** No actual drive failure was induced, and SMART cannot guarantee future disk survival. Long-term health trends and USB standby behavior remain subject to observation. Replacement planning for the aging backup HDD is a priority, but **hardware spending remains on hold**. Source code and device identifiers were not included in the handoff and have not been invented or published.
+
+[Read the full technical case study](../automation/smart-disk-monitoring.md) · [Master register #61](PROJECT-STATUS.md#61-smart-disk-monitoring-and-alerts)
+
 ## December 13 — Layered Backup Engineering (Projects #50 and #51)
 
 **Challenge:** Reduce exposure between weekly full-library photo backups while preserving deleted originals and validating independent PostgreSQL recovery archives.

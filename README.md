@@ -27,7 +27,7 @@ I'm developing practical IT skills by operating and troubleshooting a self-hoste
 
 **Historical milestone, December 13, 2026:** **36/60 (60.0%)** under the prior combined project register, completed with **$0 additional hardware spending**. That dated achievement is preserved; **37/51 (72.5%) is the current primary software progress indicator**.
 
-**December 14 — SMART monitoring (#61):** First genuine 30-minute scheduled check and heartbeat verified at 21:30:02 PST; controlled DOWN/UP tests and phone alerts passed. Boot SSD and photo HDD PASS; aging USB backup HDD CAUTION (20 previously known reallocated sectors). Nine of nine monitors UP and zero failed systemd units at the dated verification. Disk monitoring does not guarantee reliability. [Project evidence](docs/PROJECT-STATUS.md#61-smart-disk-monitoring-and-alerts).
+**December 14 — SMART monitoring (#61):** First genuine 30-minute scheduled check and heartbeat verified at 21:30:02 PST; controlled DOWN/UP tests and phone alerts passed. Boot SSD and photo HDD PASS; aging USB backup HDD CAUTION (20 previously known reallocated sectors). Nine of nine monitors UP and zero failed systemd units at the dated verification. Disk monitoring does not guarantee reliability. [Full SMART monitoring case study](automation/smart-disk-monitoring.md) · [Project #61 verification](docs/PROJECT-STATUS.md#61-smart-disk-monitoring-and-alerts).
 
 ## Hardware roadmap — separately tracked
 

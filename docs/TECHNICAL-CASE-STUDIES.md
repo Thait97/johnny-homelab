@@ -2,6 +2,20 @@
 
 Selected projects from a personally operated Linux homelab. Each entry links to deeper evidence and identifies the tested scope and untested limitations. These are **personal infrastructure projects**, not claims of enterprise production experience.
 
+## December 17 — Nouveau GPU timeouts and controlled NVIDIA driver migration
+
+**Incident:** The previous-boot journal contained **158,647 lines matching the GPU-related filter** with repeated Nouveau `tu102_vmm_flush` timeouts, first observed at **02:36 PST**. A separate power-button event sequence and household confirmation explained the shutdown; this was **not evidence that the GPU failure caused the shutdown**.
+
+**Investigation and change control:** Compared package simulations and migrated the GTX 1650 to **NVIDIA driver 620.73.04** using precompiled kernel modules rather than DKMS (**27 new packages rather than 59** in the alternative plan). Preserved previous kernels and backups; created a **67 MB rollback archive** with six successful integrity checks. Performed a controlled reboot.
+
+**Immediate verification:** At the documented check, there were **zero matching GPU errors after migration**; GPU **27.19°C**, reported fan **35%**, power **7.50 W**. **9/9 Docker containers running**, **9/9 Uptime Kuma UP**, **0 failed systemd services**, **2/2 storage mounts**, **19 successful Ansible V3 tasks**, and a real DOWN/UP Push alert verified. This reflects the specific post-change checkpoint and does **not** establish extended stability.
+
+**Risk and limits:** Hardware defects and overheating remain unconfirmed. The incident is **remediated but not fully resolved**, pending a **48-hour review on December 19 after 15:10 PST**; post-reboot data alone does not establish that the problem cannot recur. **GPU Health Monitoring and Alerts** is a proposed high-priority extension, not yet an implemented or Roadmap-ID-assigned project. No new project was counted toward **37/51 (72.5%)**.
+
+**Portfolio skills:** Kernel journal forensics, incident triage, module/driver compatibility, package simulation, backup and rollback validation, controlled reboot, post-change regression testing and monitoring verification.
+
+[Full detailed incident report](../troubleshooting/nouveau-gpu-timeout-2026-12-17.md) · [Current project tracker](PROJECT-STATUS.md)
+
 ## December 14 — SMART Disk Monitoring and Alerts (Project #61)
 
 **Problem:** Make degradation of production storage drives visible before problems are noticed only through failed backups or application errors, including an aging USB-connected backup HDD.

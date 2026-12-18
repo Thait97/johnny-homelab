@@ -47,6 +47,16 @@ The deployed [backup architecture](docs/backup-architecture-2026-12-13.md) now c
 
 **Additional investigations:** December 12 iPhone Immich upload interruption resolved by reconnecting Tailscale; all **915 selected assets** backed up with zero remaining. A December 11 local firewall configuration audit passed, but independent external-exposure testing remains outstanding.
 
+## December 17, 2026 — GPU timeout investigation and controlled driver migration
+
+**Status: Immediate remediation verified; 48-hour stability verification pending until December 19 after 3:10 PM PST.** Investigation identified **158,647 matching Nouveau GPU-related kernel log entries** (not 158,647 independently confirmed failures), beginning at 02:36 PST, with repeated `tu102_vmm_flush` warnings. Separate power-button evidence and household confirmation established a manual shutdown; the cause of the GPU timeouts, fan noise, and possible hardware issues remains unproven.
+
+After comparing package plans, the GTX 1650 was migrated from Nouveau to **NVIDIA 620.73.04** with precompiled kernel modules instead of DKMS (**27 rather than 59 new packages** in the compared plans). A **67 MB protected rollback backup** passed six integrity checks, and a controlled reboot succeeded. Immediate checks reported **0 matching post-migration GPU errors**, **27.19°C**, **35% reported fan speed**, **7.50 W**, **9/9 Docker containers running**, **9/9 Uptime Kuma monitors UP**, **0 failed systemd units**, **2/2 storage mounts**, and **19 successful Ansible V3 tasks**; real DOWN/UP alert delivery was verified. These are **dated post-change observations**, not proof of 48-hour stability.
+
+**Next:** A read-only GPU stability assessment is due **December 19 after 3:10 PM PST**. GPU Health Monitoring and Alerts is a **proposed High-priority enhancement**, targeted for December 18 planning; it has **no Roadmap-assigned ID and no authorized implementation claim** yet. Any new software-project denominator must be approved by the Roadmap chat.
+
+[Full incident investigation and remediation report](troubleshooting/nouveau-gpu-timeout-2026-12-17.md) · [Technical case-study summary](docs/TECHNICAL-CASE-STUDIES.md).
+
 ## Technical skills demonstrated
 
 | Area | Hands-on examples |

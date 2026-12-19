@@ -1,6 +1,6 @@
 # Johnny's Homelab — Project Status & Roadmap
 
-**Last updated:** December 14, 2026 (#61 verified complete; software 37/51 — 72.5%)
+**Last updated:** December 18, 2026 (#76 registered; software 37/52 — 71.2%)
 **Repository:** [Thait97/johnny-homelab](https://github.com/Thait97/johnny-homelab)  
 **Purpose:** Single authoritative register for software and hardware project IDs, statuses, evidence, dependencies and acceptance criteria. [Software dashboard](SOFTWARE-ROADMAP.md) · [Hardware dashboard](HARDWARE-ROADMAP.md).
 
@@ -13,19 +13,19 @@
 | Metric | Count |
 | --- | ---: |
 | **Completed software projects** | **37** |
-| Approved Phase 2 software projects | 15 |
-| **Total software projects** | **51** |
-| **Remaining software projects** | **14** |
-| **Software completion** | **37/51 — 72.5%** |
+| Registered Phase 2 software projects | 16 |
+| **Total software projects** | **52** |
+| **Remaining software projects** | **15** |
+| **Software completion** | **37/52 — 71.2%** |
 
-**Software progress (verified completion vs remaining):** 🟩🟩🟩🟩🟩🟩🟩🟨🟨🟨 **37/51 — 72.5%**. Green = verified completed; yellow = remaining, with blocks rounded for display. The numeric fraction is authoritative.
+**Software progress (verified completion vs remaining):** 🟩🟩🟩🟩🟩🟩🟩🟨🟨🟨 **37/52 — 71.2%**. Green = verified completed; yellow = remaining, with blocks rounded for display. The numeric fraction is authoritative.
 
 | Phase | Completed | Total | Progress |
 | --- | ---: | ---: | --- |
 | **Phase 1 — Production Infrastructure** | **36** | **36** | **100%** 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| **Phase 2 — Advanced Software & IT Operations** | **1** | **15** | **6.7%** 🟩🟨🟨🟨🟨🟨🟨🟨🟨🟨 |
+| **Phase 2 — Advanced Software & IT Operations** | **1** | **16** | **6.3%** 🟩🟨🟨🟨🟨🟨🟨🟨🟨🟨 |
 
-**Software goal:** **51/51 (100%)**, subject to actual project completion evidence. Phase 2 has one verified completion; remaining planned work is not deployed experience. [Software-only roadmap](SOFTWARE-ROADMAP.md).
+**Software goal:** **52/52 (100%)**, subject to actual project completion evidence. Phase 2 has one verified completion; remaining planned work is not deployed experience. [Software-only roadmap](SOFTWARE-ROADMAP.md).
 
 ### Separate: Hardware and hardware-dependent roadmap
 
@@ -35,15 +35,15 @@
 
 | Status | Count |
 | --- | ---: |
-| **Total registered projects** | **75** |
+| **Total registered projects** | **76** |
 | Completed | 37 |
 | In Progress | 3 |
 | Pending Verification | 0 |
-| Planned | 21 |
+| Planned | 22 |
 | Research | 10 |
 | Blocked / On Hold | 4 |
 
-Counts derive from the 75 unique entries below: **51 software projects (37 completed, 14 planned)** plus **24 unfinished hardware-dependent projects**. No combined completion percentage is used as the primary milestone.
+Counts derive from the 76 unique entries below: **52 software projects (37 completed, 15 planned)** plus **24 unfinished hardware-dependent projects**. No combined completion percentage is used as the primary milestone.
 
 **Historical checkpoint:** **36/60 — 60.0%**, achieved **December 13, 2026**, before Phase 2 expansion. This is preserved as an authentic dated milestone, not the current denominator.
 
@@ -60,7 +60,7 @@ Counts derive from the 75 unique entries below: **51 software projects (37 compl
 
 ## Master project dashboard
 
-**Authoritative register:** All original 60 records remain intact below; Phase 2 entries #61–75 are appended at the end of the table. [Software-only summary](SOFTWARE-ROADMAP.md) · [Hardware-only summary](HARDWARE-ROADMAP.md).
+**Authoritative register:** All original 60 records remain intact below; Phase 2 entries #61–76 are appended at the end of the table. [Software-only summary](SOFTWARE-ROADMAP.md) · [Hardware-only summary](HARDWARE-ROADMAP.md).
 
 | Project | Status | Priority | Last verified | Next action |
 | --- | --- | --- | --- | --- |
@@ -139,10 +139,11 @@ Counts derive from the 75 unique entries below: **51 software projects (37 compl
 | [#73 — Identity and Access Management Lab](#73-identity-and-access-management-lab) | Planned | Medium | Not verified | Define hypothetical user roles, permissions, offboarding and audit scenarios. |
 | [#74 — IT Service Desk and Incident Management](#74-it-service-desk-and-incident-management) | Planned | Medium | Not verified | Select sample help desk incidents and ticket fields; define severity and escalation. |
 | [#75 — DNS, HTTPS and TLS Certificate Management](#75-dns-https-and-tls-certificate-management) | Planned | Medium | Not verified | Design a non-production HTTPS hostname and identify DNS/certificate trust boundaries. |
+| [#76 — Automated Daily Homelab Health Report](#76-automated-daily-homelab-health-report) | Planned | High | Not verified | Design unattended local V3 execution, secure notification routing and archival; obtain implementation approval. |
 
 ## Project details — accomplishments, remaining work and completion gates
 
-The same 60 workstreams are detailed below, once each. Each includes documentary evidence, a specific next action, dependencies and completion criteria.
+The same 76 workstreams are detailed below, once each. Each includes documentary evidence, a specific next action, dependencies and completion criteria.
 
 ### 1. Ubuntu maintenance & controlled reboot
 
@@ -1054,6 +1055,21 @@ The same 60 workstreams are detailed below, once each. Each includes documentary
 - **Portfolio value:** Network troubleshooting, PKI basics and secure service operations.
 - **Evidence:** Not yet collected. Do not describe as implemented.
 
+### 76. Automated Daily Homelab Health Report
+
+- **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations.
+- **Status / priority:** Planned / High. **Registered:** 2026-12-18. **Implementation approval:** Pending. **Implementation start date:** Not started. **Completion date:** Not assigned. **Last verified:** Not verified.
+- **Objective:** Run a comprehensive unattended, read-only production health assessment daily at 19:00 Pacific (America/Los_Angeles), deliver a concise report to the iPhone via ntfy, and archive the full execution output locally.
+- **Dependencies:** Existing Ansible V3/readiness (#18, #20, #54), SMART monitoring (#61), maintenance notifications (#15), local execution/least-privilege design, available storage, approved secure ntfy endpoint and systemd scheduling. Reuse existing checks rather than replacing them.
+- **Scope:** Docker and Immich availability; CPU, RAM, disks, NVIDIA GPU and kernel errors; Uptime Kuma and SMART status; database backup/replication, weekly and daily backups; failed systemd services; update availability; scheduled automation; Ansible task results. Preserve existing manual MacBook playbook and all production schedules.
+- **Difficulty:** Intermediate; **estimated hands-on implementation time:** 60–90 minutes (Build estimate; scheduled verification may take longer).
+- **Resources / cost:** Existing Ubuntu, Ansible/Python or Bash, systemd, bounded local logs and ntfy. Estimated additional cost $0; verify actual resource usage and availability of a no-cost notification path. No purchases or subscriptions authorized.
+- **Next action:** Review V3 for unattended local execution, select secure ntfy routing and propose timer, bounded log retention and privilege design for implementation approval.
+- **Completion gates (11):** Registration/ID assigned (met); implementation separately approved; unattended playbook execution verified; report formatting validated; iPhone delivery verified; controlled failure reporting tested; timer enabled; local archives and 90-day retention validated; first genuine scheduled 19:00 Pacific execution and delivery verified; production services and schedules unaffected; sanitized GitHub documentation completed.
+- **Safety / limitations:** Read-only production checks; no automatic fixes, upgrades or reboots; no plaintext sudo passwords; protect credentials and private report content; archive full logs with restricted permissions, rotate only report archives; use bounded runtime and prevent overlapping executions. Distinguish failure, unknown and caution from success. Same-host reporting cannot send during a complete host outage; independent monitoring remains separate #71. Keep #65 centralized logging and #69 configuration management distinct.
+- **Portfolio value:** Linux scheduling, automation, least privilege, observability, failure handling, reporting and operational documentation.
+- **Evidence:** December 18 Build → Roadmap proposal; no implementation, tests or scheduled execution supplied. Do not claim deployed experience.
+
 ## Next scheduled verification (Pacific Standard Time)
 
 | Date (2026) | Time | Projects | Required evidence |
@@ -1100,11 +1116,13 @@ Both December 12–13 completion gates passed. Investigate unrelated fwupd-refre
 
 | Dec 14, 21:30:02 PST | #61 completed; first scheduled SMART heartbeat and controlled phone alerts verified; USB backup HDD CAUTION (20 previously known reallocated sectors); 37/51 software (72.5%), Phase 2 1/15 (6.7%). |
 
+| Dec 18 | #76 daily health-report automation registered as Planned; software denominator expanded from 51 to 52, 37 verified completions retained (71.2%); implementation pending approval. |
+
 See the repository [README](../README.md) and linked project files for full evidence, previous versions and incident narratives. These dates must **not** be overwritten by the date of this dashboard.
 
 ## Maintenance protocol for this page
 
-After a meaningful milestone (latest: **December 14, 2026**):
+After a meaningful milestone (latest: **December 18, 2026**):
 1. Capture sanitized evidence (actual commands/log excerpts, screenshots only when safe).
 2. Change **only** the affected project's status once the completion criteria are met.
 3. Record the **actual verification date**, not simply the documentation-edit date.

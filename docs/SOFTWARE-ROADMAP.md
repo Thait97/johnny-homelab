@@ -1,35 +1,35 @@
 # Software Roadmap — Phase 1 and Phase 2
 
-**Updated:** December 14, 2026 · **Canonical source of project status:** [Master project register](PROJECT-STATUS.md)
+**Updated:** December 18, 2026 · **Canonical source of project status:** [Master project register](PROJECT-STATUS.md)
 
 This is a **software-only navigation dashboard**, not a second independent status register. Change project statuses, dates and completion evidence in the master register first, then reconcile this view. Hardware-dependent projects are excluded from every software progress denominator.
 
 ## Overall software completion
 
-**37 of 51 software projects verified completed — 72.5%**
+**37 of 52 software projects verified completed — 71.2%**
 
 | Metric | Value |
 | --- | ---: |
 | Verified completed software projects | **37** |
-| Phase 2 approved software projects | 15 |
-| Total software projects | **51** |
-| Remaining software projects | **14** |
-| Primary software completion | **37/51 — 72.5%** |
+| Phase 2 registered software projects | 16 |
+| Total software projects | **52** |
+| Remaining software projects | **15** |
+| Primary software completion | **37/52 — 71.2%** |
 
-🟩🟩🟩🟩🟩🟩🟩🟨🟨🟨 **72.5%**, approximated in ten segments. Green = verified complete; yellow = remaining. The numeric fraction is authoritative.
+🟩🟩🟩🟩🟩🟩🟩🟨🟨🟨 **71.2%**, approximated in ten segments. Green = verified complete; yellow = remaining. The numeric fraction is authoritative.
 
 ## Phase completion
 
 | Phase | Completed | Total | Result |
 | --- | ---: | ---: | --- |
 | **Phase 1 — Production Infrastructure** | **36** | **36** | **100% complete** |
-| **Phase 2 — Advanced Software & IT Operations** | **1** | **15** | **6.7% complete; 14 Planned** |
+| **Phase 2 — Advanced Software & IT Operations** | **1** | **16** | **6.3% complete; 15 Planned** |
 
 **Phase 1:** Completed defined-scope software-first workstreams from the original register, **excluding hardware-dependent IDs #26–49**. These include some hardware-controller setup and desktop-lab software tasks classified in the original software-first completion count. The classification retains the approved 36-project baseline; it does not claim that every Phase 1 task was exclusively code.
 
 **Phase 2:** Transition from initial infrastructure deployment to more advanced professional systems operations, monitoring, security verification, CI, recovery, IAM and service desk skills. **Planned work is not implemented experience.**
 
-### Phase 2 — approved register
+### Phase 2 — registered projects
 
 | ID | Project | Priority | Status |
 | --- | --- | --- | --- |
@@ -48,6 +48,7 @@ This is a **software-only navigation dashboard**, not a second independent statu
 | [#73](PROJECT-STATUS.md#73-identity-and-access-management-lab) | Identity and Access Management Lab | Medium | Planned |
 | [#74](PROJECT-STATUS.md#74-it-service-desk-and-incident-management) | IT Service Desk and Incident Management | Medium | Planned |
 | [#75](PROJECT-STATUS.md#75-dns-https-and-tls-certificate-management) | DNS, HTTPS and TLS Certificate Management | Medium | Planned |
+| [#76](PROJECT-STATUS.md#76-automated-daily-homelab-health-report) | Automated Daily Homelab Health Report | High | Planned |
 
 ### Approved implementation order
 
@@ -56,15 +57,17 @@ This is a **software-only navigation dashboard**, not a second independent statu
 3. **#64** — GitHub Actions and Automated Testing.
 4. **#63** — Non-Immich Data Backup Coverage.
 
-#61 is verified complete; #62, #64 and #63 remain **Planned** until Build handoffs satisfy their acceptance criteria. The master register includes each project's objective, dependencies, difficulty, estimated effort, no-cost resources, next step, completion gates and recruiting value.
+#61 is verified complete; #62, #64 and #63 remain **Planned** until Build handoffs satisfy their acceptance criteria. New #76 is a high-priority planned addition; implementation requires separate approval and does not reorder earlier assignments automatically. The master register includes each project's objective, dependencies, difficulty, estimated effort, no-cost resources, next step, completion gates and recruiting value.
 
 ## Historical milestones
 
 **December 13, 2026: 36/60 — 60.0% overall** under the original 60-project structure. Software-first Phase 1 reached its defined-scope 36/36 completion without additional hardware spending. The 24 unfinished original hardware-dependent projects are preserved in the separate [Hardware Roadmap](HARDWARE-ROADMAP.md).
 
-**After Phase 2 approval:** The administrative inventory contains **75 unique projects**, comprising **51 software** and **24 unfinished hardware-dependent** records. **No combined inventory percentage replaces the primary software progress indicator**.
+**At original Phase 2 approval (December 13):** The administrative inventory contained **75 unique projects**, comprising **51 software** and **24 unfinished hardware-dependent** records. **No combined inventory percentage replaces the primary software progress indicator**.
 
 **December 14, 2026:** #61 verified complete; software progress **37/51 (72.5%)**, Phase 2 **1/15 (6.7%)**. No additional hardware spending.
+
+**December 18, 2026:** #76 registered, increasing software scope to **52 projects** and Phase 2 to **16**; current software completion **37/52 (71.2%)**, Phase 2 **1/16 (6.3%)**, administrative inventory 76. No new completed project or spending.
 
 ## Verification and cost boundaries
 

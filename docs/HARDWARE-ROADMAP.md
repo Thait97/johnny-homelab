@@ -14,7 +14,7 @@ This dashboard inventories the **24 existing unfinished hardware-dependent works
 | Blocked / On Hold | **4** |
 | **Hardware-dependent unfinished total** | **24** |
 
-**Purchasing: HOLD.** The December 13 software-first milestone required **$0 additional hardware spending**. No rack, new mini PC, AI workstation, upgraded DAS or switch purchase is authorized by this plan. Hardware project counts **never enter the 51-project software denominator**.
+**Purchasing: HOLD.** The December 13 software-first milestone required **$0 additional hardware spending**. No rack, new mini PC, AI workstation, upgraded DAS or switch purchase is authorized by this plan. Hardware project counts **never enter the software completion denominator**.
 
 ## Existing inventory (#26–49)
 

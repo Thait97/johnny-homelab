@@ -1,7 +1,7 @@
 # Linux GPU timeout incident and controlled NVIDIA driver migration
 
 **Incident date:** December 17, 2026 (PST)  
-**Status:** Remediation deployed and immediate production recovery verified; 48-hour stability check pending.  
+**Status:** Remediation deployed; approximately 48 hours without recurrent matching errors observed by December 19, with ongoing monitoring. Original root cause and physical GPU condition unconfirmed.  
 **Scope:** Existing Ubuntu production homelab; no hardware replacement.
 
 ## Summary
@@ -77,6 +77,28 @@ The real installation used the same package selection with `--no-remove`, after 
 During the planned reboot, Uptime Kuma sent an actual Immich DOWN alert (connection refused) to the iPhone over cellular data, and a subsequent HTTP 200 recovery alert was observed on the Mac. This validates service detection and real notification delivery; it does not establish that same-host monitoring can detect the entire host being offline.
 
 Ansible initially failed with public-key authentication; the local SSH agent had no identities. After restoring access with the existing key, the playbook succeeded. No server authentication weakening was required. Outstanding notices include 19 available Ubuntu updates, Immich 3.4.3 available from 3.4.2, off-LAN connectivity testing, and the pre-existing backup HDD SMART caution (20 known reallocations).
+
+## December 19 follow-up — stability observation and GPU monitoring
+
+The December 19 Build → Roadmap handoff reports **approximately 48 hours without recurring matching GPU kernel errors** following the December 17 Nouveau-to-NVIDIA migration. This supports a **successful observation-window remediation**, but it does not prove the original fault mechanism or a permanently healthy GPU; no comprehensive stress test is claimed.
+
+An automated **five-minute GPU monitoring** implementation now checks NVIDIA telemetry and relevant error conditions, integrates with **Uptime Kuma Push**, and has **verified controlled DOWN and recovery notifications** plus recurring monitoring execution. It is **implemented existing maintenance/monitoring scope**, not a separate completed project ID.
+
+| NVIDIA GTX 1650 metric | December 19 reading |
+| --- | --- |
+| Driver | **620.73.04** |
+| CUDA reported | **13.5** |
+| Temperature | **27°C** |
+| Power draw | **7 W** |
+| Fan | **35%** |
+| VRAM | **17/4096 MiB** |
+| GPU utilization | **0%** |
+
+**Limitations:** Historical fan noise, Nouveau timeout root cause, potential physical hardware defects and thermal history remain unconfirmed. The checkpoint was not a dedicated stress test or hardware certification. Further kernel error checks and safe trend monitoring should continue. No new hardware purchases, additional roadmap ID, or completion credit were authorized.
+
+### Historical plan versus actual follow-up
+
+The original December 18/19 items in the preceding section were written **before** the observation window. As of the December 19 handoff, the five-minute GPU monitor and controlled alerts **were implemented and verified**, and the approximately 48-hour window had no matching recurrence. The historical plan below is retained unchanged as incident chronology, not a present-tense claim that monitoring is still unimplemented.
 
 ## Follow-up and completion gates
 

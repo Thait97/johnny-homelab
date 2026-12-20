@@ -29,7 +29,7 @@ I'm developing practical IT skills by operating and troubleshooting a self-hoste
 
 **December 14 — SMART monitoring (#61):** First genuine 30-minute scheduled check and heartbeat verified at 21:30:02 PST; controlled DOWN/UP tests and phone alerts passed. Boot SSD and photo HDD PASS; aging USB backup HDD CAUTION (20 previously known reallocated sectors). Nine of nine monitors UP and zero failed systemd units at the dated verification. Disk monitoring does not guarantee reliability. [Full SMART monitoring case study](automation/smart-disk-monitoring.md) · [Project #61 verification](docs/PROJECT-STATUS.md#61-smart-disk-monitoring-and-alerts).
 
-**December 19 — Daily health report (#76):** Genuine scheduled execution at 19:00 Pacific completed at 19:00:22; 19/19 Ansible tasks, zero changes/failures, notification delivered first attempt, nine containers and ten monitors UP, overall CAUTION due to existing backup HDD SMART warning. Operational completion recorded; detailed portfolio documentation remains follow-up. [Project scope and gates](docs/PROJECT-STATUS.md#76-automated-daily-homelab-health-report).
+**December 19 — Daily health report (#76):** Genuine scheduled execution at 19:00 Pacific completed at 19:00:22; 19/19 Ansible tasks, zero changes/failures, notification delivered first attempt, nine containers and ten monitors UP, overall CAUTION due to existing backup HDD SMART warning. Operational completion recorded; [full case study](automation/daily-homelab-health-report.md) and [project verification](docs/PROJECT-STATUS.md#76-automated-daily-homelab-health-report).
 
 **December 19 maintenance:** Immich Server/ML v4.0.0 and Netdata 2.13.1 verified after controlled upgrade; PostgreSQL 14.19 and Valkey 9 unchanged. Post-v4 automation validation and PostgreSQL migration remain outstanding. [Maintenance and verification queue](docs/PROJECT-STATUS.md#december-19-maintenance-and-operational-follow-ups).
 
@@ -60,6 +60,18 @@ After comparing package plans, the GTX 1650 was migrated from Nouveau to **NVIDI
 **December 19 follow-up:** Build reports approximately 48 hours without recurring matching GPU errors, five-minute GPU monitoring and controlled DOWN/recovery alerts and scheduled execution verified. Definitive root cause and comprehensive hardware stress validation remain unproven; classified under existing maintenance and monitoring workstreams, no new project credit.
 
 [Full incident investigation and remediation report](troubleshooting/nouveau-gpu-timeout-2026-12-17.md) · [Technical case-study summary](docs/TECHNICAL-CASE-STUDIES.md).
+
+## December 19, 2026 — Unattended operations, encrypted backups and Immich v4
+
+**#76 daily health reporting — operationally completed.** The first **genuine 7:00 PM Pacific** unattended Ubuntu-local run completed at **7:00:22 PM** (21.718 seconds), with **19/19 Ansible tasks**, zero changes/failures, a successful first-attempt phone notification, **9/9 running containers** and **10/10 monitors UP**. Its overall **CAUTION** reflects the already-known USB backup HDD SMART warning rather than a job failure. The original MacBook-run playbook is preserved. **90-day log retention and a 512 MiB limit are configured**, but actual 90-day expiration has not yet been observed. [Read the daily health-report case study](automation/daily-homelab-health-report.md).
+
+**#62 encrypted configuration backups — deployed, Pending Verification.** Public-key GPG encryption, separated private-key recovery, SHA-256 checks, SSD-to-HDD encrypted archive replication and protected daily 8 PM scheduling are deployed. Prototype recovery and controlled safety tests passed. **The first genuine 8 PM scheduled run, matching final SSD/HDD archives, full final MacBook recovery, Immich v4 manifest coverage and selected failure/boundary checks remained open at the 7:21 PM reporting checkpoint.** Do not count #62 as Completed. [Read the configuration-backup engineering case study](automation/encrypted-configuration-backups.md).
+
+**Immich v4 controlled migration — initial verification passed.** Immich Server and Machine Learning advanced from **v3.4.2 to v4.0.0**, while PostgreSQL **14.19** and Valkey **9** remained pinned. Safeguards included logical/cold PostgreSQL backups, encrypted configuration and preserved images/recovery points. Four Immich containers were healthy, the API identified v4.0.0, and planned downtime ended in HTTP 200 recovery. **Post-v4 scheduled job compatibility, machine learning validation and deferred PostgreSQL migration remain open.** [Read the December 19 migration report](maintenance/immich-v4-upgrade-2026-12-19.md).
+
+**NVIDIA incident follow-up:** Approximately **48 hours without matching recurring GPU errors** were observed after migration to driver **620.73.04**. **Five-minute GPU monitoring** and Uptime Kuma Push alerts were implemented, with controlled DOWN/recovery tests and recurring execution confirmed. This is **not** proof of hardware health or indefinite driver stability; no separate project completion credit was added. [Read the updated GPU incident report](troubleshooting/nouveau-gpu-timeout-2026-12-17.md).
+
+**Master progress remains 38/52 software projects — 73.1%**, including Phase 1 **36/36** and Phase 2 **2/16**. Hardware remains a separate 24-project inventory.
 
 ## Technical skills demonstrated
 

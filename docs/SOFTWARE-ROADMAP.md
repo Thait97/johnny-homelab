@@ -57,7 +57,7 @@ This is a **software-only navigation dashboard**, not a second independent statu
 3. **#64** — GitHub Actions and Automated Testing.
 4. **#63** — Non-Immich Data Backup Coverage.
 
-#61 and #76 are operationally verified complete (#76 portfolio follow-up pending); #62 is deployed and Pending Verification; #64 and #63 remain Planned. The master register includes each project's objective, dependencies, difficulty, estimated effort, no-cost resources, next step, completion gates and recruiting value.
+#61 and #76 are operationally verified complete (#76 portfolio case study published December 19); #62 is deployed and Pending Verification; #64 and #63 remain Planned. The master register includes each project's objective, dependencies, difficulty, estimated effort, no-cost resources, next step, completion gates and recruiting value.
 
 ## Historical milestones
 

@@ -70,7 +70,7 @@ Several self-hosted applications run using Docker and Docker Compose.
 
 Current services include:
 
-- Immich **v3.4.2** (API verified December 1, 2026)
+- Immich **v4.0.0** (API and functionality verified December 19, 2026; previous v3.4.2 checkpoint December 1)
 - Uptime Kuma
 - Netdata
 - Portainer
@@ -123,6 +123,38 @@ I have worked with:
 Immich is also protected by a separate backup process using another physical drive.
 
 The [November 10 upgrade case study](../troubleshooting/immich-3.4.0-ghcr-ipv6-2026-11-10.md) documents resolution of an IPv6-related GHCR image-pull failure; IPv6 was restored after upgrading and four Immich containers were healthy at verification.
+
+## December 19, 2026 — Current production state and new automation layers
+
+The December 19 operator handoff documents **Immich Server and Machine Learning v4.0.0** on Ubuntu with **PostgreSQL 14.19 and Valkey 9 unchanged**, all **four Immich containers healthy**, nine total containers running, and confirmed user-facing application functionality. Netdata user package is **2.13.1** and the NVIDIA GTX 1650 driver is **620.73.04**. This is a **dated verified state** and not an assertion of continuously live health.
+
+```text
+Ubuntu production host
+  |-- Immich Server + ML v4.0.0
+  |     |-- PostgreSQL 14.19 and Valkey 9 (unchanged)
+  |     '-- Primary media storage / independent backup processes
+  |-- Docker services (9 running at Dec 19 verification)
+  |-- SMART disk monitoring (every 30 minutes)
+  |-- NVIDIA GPU monitoring (every 5 minutes)
+  |     '-- Uptime Kuma Push alerting and recovery notifications
+  |-- Daily health report #76 (19:00 Pacific)
+  |     |-- Local Ansible V3 + Python summaries -> phone/ntfy
+  |     '-- Bounded local logs: configured 90 days / 512 MiB
+  '-- Encrypted configuration backup #62 (20:00 Pacific)
+        |-- GPG public-key encryption; private keys kept separate
+        |-- Primary SSD archive -> secondary HDD replication
+        '-- Status at 19:21 checkpoint: PENDING scheduled verification
+```
+
+**#76:** Genuine December 19 19:00 run succeeded (19/19 Ansible tasks; 9/9 containers and 10/10 Uptime Kuma monitors UP). The report's overall **CAUTION** comes from an existing USB backup HDD SMART warning. Configured 90-day retention does not prove naturally aged expiration.
+
+**#62:** Encryption, prototype recovery and manual verification passed. The genuine 20:00 scheduled execution, final SSD/HDD archive equality, final MacBook recovery and Immich v4 manifest coverage remained **unverified at the handoff timestamp**. This backup **does not include full databases, Docker volumes or personal photo data**.
+
+**GPU:** Approximately 48 hours without recurring matching Nouveau errors after NVIDIA migration and implemented five-minute monitoring. Actual original driver root cause and physical GPU condition remain unproven.
+
+**Post-v4 checks:** Actual scheduled backup and media-review runs, ML models and custom API automation compatibility require further confirmation. PostgreSQL 14→19 is deferred.
+
+[Daily health-report architecture](../automation/daily-homelab-health-report.md) · [Encrypted configuration backup design](../automation/encrypted-configuration-backups.md) · [Immich v4 migration report](../maintenance/immich-v4-upgrade-2026-12-19.md) · [GPU incident follow-up](../troubleshooting/nouveau-gpu-timeout-2026-12-17.md).
 
 ## Deployed backup architecture — verified December 13, 2026
 

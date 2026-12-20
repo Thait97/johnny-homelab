@@ -1,6 +1,6 @@
 # Johnny's Homelab — Project Status & Roadmap
 
-**Last updated:** December 18, 2026 (#76 registered; software 37/52 — 71.2%)
+**Last updated:** December 19, 2026 (#76 operationally verified; software 38/52 — 73.1%)
 **Repository:** [Thait97/johnny-homelab](https://github.com/Thait97/johnny-homelab)  
 **Purpose:** Single authoritative register for software and hardware project IDs, statuses, evidence, dependencies and acceptance criteria. [Software dashboard](SOFTWARE-ROADMAP.md) · [Hardware dashboard](HARDWARE-ROADMAP.md).
 
@@ -12,20 +12,20 @@
 
 | Metric | Count |
 | --- | ---: |
-| **Completed software projects** | **37** |
+| **Completed software projects** | **38** |
 | Registered Phase 2 software projects | 16 |
 | **Total software projects** | **52** |
-| **Remaining software projects** | **15** |
-| **Software completion** | **37/52 — 71.2%** |
+| **Remaining software projects** | **14** |
+| **Software completion** | **38/52 — 73.1%** |
 
-**Software progress (verified completion vs remaining):** 🟩🟩🟩🟩🟩🟩🟩🟨🟨🟨 **37/52 — 71.2%**. Green = verified completed; yellow = remaining, with blocks rounded for display. The numeric fraction is authoritative.
+**Software progress (verified completion vs remaining):** 🟩🟩🟩🟩🟩🟩🟩🟨🟨🟨 **38/52 — 73.1%**. Green = verified completed; yellow = remaining, with blocks rounded for display. The numeric fraction is authoritative.
 
 | Phase | Completed | Total | Progress |
 | --- | ---: | ---: | --- |
 | **Phase 1 — Production Infrastructure** | **36** | **36** | **100%** 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| **Phase 2 — Advanced Software & IT Operations** | **1** | **16** | **6.3%** 🟩🟨🟨🟨🟨🟨🟨🟨🟨🟨 |
+| **Phase 2 — Advanced Software & IT Operations** | **2** | **16** | **12.5%** 🟩🟨🟨🟨🟨🟨🟨🟨🟨🟨 |
 
-**Software goal:** **52/52 (100%)**, subject to actual project completion evidence. Phase 2 has one verified completion; remaining planned work is not deployed experience. [Software-only roadmap](SOFTWARE-ROADMAP.md).
+**Software goal:** **52/52 (100%)**, subject to actual project completion evidence. Phase 2 has two verified completions; remaining planned work is not deployed experience. [Software-only roadmap](SOFTWARE-ROADMAP.md).
 
 ### Separate: Hardware and hardware-dependent roadmap
 
@@ -36,14 +36,14 @@
 | Status | Count |
 | --- | ---: |
 | **Total registered projects** | **76** |
-| Completed | 37 |
+| Completed | 38 |
 | In Progress | 3 |
-| Pending Verification | 0 |
-| Planned | 22 |
+| Pending Verification | 1 |
+| Planned | 20 |
 | Research | 10 |
 | Blocked / On Hold | 4 |
 
-Counts derive from the 76 unique entries below: **52 software projects (37 completed, 15 planned)** plus **24 unfinished hardware-dependent projects**. No combined completion percentage is used as the primary milestone.
+Counts derive from the 76 unique entries below: **52 software projects (38 completed, 13 planned, 1 pending verification)** plus **24 unfinished hardware-dependent projects**. No combined completion percentage is used as the primary milestone.
 
 **Historical checkpoint:** **36/60 — 60.0%**, achieved **December 13, 2026**, before Phase 2 expansion. This is preserved as an authentic dated milestone, not the current denominator.
 
@@ -67,7 +67,7 @@ Counts derive from the 76 unique entries below: **52 software projects (37 compl
 | [Ubuntu maintenance & controlled reboot](#ubuntu-maintenance-controlled-reboot) | Completed | Routine | 2026-12-09 | Routine maintenance; recheck updates and health periodically. |
 | [Ubuntu unattended security patching](#ubuntu-unattended-security-patching) | Completed | High | 2026-11-13 | Review latest unattended-upgrades logs |
 | [Docker & Compose production infrastructure](#docker-compose-production-infrastructure) | Completed | High | 2026-12-07 | Maintain nine-container monitoring and preserve OpenGym rollback images after verified update |
-| [Immich photo-management service](#immich-photo-management-service) | Completed | Critical | 2026-12-01 | Test representative photo browsing/upload workflow after v3.4.2 |
+| [Immich photo-management service](#immich-photo-management-service) | Completed | Critical | 2026-12-19 | Verify post-v4 scheduled automation compatibility; preserve recovery points. |
 | [Immich full-library weekly backup](#immich-full-library-weekly-backup) | Completed | Critical | 2026-12-13 | Continue weekly backup and completion-recorder monitoring |
 | [Daily PostgreSQL backup replication](#daily-postgresql-backup-replication) | Completed | Critical | 2026-12-07 | Check a future scheduled archive-integrity result and genuine heartbeat |
 | [Immich patch-only image preparation](#immich-patch-only-image-preparation) | Completed | High | 2026-12-09 | Continue scheduled patch-only checks; no automatic deployment. |
@@ -125,7 +125,7 @@ Counts derive from the 76 unique entries below: **52 software projects (37 compl
 | [Post-upgrade Uptime Kuma / Portainer functionality](#post-upgrade-uptime-kuma-portainer-functionality) | Completed | High | 2026-12-02 | Continue routine UI/monitor checks; actual scheduled maintenance notifications tracked in #15 |
 | [Publish sanitized Ansible and Python source code](#publish-sanitized-ansible-and-python-source-code) | Completed | High | 2026-12-11 | Retain reviewed source history and recheck privacy for future changes |
 | [#61 — SMART Disk Monitoring and Alerts](#61-smart-disk-monitoring-and-alerts) | Completed | Critical | 2026-12-14 | Monitor SMART trends and prioritize replacement of aging USB backup HDD when purchases are approved. |
-| [#62 — Automated Configuration Backups](#62-automated-configuration-backups) | Planned | Critical | Not verified | List configuration assets and sensitive fields; define encrypted backup, retention and restore acceptance criteria. |
+| [#62 — Automated Configuration Backups](#62-automated-configuration-backups) | Pending Verification | Critical | 2026-12-19 | Verify first scheduled 20:00 run, matching SSD/HDD archives and isolated final Mac recovery including Immich v4. |
 | [#63 — Non-Immich Data Backup Coverage](#63-nonimmich-data-backup-coverage) | Planned | Critical | Not verified | Map the approximately 201 GiB previously identified outside the Immich backup scope without assuming all must be copied. |
 | [#64 — GitHub Actions and Automated Testing](#64-github-actions-and-automated-testing) | Planned | High | Not verified | Select lint, Python syntax and mocked/offline tests; define branches and required evidence. |
 | [#65 — Centralized Logging](#65-centralized-logging) | Planned | High | Not verified | Measure log volume and select minimal architecture; document privacy and retention. |
@@ -139,7 +139,7 @@ Counts derive from the 76 unique entries below: **52 software projects (37 compl
 | [#73 — Identity and Access Management Lab](#73-identity-and-access-management-lab) | Planned | Medium | Not verified | Define hypothetical user roles, permissions, offboarding and audit scenarios. |
 | [#74 — IT Service Desk and Incident Management](#74-it-service-desk-and-incident-management) | Planned | Medium | Not verified | Select sample help desk incidents and ticket fields; define severity and escalation. |
 | [#75 — DNS, HTTPS and TLS Certificate Management](#75-dns-https-and-tls-certificate-management) | Planned | Medium | Not verified | Design a non-production HTTPS hostname and identify DNS/certificate trust boundaries. |
-| [#76 — Automated Daily Homelab Health Report](#76-automated-daily-homelab-health-report) | Planned | High | Not verified | Design unattended local V3 execution, secure notification routing and archival; obtain implementation approval. |
+| [#76 — Automated Daily Homelab Health Report](#76-automated-daily-homelab-health-report) | Completed | High | 2026-12-19 | Continue daily monitoring; publish sanitized technical case study and confirm retention boundary evidence. |
 
 ## Project details — accomplishments, remaining work and completion gates
 
@@ -183,11 +183,12 @@ The same 76 workstreams are detailed below, once each. Each includes documentary
 ### 4. Immich photo-management service
 
 - **Status / priority:** Completed / Critical
-- **Last verified:** 2026-12-01
+- **Last verified:** 2026-12-19 (Build handoff)
 - **Evidence:** [maintenance/ubuntu-docker-maintenance-2026-12-01.md](../maintenance/ubuntu-docker-maintenance-2026-12-01.md)
-- **Current accomplishment:** Immich v3.4.2 deployed using staged images; API confirmed version; four containers healthy; database and Valkey preserved
+- **Historical accomplishment:** Immich v3.4.2 deployed using staged images; API confirmed version; four containers healthy; database and Valkey preserved.
+- **December 19 evidence:** Server and ML upgraded to v4.0.0; API and user functionality verified, all four Immich containers healthy. PostgreSQL 14.19 and Valkey 9 unchanged; post-v4 automation compatibility pending. See maintenance follow-ups below.
 - **What's missing or ongoing:** Version recheck and application-level smoke test are routine work
-- **Next action:** Test representative photo browsing/upload workflow after v3.4.2
+- **Next action:** Verify genuine post-v4 scheduled custom automation and backup runs; preserve recovery points.
 - **Dependencies:** Storage, DB and cache
 - **Completion criteria:** Local UI/API functional; backing services healthy
 
@@ -863,15 +864,16 @@ The same 76 workstreams are detailed below, once each. Each includes documentary
 ### 62. Automated Configuration Backups
 
 - **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations.
-- **Status / priority:** Planned / Critical. **Implementation date:** Not started. **Completion date:** Not assigned. **Last verified:** Not verified.
+- **Status / priority:** Pending Verification / Critical. **Deployment verified:** 2026-12-19. **Completion date:** Not assigned. **Last verified:** 2026-12-19 (Build handoff).
 - **Objective:** Create recoverable, versioned backups of server, Docker and automation configurations without leaking secrets.
 - **Dependencies:** Inventory config sources/ownership, exclusions, destination capacity and encryption/restore policy; preserve existing backups.
 - **Difficulty:** Intermediate; **estimated hands-on implementation time:** 6–12 hours (planning estimate, not a delivery commitment).
 - **Resources / cost:** Existing storage, Bash/Python/Ansible and scheduled jobs; no new hardware. No paid subscriptions or new hardware authorized.
-- **Next action:** List configuration assets and sensitive fields; define encrypted backup, retention and restore acceptance criteria.
+- **Next action:** Verify genuine 20:00 Pacific scheduled execution, identical SSD/HDD ciphertext, and isolated final production archive recovery on MacBook (including final manifest, all nine containers' metadata and Immich v4 configuration).
 - **Completion gates:** Authorized backup runs automatically; integrity checks and isolated restore demonstrate required configs; secrets protected; failure conditions reported.
 - **Portfolio value:** Systems administration, recovery planning and secure automation.
-- **Evidence:** Not yet collected. Do not describe as implemented.
+- **Evidence:** December 19 Build handoff: GPG RSA-3072 primary/encryption subkey; production keyring contains no private keys; AES-256 encrypted recovery vault on Mac and independent existing external drive; external vault read-only open and isolated key recovery passed. Manifest 55 registered sources plus three explicitly included paths. Encrypted Docker metadata for nine containers; SHA-256 verification, UUID-checked replication, duplicate/overlap protection and incomplete-set cleanup. 90-day policy, 16 MiB maximum published set, 512 MiB cap per location; daily timer 20:00 Pacific. Prototype restored 51/51 original sources, zero missing; 4/4 selected hashes, 9/9 metadata, replication/duplicate/wrong-drive/overlap/ simulated expiration and manual production run passed; timer enabled.
+- **Remaining gates:** First scheduled run, matching SSD/HDD archives, final Mac recovery with final manifest and Docker metadata, new Immich v4 configuration coverage. Confirm failure reporting and storage-cap boundary behavior before claiming all original gates. Real expiry unobserved (disposable tests passed); dedicated backup failure alerts remain potential enhancement. Backups do not cover all databases, personal files or persistent Docker volumes; external drive contains recovery vault only. Backup HDD SMART caution persists; key expiry 2028-12-19 requires renewal planning.
 
 
 ### 63. Non-Immich Data Backup Coverage
@@ -1058,28 +1060,40 @@ The same 76 workstreams are detailed below, once each. Each includes documentary
 ### 76. Automated Daily Homelab Health Report
 
 - **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations.
-- **Status / priority:** Planned / High. **Registered:** 2026-12-18. **Implementation approval:** Pending. **Implementation start date:** Not started. **Completion date:** Not assigned. **Last verified:** Not verified.
+- **Status / priority:** Completed / High (operational scope per December 19 Build handoff; portfolio documentation follow-up). **Registered:** 2026-12-18. **Implementation start date:** Not supplied. **Completion date:** 2026-12-19. **Last verified:** 2026-12-19, 19:00:22 PST.
 - **Objective:** Run a comprehensive unattended, read-only production health assessment daily at 19:00 Pacific (America/Los_Angeles), deliver a concise report to the iPhone via ntfy, and archive the full execution output locally.
 - **Dependencies:** Existing Ansible V3/readiness (#18, #20, #54), SMART monitoring (#61), maintenance notifications (#15), local execution/least-privilege design, available storage, approved secure ntfy endpoint and systemd scheduling. Reuse existing checks rather than replacing them.
 - **Scope:** Docker and Immich availability; CPU, RAM, disks, NVIDIA GPU and kernel errors; Uptime Kuma and SMART status; database backup/replication, weekly and daily backups; failed systemd services; update availability; scheduled automation; Ansible task results. Preserve existing manual MacBook playbook and all production schedules.
 - **Difficulty:** Intermediate; **estimated hands-on implementation time:** 60–90 minutes (Build estimate; scheduled verification may take longer).
 - **Resources / cost:** Existing Ubuntu, Ansible/Python or Bash, systemd, bounded local logs and ntfy. Estimated additional cost $0; verify actual resource usage and availability of a no-cost notification path. No purchases or subscriptions authorized.
-- **Next action:** Review V3 for unattended local execution, select secure ntfy routing and propose timer, bounded log retention and privilege design for implementation approval.
+- **Next action:** Publish sanitized technical case study; continue scheduled report monitoring and verify actual retention behavior.
 - **Completion gates (11):** Registration/ID assigned (met); implementation separately approved; unattended playbook execution verified; report formatting validated; iPhone delivery verified; controlled failure reporting tested; timer enabled; local archives and 90-day retention validated; first genuine scheduled 19:00 Pacific execution and delivery verified; production services and schedules unaffected; sanitized GitHub documentation completed.
 - **Safety / limitations:** Read-only production checks; no automatic fixes, upgrades or reboots; no plaintext sudo passwords; protect credentials and private report content; archive full logs with restricted permissions, rotate only report archives; use bounded runtime and prevent overlapping executions. Distinguish failure, unknown and caution from success. Same-host reporting cannot send during a complete host outage; independent monitoring remains separate #71. Keep #65 centralized logging and #69 configuration management distinct.
 - **Portfolio value:** Linux scheduling, automation, least privilege, observability, failure handling, reporting and operational documentation.
-- **Evidence:** December 18 Build → Roadmap proposal; no implementation, tests or scheduled execution supplied. Do not claim deployed experience.
+- **Evidence:** December 19 Build handoff: local unattended Ansible V3/Python reporting, original manual playbook retained, systemd 19:00 Pacific timer, 90-day local retention and 512 MiB cap configured; timeout, overlap prevention, retry and simulated failure notifications. First genuine scheduled run 19:00–19:00:22 PST, 21.718 seconds, 19/19 tasks, changed=0 failed=0, exit 0; successful notification first attempt, 9/9 containers, 10/10 monitors UP and zero failed units. Overall CAUTION due to known backup HDD SMART warning, not reporting failure.
+- **Evidence boundaries:** Operational completion accepted per explicit Build handoff; full portfolio case-study publication remains follow-up (master tracking documented here). Retention configuration reported implemented; actual 90-day expiration not yet observed, separate boundary-test results not supplied. No claim of independent outage detection.
+
+## December 19 maintenance and operational follow-ups
+
+- **GPU remediation / monitoring:** Existing #1 maintenance and #14 monitoring follow-up; no separate project credit or ID assigned. Build reports approximately 48 hours without recurring matching Nouveau errors after GTX 1650 migration to NVIDIA 620.73.04, five-minute GPU monitoring, Uptime Kuma Push, controlled DOWN/recovery and recurring execution verified. At 19:21 PST: 27°C, 7 W, fan 35%, VRAM 17/4096 MiB, utilization 0%, CUDA 13.5. Definitive cause and hardware stress condition unproven. [Existing incident report](../troubleshooting/nouveau-gpu-timeout-2026-12-17.md).
+- **Immich v4 maintenance (#4 / #3) and Netdata (#1):** v3.4.2 → v4.0.0 Server and ML; Netdata user package 2.13.0 → 2.13.1. PostgreSQL 14.19 and Valkey 9 unchanged. Fresh logical DB backup, verified cold DB copy, recent photo differences, encrypted deployment configuration, retained prior images and recovery points (SSD 1.1 GiB, HDD 455 MiB). App/API verified, four Immich healthy and nine production containers running; planned downtime/recovery observed, zero failed units, zero pending/unknown Docker updates. No reboot/prune. Track PostgreSQL 14→19 migration as a separate deferred change (not approved or assigned a new project ID); cache mount, ML model validation, custom API automation compatibility, recovery cleanup after stability, NetworkManager restart pending.
+- **Dated health (19:21 PST handoff):** Root 64% / 33 GiB free, photos 34% / 575 GiB free, backup 13% / 765 GiB free; zero pending APT and Docker updates at check. Overall CAUTION due to known backup HDD SMART warning. No new completion credit for maintenance.
 
 ## Next scheduled verification (Pacific Standard Time)
 
 | Date (2026) | Time | Projects | Required evidence |
 | --- | --- | --- | --- |
-| December 14 | After 05:00 | #51 routine | Next scheduled copy-only result |
+| December 19 | After 20:00 | #62 | Genuine scheduled encrypted configuration archive and final isolated restoration |
+| December 20 | After 02:30 / 02:40 / 02:50 | TikTok / #12 / #11 | Verify v4 API compatibility and real executions; no new completion credit |
+| December 20 | After 03:30 | #6 routine | Database replication after v4 migration |
+| December 20 | After 19:00 | #76 routine | Daily report and delivery |
+| December 21 | After 05:00 | #51 routine | Daily copy-only backup |
+| December 23 | After 04:00 | #7 routine | Patch preparation |
 | December 20 | After 03:00 | #5 / #50 routine | Weekly backup, completion recorder and retention safety |
 | When eligible | Weekly schedule | #50 routine | Observe actual expiration beyond 90 days |
 | When practical | Off-LAN | #17 / #20 follow-up | Independent remote access and external exposure checks |
 
-Both December 12–13 completion gates passed. Investigate unrelated fwupd-refresh failure and outdated service description separately.
+December 12–13 backup completion gates remain historical; verify post-v4 behavior without assuming success. Previously recorded fwupd-refresh failure was absent from the December 19 zero-failed-unit snapshot; resolution not separately demonstrated.
 
 ## Milestone history kept in original documents
 
@@ -1118,11 +1132,13 @@ Both December 12–13 completion gates passed. Investigate unrelated fwupd-refre
 
 | Dec 18 | #76 daily health-report automation registered as Planned; software denominator expanded from 51 to 52, 37 verified completions retained (71.2%); implementation pending approval. |
 
+| Dec 19, 19:00:22 PST | #76 operationally verified; 38/52 software (73.1%); #62 deployed pending genuine scheduled and final recovery tests. GPU remediation/monitoring, Immich v4 and Netdata maintenance recorded without new project credit. |
+
 See the repository [README](../README.md) and linked project files for full evidence, previous versions and incident narratives. These dates must **not** be overwritten by the date of this dashboard.
 
 ## Maintenance protocol for this page
 
-After a meaningful milestone (latest: **December 18, 2026**):
+After a meaningful milestone (latest: **December 19, 2026**):
 1. Capture sanitized evidence (actual commands/log excerpts, screenshots only when safe).
 2. Change **only** the affected project's status once the completion criteria are met.
 3. Record the **actual verification date**, not simply the documentation-edit date.

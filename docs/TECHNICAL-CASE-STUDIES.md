@@ -2,6 +2,42 @@
 
 Selected projects from a personally operated Linux homelab. Each entry links to deeper evidence and identifies the tested scope and untested limitations. These are **personal infrastructure projects**, not claims of enterprise production experience.
 
+## December 19 — Unattended Daily Health Reporting (Project #76)
+
+**Challenge:** Provide a dependable daily health assessment without a MacBook being online.
+
+**Implementation:** Reused read-only Ansible V3 checks on the Ubuntu host, scheduled through a **7 PM Pacific systemd timer**, with Python phone reporting, notification retries, overlap/timeout protection and a bounded local execution archive (**90-day policy, 512 MiB maximum configured**).
+
+**Actual scheduled verification:** December 19 at **19:00–19:00:22 PST**, duration **21.718 seconds**, **19/19 tasks succeeded**, no changes or failures, first-attempt phone delivery, **9/9 Docker containers** and **10/10 monitors UP**. The report properly classified the known backup HDD SMART warning as **CAUTION**, not a failed automation.
+
+**Evidence boundary:** Real 90-day expiration is not yet observed. The server is its own scheduler, so a full host outage may prevent same-host alerts.
+
+[Full case study](../automation/daily-homelab-health-report.md) · [Master project #76](PROJECT-STATUS.md#76-automated-daily-homelab-health-report)
+
+## December 19 — Encrypted Configuration Backup Engineering (Project #62)
+
+**Challenge:** Preserve recoverable Linux and container configuration while keeping private decryption keys outside the production backup keyring.
+
+**Implemented:** GPG public-key encryption with RSA-3072 keys, separately encrypted recovery vaults, **55 source records plus three explicit paths**, nine containers' encrypted Docker metadata, SHA-256 integrity verification, SSD and backup-HDD encrypted archives, wrong-drive and overlapping-job safeguards, and an **8 PM Pacific daily timer**.
+
+**Controlled evidence:** Isolated prototype restored **51/51** original sources; selected file hashes **4/4**, Docker metadata **9/9**, recovery key, secondary replication, wrong-drive rejection, duplicate/overlap prevention, simulated expiration and manual systemd run all passed.
+
+**Status:** **Deployed — Pending Verification** as of the **7:21 PM December 19 checkpoint**. A genuine 8 PM scheduled run, final production archive recovery and Immich v4 source/manifest checks were still outstanding. No claimed natural 90-day expiration.
+
+[Full engineering and open gates](../automation/encrypted-configuration-backups.md) · [Master project #62](PROJECT-STATUS.md#62-automated-configuration-backups)
+
+## December 19 — Controlled Immich v4 Application Migration
+
+**Challenge:** Upgrade the photo service without losing the ability to recover the database, originals and pre-upgrade configuration.
+
+**Safeguards:** Fresh logical PostgreSQL dump, verified cold data-directory copy, preserved photo differences, encrypted configuration, prior images and dual-destination recovery points. Image staging preceded downtime; PostgreSQL/Valkey stayed pinned.
+
+**Verified:** Immich Server and Machine Learning reached **v4.0.0** from v3.4.2; API ping, user-facing functionality and four container health checks passed. **Nine production containers running**, zero failed systemd units, HTTP 200 after planned downtime, zero pending/unknown Docker app updates. **No reboot or image pruning**.
+
+**Open:** PostgreSQL 14→19 deferred, machine-learning model and custom automation compatibility still require subsequent checks; do not interpret initial application recovery as full validation of every scheduled v4 workflow.
+
+[Full upgrade case study](../maintenance/immich-v4-upgrade-2026-12-19.md)
+
 ## December 17 — Nouveau GPU timeouts and controlled NVIDIA driver migration
 
 **Incident:** The previous-boot journal contained **158,647 lines matching the GPU-related filter** with repeated Nouveau `tu102_vmm_flush` timeouts, first observed at **02:36 PST**. A separate power-button event sequence and household confirmation explained the shutdown; this was **not evidence that the GPU failure caused the shutdown**.
@@ -10,7 +46,7 @@ Selected projects from a personally operated Linux homelab. Each entry links to 
 
 **Immediate verification:** At the documented check, there were **zero matching GPU errors after migration**; GPU **27.19°C**, reported fan **35%**, power **7.50 W**. **9/9 Docker containers running**, **9/9 Uptime Kuma UP**, **0 failed systemd services**, **2/2 storage mounts**, **19 successful Ansible V3 tasks**, and a real DOWN/UP Push alert verified. This reflects the specific post-change checkpoint and does **not** establish extended stability.
 
-**Risk and limits:** Hardware defects and overheating remain unconfirmed. The incident is **remediated but not fully resolved**, pending a **48-hour review on December 19 after 15:10 PST**; post-reboot data alone does not establish that the problem cannot recur. **GPU Health Monitoring and Alerts** is a proposed high-priority extension, not yet an implemented or Roadmap-ID-assigned project. No new project was counted toward **37/51 (72.5%)**.
+**December 19 follow-up:** Approximately 48 hours without matching recurring GPU errors were observed after the migration; a **five-minute GPU monitoring schedule**, dedicated Uptime Kuma Push alerts, controlled DOWN/recovery transitions, and recurring execution were verified. GPU telemetry at the checkpoint: **27°C**, **7 W**, **35% fan**, **17/4096 MiB VRAM** and **0% utilization**. The root cause of the original driver errors, overheating and definitive hardware condition remain **unproven**, and no broad stress test or indefinite stability guarantee was claimed. GPU monitoring was reconciled as existing operational work without additional project completion credit. Overall software progress: **38/52 (73.1%)**.
 
 **Portfolio skills:** Kernel journal forensics, incident triage, module/driver compatibility, package simulation, backup and rollback validation, controlled reboot, post-change regression testing and monitoring verification.
 

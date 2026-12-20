@@ -1,29 +1,29 @@
 # Software Roadmap — Phase 1 and Phase 2
 
-**Updated:** December 18, 2026 · **Canonical source of project status:** [Master project register](PROJECT-STATUS.md)
+**Updated:** December 19, 2026 · **Canonical source of project status:** [Master project register](PROJECT-STATUS.md)
 
 This is a **software-only navigation dashboard**, not a second independent status register. Change project statuses, dates and completion evidence in the master register first, then reconcile this view. Hardware-dependent projects are excluded from every software progress denominator.
 
 ## Overall software completion
 
-**37 of 52 software projects verified completed — 71.2%**
+**38 of 52 software projects verified completed — 73.1%**
 
 | Metric | Value |
 | --- | ---: |
-| Verified completed software projects | **37** |
+| Verified completed software projects | **38** |
 | Phase 2 registered software projects | 16 |
 | Total software projects | **52** |
-| Remaining software projects | **15** |
-| Primary software completion | **37/52 — 71.2%** |
+| Remaining software projects | **14** |
+| Primary software completion | **38/52 — 73.1%** |
 
-🟩🟩🟩🟩🟩🟩🟩🟨🟨🟨 **71.2%**, approximated in ten segments. Green = verified complete; yellow = remaining. The numeric fraction is authoritative.
+🟩🟩🟩🟩🟩🟩🟩🟨🟨🟨 **73.1%**, approximated in ten segments. Green = verified complete; yellow = remaining. The numeric fraction is authoritative.
 
 ## Phase completion
 
 | Phase | Completed | Total | Result |
 | --- | ---: | ---: | --- |
 | **Phase 1 — Production Infrastructure** | **36** | **36** | **100% complete** |
-| **Phase 2 — Advanced Software & IT Operations** | **1** | **16** | **6.3% complete; 15 Planned** |
+| **Phase 2 — Advanced Software & IT Operations** | **2** | **16** | **12.5% complete; 13 Planned, 1 Pending Verification** |
 
 **Phase 1:** Completed defined-scope software-first workstreams from the original register, **excluding hardware-dependent IDs #26–49**. These include some hardware-controller setup and desktop-lab software tasks classified in the original software-first completion count. The classification retains the approved 36-project baseline; it does not claim that every Phase 1 task was exclusively code.
 
@@ -34,7 +34,7 @@ This is a **software-only navigation dashboard**, not a second independent statu
 | ID | Project | Priority | Status |
 | --- | --- | --- | --- |
 | [#61](PROJECT-STATUS.md#61-smart-disk-monitoring-and-alerts) | SMART Disk Monitoring and Alerts | Critical | Completed |
-| [#62](PROJECT-STATUS.md#62-automated-configuration-backups) | Automated Configuration Backups | Critical | Planned |
+| [#62](PROJECT-STATUS.md#62-automated-configuration-backups) | Automated Configuration Backups | Critical | Pending Verification |
 | [#63](PROJECT-STATUS.md#63-non-immich-data-backup-coverage) | Non-Immich Data Backup Coverage | Critical | Planned |
 | [#64](PROJECT-STATUS.md#64-github-actions-and-automated-testing) | GitHub Actions and Automated Testing | High | Planned |
 | [#65](PROJECT-STATUS.md#65-centralized-logging) | Centralized Logging | High | Planned |
@@ -48,7 +48,7 @@ This is a **software-only navigation dashboard**, not a second independent statu
 | [#73](PROJECT-STATUS.md#73-identity-and-access-management-lab) | Identity and Access Management Lab | Medium | Planned |
 | [#74](PROJECT-STATUS.md#74-it-service-desk-and-incident-management) | IT Service Desk and Incident Management | Medium | Planned |
 | [#75](PROJECT-STATUS.md#75-dns-https-and-tls-certificate-management) | DNS, HTTPS and TLS Certificate Management | Medium | Planned |
-| [#76](PROJECT-STATUS.md#76-automated-daily-homelab-health-report) | Automated Daily Homelab Health Report | High | Planned |
+| [#76](PROJECT-STATUS.md#76-automated-daily-homelab-health-report) | Automated Daily Homelab Health Report | High | Completed |
 
 ### Approved implementation order
 
@@ -57,7 +57,7 @@ This is a **software-only navigation dashboard**, not a second independent statu
 3. **#64** — GitHub Actions and Automated Testing.
 4. **#63** — Non-Immich Data Backup Coverage.
 
-#61 is verified complete; #62, #64 and #63 remain **Planned** until Build handoffs satisfy their acceptance criteria. New #76 is a high-priority planned addition; implementation requires separate approval and does not reorder earlier assignments automatically. The master register includes each project's objective, dependencies, difficulty, estimated effort, no-cost resources, next step, completion gates and recruiting value.
+#61 and #76 are operationally verified complete (#76 portfolio follow-up pending); #62 is deployed and Pending Verification; #64 and #63 remain Planned. The master register includes each project's objective, dependencies, difficulty, estimated effort, no-cost resources, next step, completion gates and recruiting value.
 
 ## Historical milestones
 
@@ -69,9 +69,11 @@ This is a **software-only navigation dashboard**, not a second independent statu
 
 **December 18, 2026:** #76 registered, increasing software scope to **52 projects** and Phase 2 to **16**; current software completion **37/52 (71.2%)**, Phase 2 **1/16 (6.3%)**, administrative inventory 76. No new completed project or spending.
 
+**December 19, 2026:** #76 first scheduled report verified; **38/52 (73.1%)**, Phase 2 **2/16 (12.5%)**. #62 pending scheduled and final recovery verification; GPU and Immich v4 maintenance are tracked without duplicate credit.
+
 ## Verification and cost boundaries
 
 - Historical project completion does not mean all host services remain healthy continuously; consult dated evidence.
-- Remaining planned software projects have no verified implementation or completion dates. #61 has dated verification in the master register.
+- Planned projects have no verified implementation or completion dates. #61 and #76 have dated verification; #62 has deployment evidence but not completion.
 - Hardware purchases and paid subscriptions remain unapproved.
 - [Read actual project evidence and status](PROJECT-STATUS.md) · [Hardware-only dashboard](HARDWARE-ROADMAP.md) · [Recruiter-facing home](../README.md).

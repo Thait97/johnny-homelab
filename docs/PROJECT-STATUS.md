@@ -139,7 +139,7 @@ Counts derive from the 76 unique entries below: **52 software projects (38 compl
 | [#73 — Identity and Access Management Lab](#73-identity-and-access-management-lab) | Planned | Medium | Not verified | Define hypothetical user roles, permissions, offboarding and audit scenarios. |
 | [#74 — IT Service Desk and Incident Management](#74-it-service-desk-and-incident-management) | Planned | Medium | Not verified | Select sample help desk incidents and ticket fields; define severity and escalation. |
 | [#75 — DNS, HTTPS and TLS Certificate Management](#75-dns-https-and-tls-certificate-management) | Planned | Medium | Not verified | Design a non-production HTTPS hostname and identify DNS/certificate trust boundaries. |
-| [#76 — Automated Daily Homelab Health Report](#76-automated-daily-homelab-health-report) | Completed | High | 2026-12-19 | Continue daily monitoring; publish sanitized technical case study and confirm retention boundary evidence. |
+| [#76 — Automated Daily Homelab Health Report](#76-automated-daily-homelab-health-report) | Completed | High | 2026-12-19 | Continue daily monitoring and confirm retention boundary evidence; portfolio case study published. |
 
 ## Project details — accomplishments, remaining work and completion gates
 
@@ -1061,7 +1061,7 @@ The same 76 workstreams are detailed below, once each. Each includes documentary
 ### 76. Automated Daily Homelab Health Report
 
 - **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations.
-- **Status / priority:** Completed / High (operational scope per December 19 Build handoff; portfolio documentation follow-up). **Registered:** 2026-12-18. **Implementation start date:** Not supplied. **Completion date:** 2026-12-19. **Last verified:** 2026-12-19, 19:00:22 PST.
+- **Status / priority:** Completed / High (operational scope per December 19 Build handoff; portfolio documentation published December 19). **Registered:** 2026-12-18. **Implementation start date:** Not supplied. **Completion date:** 2026-12-19. **Last verified:** 2026-12-19, 19:00:22 PST.
 - **Objective:** Run a comprehensive unattended, read-only production health assessment daily at 19:00 Pacific (America/Los_Angeles), deliver a concise report to the iPhone via ntfy, and archive the full execution output locally.
 - **Dependencies:** Existing Ansible V3/readiness (#18, #20, #54), SMART monitoring (#61), maintenance notifications (#15), local execution/least-privilege design, available storage, approved secure ntfy endpoint and systemd scheduling. Reuse existing checks rather than replacing them.
 - **Scope:** Docker and Immich availability; CPU, RAM, disks, NVIDIA GPU and kernel errors; Uptime Kuma and SMART status; database backup/replication, weekly and daily backups; failed systemd services; update availability; scheduled automation; Ansible task results. Preserve existing manual MacBook playbook and all production schedules.
@@ -1072,7 +1072,7 @@ The same 76 workstreams are detailed below, once each. Each includes documentary
 - **Safety / limitations:** Read-only production checks; no automatic fixes, upgrades or reboots; no plaintext sudo passwords; protect credentials and private report content; archive full logs with restricted permissions, rotate only report archives; use bounded runtime and prevent overlapping executions. Distinguish failure, unknown and caution from success. Same-host reporting cannot send during a complete host outage; independent monitoring remains separate #71. Keep #65 centralized logging and #69 configuration management distinct.
 - **Portfolio value:** Linux scheduling, automation, least privilege, observability, failure handling, reporting and operational documentation.
 - **Evidence:** December 19 Build handoff: local unattended Ansible V3/Python reporting, original manual playbook retained, systemd 19:00 Pacific timer, 90-day local retention and 512 MiB cap configured; timeout, overlap prevention, retry and simulated failure notifications. First genuine scheduled run 19:00–19:00:22 PST, 21.718 seconds, 19/19 tasks, changed=0 failed=0, exit 0; successful notification first attempt, 9/9 containers, 10/10 monitors UP and zero failed units. Overall CAUTION due to known backup HDD SMART warning, not reporting failure.
-- **Evidence boundaries:** Operational completion accepted per explicit Build handoff; full portfolio case-study publication remains follow-up (master tracking documented here). Retention configuration reported implemented; actual 90-day expiration not yet observed, separate boundary-test results not supplied. No claim of independent outage detection.
+- **Evidence boundaries:** Operational completion accepted per explicit Build handoff; sanitized portfolio case study published and verified December 19 (commit 6c7e699b). Retention configuration reported implemented; actual 90-day expiration not yet observed, separate boundary-test results not supplied. No claim of independent outage detection.
 
 ## December 19 maintenance and operational follow-ups
 

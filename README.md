@@ -4,32 +4,34 @@
 
 I'm developing practical IT skills by operating and troubleshooting a self-hosted Ubuntu server. This repository documents what I configured, what failed, how I investigated it, and the evidence I used to verify fixes. It is a **personal homelab**, not a claim of enterprise employment or enterprise-grade reliability.
 
-**Start here:** [Software roadmap (37/52 — 71.2%)](docs/SOFTWARE-ROADMAP.md) · [Hardware roadmap](docs/HARDWARE-ROADMAP.md) · [Master project register](docs/PROJECT-STATUS.md) · [Technical case studies](docs/TECHNICAL-CASE-STUDIES.md) · [Current architecture](architecture/current-homelab.md)
+**Start here:** [Software roadmap (38/52 — 73.1%)](docs/SOFTWARE-ROADMAP.md) · [Hardware roadmap](docs/HARDWARE-ROADMAP.md) · [Master project register](docs/PROJECT-STATUS.md) · [Technical case studies](docs/TECHNICAL-CASE-STUDIES.md) · [Current architecture](architecture/current-homelab.md)
 
 **Verified evidence:** [December 11 sanitized portfolio evidence](docs/portfolio-evidence-2026-12-11.md) — representative recovery, Ansible health checks and Docker registry troubleshooting.
 
 ## Software portfolio progress — Phase 1 + Phase 2
 
-**Primary metric: 37/52 completed software projects — 71.2%.** The software roadmap is intentionally separate from **24 unfinished hardware-dependent projects**.
+**Primary metric: 38/52 completed software projects — 73.1%.** The software roadmap is intentionally separate from **24 unfinished hardware-dependent projects**.
 
-**Software progress:** 🟩🟩🟩🟩🟩🟩🟩🟨🟨🟨 **37/52 (71.2%)** — green = verified completed, yellow = planned remaining (ten-segment visualization is rounded).
+**Software progress:** 🟩🟩🟩🟩🟩🟩🟩🟨🟨🟨 **38/52 (73.1%)** — green = verified completed, yellow = planned remaining (ten-segment visualization is rounded).
 
 | Phase | Verified completed | Total | Status |
 | --- | ---: | ---: | --- |
 | **Phase 1 — Production Infrastructure** | **36** | **36** | **100%** 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| **Phase 2 — Advanced Software & IT Operations** | **1** | **16** | **6.3%** 🟩🟨🟨🟨🟨🟨🟨🟨🟨🟨 |
+| **Phase 2 — Advanced Software & IT Operations** | **2** | **16** | **12.5%** 🟩🟨🟨🟨🟨🟨🟨🟨🟨🟨 |
 
-**Phase 2 is underway; #61 is verified complete.** The 16 Phase 2 projects (#61–76) expand the lab toward SMART disk monitoring, configuration/data backups, automated CI tests, centralized logging, full recovery, external firewall validation, vulnerability scanning, advanced Ansible management, independent monitoring, performance analysis, IAM, service desk and TLS administration.
+**Phase 2 is underway; #61 and #76 are operationally verified complete.** The 16 Phase 2 projects (#61–76) expand the lab toward SMART disk monitoring, configuration/data backups, automated CI tests, centralized logging, full recovery, external firewall validation, vulnerability scanning, advanced Ansible management, independent monitoring, performance analysis, IAM, service desk and TLS administration.
 
-**Approved initial Build order:** #61 SMART monitoring → #62 configuration backups → #64 GitHub Actions/automated testing → #63 non-Immich backup coverage. #61 completed December 14; #62 is next, with #64 and #63 still Planned.
+**Approved initial Build order:** #61 SMART monitoring → #62 configuration backups → #64 GitHub Actions/automated testing → #63 non-Immich backup coverage. #61 completed December 14; #62 is deployed, pending scheduled and final recovery verification; #64 and #63 remain Planned.
 
 **Documentation:** [Software Phase 1/2 roadmap](docs/SOFTWARE-ROADMAP.md) · [Separate hardware roadmap](docs/HARDWARE-ROADMAP.md) · [Canonical master register with completion gates](docs/PROJECT-STATUS.md).
 
-**Historical milestone, December 13, 2026:** **36/60 (60.0%)** under the prior combined project register, completed with **$0 additional hardware spending**. That dated achievement is preserved; **37/52 (71.2%) is the current primary software progress indicator**.
+**Historical milestone, December 13, 2026:** **36/60 (60.0%)** under the prior combined project register, completed with **$0 additional hardware spending**. That dated achievement is preserved; **38/52 (73.1%) is the current primary software progress indicator**.
 
 **December 14 — SMART monitoring (#61):** First genuine 30-minute scheduled check and heartbeat verified at 21:30:02 PST; controlled DOWN/UP tests and phone alerts passed. Boot SSD and photo HDD PASS; aging USB backup HDD CAUTION (20 previously known reallocated sectors). Nine of nine monitors UP and zero failed systemd units at the dated verification. Disk monitoring does not guarantee reliability. [Full SMART monitoring case study](automation/smart-disk-monitoring.md) · [Project #61 verification](docs/PROJECT-STATUS.md#61-smart-disk-monitoring-and-alerts).
 
-**December 18 — Daily health report (#76):** Planned, not implemented. Proposed unattended local Ansible V3 assessment at 19:00 Pacific, secure iPhone summary and bounded local log archive; registration expands the software denominator to 52 without changing the 37 verified completions. [Project scope and gates](docs/PROJECT-STATUS.md#76-automated-daily-homelab-health-report).
+**December 19 — Daily health report (#76):** Genuine scheduled execution at 19:00 Pacific completed at 19:00:22; 19/19 Ansible tasks, zero changes/failures, notification delivered first attempt, nine containers and ten monitors UP, overall CAUTION due to existing backup HDD SMART warning. Operational completion recorded; detailed portfolio documentation remains follow-up. [Project scope and gates](docs/PROJECT-STATUS.md#76-automated-daily-homelab-health-report).
+
+**December 19 maintenance:** Immich Server/ML v4.0.0 and Netdata 2.13.1 verified after controlled upgrade; PostgreSQL 14.19 and Valkey 9 unchanged. Post-v4 automation validation and PostgreSQL migration remain outstanding. [Maintenance and verification queue](docs/PROJECT-STATUS.md#december-19-maintenance-and-operational-follow-ups).
 
 ## Hardware roadmap — separately tracked
 
@@ -51,11 +53,11 @@ The deployed [backup architecture](docs/backup-architecture-2026-12-13.md) now c
 
 ## December 17, 2026 — GPU timeout investigation and controlled driver migration
 
-**Status: Immediate remediation verified; 48-hour stability verification pending until December 19 after 3:10 PM PST.** Investigation identified **158,647 matching Nouveau GPU-related kernel log entries** (not 158,647 independently confirmed failures), beginning at 02:36 PST, with repeated `tu102_vmm_flush` warnings. Separate power-button evidence and household confirmation established a manual shutdown; the cause of the GPU timeouts, fan noise, and possible hardware issues remains unproven.
+**Status: Immediate remediation verified December 17; approximately 48-hour stability observation reported December 19.** Investigation identified **158,647 matching Nouveau GPU-related kernel log entries** (not 158,647 independently confirmed failures), beginning at 02:36 PST, with repeated `tu102_vmm_flush` warnings. Separate power-button evidence and household confirmation established a manual shutdown; the cause of the GPU timeouts, fan noise, and possible hardware issues remains unproven.
 
 After comparing package plans, the GTX 1650 was migrated from Nouveau to **NVIDIA 620.73.04** with precompiled kernel modules instead of DKMS (**27 rather than 59 new packages** in the compared plans). A **67 MB protected rollback backup** passed six integrity checks, and a controlled reboot succeeded. Immediate checks reported **0 matching post-migration GPU errors**, **27.19°C**, **35% reported fan speed**, **7.50 W**, **9/9 Docker containers running**, **9/9 Uptime Kuma monitors UP**, **0 failed systemd units**, **2/2 storage mounts**, and **19 successful Ansible V3 tasks**; real DOWN/UP alert delivery was verified. These are **dated post-change observations**, not proof of 48-hour stability.
 
-**Next:** A read-only GPU stability assessment is due **December 19 after 3:10 PM PST**. GPU Health Monitoring and Alerts is a **proposed High-priority enhancement**, targeted for December 18 planning; it has **no Roadmap-assigned ID and no authorized implementation claim** yet. Any new software-project denominator must be approved by the Roadmap chat.
+**December 19 follow-up:** Build reports approximately 48 hours without recurring matching GPU errors, five-minute GPU monitoring and controlled DOWN/recovery alerts and scheduled execution verified. Definitive root cause and comprehensive hardware stress validation remain unproven; classified under existing maintenance and monitoring workstreams, no new project credit.
 
 [Full incident investigation and remediation report](troubleshooting/nouveau-gpu-timeout-2026-12-17.md) · [Technical case-study summary](docs/TECHNICAL-CASE-STUDIES.md).
 

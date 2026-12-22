@@ -4,28 +4,28 @@
 
 I'm developing practical IT skills by operating and troubleshooting a self-hosted Ubuntu server. This repository documents what I configured, what failed, how I investigated it, and the evidence I used to verify fixes. It is a **personal homelab**, not a claim of enterprise employment or enterprise-grade reliability.
 
-**Start here:** [Software roadmap (38/52 — 73.1%)](docs/SOFTWARE-ROADMAP.md) · [Hardware roadmap](docs/HARDWARE-ROADMAP.md) · [Master project register](docs/PROJECT-STATUS.md) · [Technical case studies](docs/TECHNICAL-CASE-STUDIES.md) · [Current architecture](architecture/current-homelab.md)
+**Start here:** [Software roadmap (38/53 — 71.7%)](docs/SOFTWARE-ROADMAP.md) · [Hardware roadmap](docs/HARDWARE-ROADMAP.md) · [Master project register](docs/PROJECT-STATUS.md) · [Technical case studies](docs/TECHNICAL-CASE-STUDIES.md) · [Current architecture](architecture/current-homelab.md)
 
 **Verified evidence:** [December 11 sanitized portfolio evidence](docs/portfolio-evidence-2026-12-11.md) — representative recovery, Ansible health checks and Docker registry troubleshooting.
 
 ## Software portfolio progress — Phase 1 + Phase 2
 
-**Primary metric: 38/52 completed software projects — 73.1%.** The software roadmap is intentionally separate from **24 unfinished hardware-dependent projects**.
+**Primary metric: 38/53 completed software projects — 71.7%.** The software roadmap is intentionally separate from **24 unfinished hardware-dependent projects**.
 
-**Software progress:** 🟩🟩🟩🟩🟩🟩🟩🟨🟨🟨 **38/52 (73.1%)** — green = verified completed, yellow = planned remaining (ten-segment visualization is rounded).
+**Software progress:** 🟩🟩🟩🟩🟩🟩🟩🟨🟨🟨 **38/53 (71.7%)** — green = verified completed, yellow = planned remaining (ten-segment visualization is rounded).
 
 | Phase | Verified completed | Total | Status |
 | --- | ---: | ---: | --- |
 | **Phase 1 — Production Infrastructure** | **36** | **36** | **100%** 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| **Phase 2 — Advanced Software & IT Operations** | **2** | **16** | **12.5%** 🟩🟨🟨🟨🟨🟨🟨🟨🟨🟨 |
+| **Phase 2 — Advanced Software & IT Operations** | **2** | **17** | **11.8%** 🟩🟨🟨🟨🟨🟨🟨🟨🟨🟨 |
 
-**Phase 2 is underway; #61 and #76 are operationally verified complete.** The 16 Phase 2 projects (#61–76) expand the lab toward SMART disk monitoring, configuration/data backups, automated CI tests, centralized logging, full recovery, external firewall validation, vulnerability scanning, advanced Ansible management, independent monitoring, performance analysis, IAM, service desk and TLS administration.
+**Phase 2 is underway; #61 and #76 are operationally verified complete.** The 17 Phase 2 projects (#61–77) expand the lab toward SMART disk monitoring, configuration/data backups, automated CI tests, centralized logging, full recovery, external firewall validation, vulnerability scanning, advanced Ansible management, independent monitoring, performance analysis, IAM, service desk, TLS administration, and planned checksum-based Immich re-upload protection.
 
 **Approved initial Build order:** #61 SMART monitoring → #62 configuration backups → #64 GitHub Actions/automated testing → #63 non-Immich backup coverage. #61 completed December 14; #62 is deployed, pending scheduled and final recovery verification; #64 and #63 remain Planned.
 
 **Documentation:** [Software Phase 1/2 roadmap](docs/SOFTWARE-ROADMAP.md) · [Separate hardware roadmap](docs/HARDWARE-ROADMAP.md) · [Canonical master register with completion gates](docs/PROJECT-STATUS.md).
 
-**Historical milestone, December 13, 2026:** **36/60 (60.0%)** under the prior combined project register, completed with **$0 additional hardware spending**. That dated achievement is preserved; **38/52 (73.1%) is the current primary software progress indicator**.
+**Historical milestone, December 13, 2026:** **36/60 (60.0%)** under the prior combined project register, completed with **$0 additional hardware spending**. That dated achievement is preserved; **38/53 (71.7%) is the current primary software progress indicator**.
 
 **December 14 — SMART monitoring (#61):** First genuine 30-minute scheduled check and heartbeat verified at 21:30:02 PST; controlled DOWN/UP tests and phone alerts passed. Boot SSD and photo HDD PASS; aging USB backup HDD CAUTION (20 previously known reallocated sectors). Nine of nine monitors UP and zero failed systemd units at the dated verification. Disk monitoring does not guarantee reliability. [Full SMART monitoring case study](automation/smart-disk-monitoring.md) · [Project #61 verification](docs/PROJECT-STATUS.md#61-smart-disk-monitoring-and-alerts).
 
@@ -35,7 +35,7 @@ I'm developing practical IT skills by operating and troubleshooting a self-hoste
 
 ## Hardware roadmap — separately tracked
 
-**24 existing unfinished hardware-dependent projects (#26–49):** 3 In Progress (planning/design), 7 Planned, 10 Research and 4 Blocked / On Hold. **Hardware purchasing remains on hold.** Dedicated NAS expansion, the 18U rack, additional mini PCs, Jellyfin compute, an RTX 3090 workstation and switching/rack equipment remain unpurchased or unbuilt plans where indicated in the tracker. These 24 projects do not contribute to the 52-project software denominator. [Hardware project dashboard](docs/HARDWARE-ROADMAP.md).
+**24 existing unfinished hardware-dependent projects (#26–49):** 3 In Progress (planning/design), 7 Planned, 10 Research and 4 Blocked / On Hold. **Hardware purchasing remains on hold.** Dedicated NAS expansion, the 18U rack, additional mini PCs, Jellyfin compute, an RTX 3090 workstation and switching/rack equipment remain unpurchased or unbuilt plans where indicated in the tracker. These 24 projects do not contribute to the 53-project software denominator. [Hardware project dashboard](docs/HARDWARE-ROADMAP.md).
 
 ## Historical December 13, 2026 — 60% milestone and backup engineering
 
@@ -71,7 +71,9 @@ After comparing package plans, the GTX 1650 was migrated from Nouveau to **NVIDI
 
 **NVIDIA incident follow-up:** Approximately **48 hours without matching recurring GPU errors** were observed after migration to driver **620.73.04**. **Five-minute GPU monitoring** and Uptime Kuma Push alerts were implemented, with controlled DOWN/recovery tests and recurring execution confirmed. This is **not** proof of hardware health or indefinite driver stability; no separate project completion credit was added. [Read the updated GPU incident report](troubleshooting/nouveau-gpu-timeout-2026-12-17.md).
 
-**Master progress remains 38/52 software projects — 73.1%**, including Phase 1 **36/36** and Phase 2 **2/16**. Hardware remains a separate 24-project inventory.
+**At the December 19 checkpoint, master progress was 38/52 software projects — 73.1%**, including Phase 1 **36/36** and Phase 2 **2/16**. Hardware remains a separate 24-project inventory.
+
+**December 21 — Planned re-upload protection (#77):** Two controlled experiments reproduced deleted assets returning with new IDs and identical checksums. [Immich Re-upload Guard](docs/PROJECT-STATUS.md#77-immich-re-upload-guard) is scheduled for feasibility research January 4, 2027; no implementation or completion credit. Current software progress **38/53 (71.7%)**, Phase 2 **2/17**.
 
 ## Technical skills demonstrated
 

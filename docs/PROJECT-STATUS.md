@@ -1,6 +1,6 @@
 # Johnny's Homelab — Project Status & Roadmap
 
-**Last updated:** December 19, 2026 (#76 operationally verified; software 38/52 — 73.1%)
+**Last updated:** December 21, 2026 (#77 registered; software 38/53 — 71.7%)
 **Repository:** [Thait97/johnny-homelab](https://github.com/Thait97/johnny-homelab)  
 **Purpose:** Single authoritative register for software and hardware project IDs, statuses, evidence, dependencies and acceptance criteria. [Software dashboard](SOFTWARE-ROADMAP.md) · [Hardware dashboard](HARDWARE-ROADMAP.md).
 
@@ -13,19 +13,19 @@
 | Metric | Count |
 | --- | ---: |
 | **Completed software projects** | **38** |
-| Registered Phase 2 software projects | 16 |
-| **Total software projects** | **52** |
-| **Remaining software projects** | **14** |
-| **Software completion** | **38/52 — 73.1%** |
+| Registered Phase 2 software projects | 17 |
+| **Total software projects** | **53** |
+| **Remaining software projects** | **15** |
+| **Software completion** | **38/53 — 71.7%** |
 
-**Software progress (verified completion vs remaining):** 🟩🟩🟩🟩🟩🟩🟩🟨🟨🟨 **38/52 — 73.1%**. Green = verified completed; yellow = remaining, with blocks rounded for display. The numeric fraction is authoritative.
+**Software progress (verified completion vs remaining):** 🟩🟩🟩🟩🟩🟩🟩🟨🟨🟨 **38/53 — 71.7%**. Green = verified completed; yellow = remaining, with blocks rounded for display. The numeric fraction is authoritative.
 
 | Phase | Completed | Total | Progress |
 | --- | ---: | ---: | --- |
 | **Phase 1 — Production Infrastructure** | **36** | **36** | **100%** 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
-| **Phase 2 — Advanced Software & IT Operations** | **2** | **16** | **12.5%** 🟩🟨🟨🟨🟨🟨🟨🟨🟨🟨 |
+| **Phase 2 — Advanced Software & IT Operations** | **2** | **17** | **11.8%** 🟩🟨🟨🟨🟨🟨🟨🟨🟨🟨 |
 
-**Software goal:** **52/52 (100%)**, subject to actual project completion evidence. Phase 2 has two verified completions; remaining planned work is not deployed experience. [Software-only roadmap](SOFTWARE-ROADMAP.md).
+**Software goal:** **53/53 (100%)**, subject to actual project completion evidence. Phase 2 has two verified completions; remaining planned work is not deployed experience. [Software-only roadmap](SOFTWARE-ROADMAP.md).
 
 ### Separate: Hardware and hardware-dependent roadmap
 
@@ -35,15 +35,15 @@
 
 | Status | Count |
 | --- | ---: |
-| **Total registered projects** | **76** |
+| **Total registered projects** | **77** |
 | Completed | 38 |
 | In Progress | 3 |
 | Pending Verification | 1 |
-| Planned | 20 |
+| Planned | 21 |
 | Research | 10 |
 | Blocked / On Hold | 4 |
 
-Counts derive from the 76 unique entries below: **52 software projects (38 completed, 13 planned, 1 pending verification)** plus **24 unfinished hardware-dependent projects**. No combined completion percentage is used as the primary milestone.
+Counts derive from the 77 unique entries below: **53 software projects (38 completed, 14 planned, 1 pending verification)** plus **24 unfinished hardware-dependent projects**. No combined completion percentage is used as the primary milestone.
 
 **Historical checkpoint:** **36/60 — 60.0%**, achieved **December 13, 2026**, before Phase 2 expansion. This is preserved as an authentic dated milestone, not the current denominator.
 
@@ -60,7 +60,7 @@ Counts derive from the 76 unique entries below: **52 software projects (38 compl
 
 ## Master project dashboard
 
-**Authoritative register:** All original 60 records remain intact below; Phase 2 entries #61–76 are appended at the end of the table. [Software-only summary](SOFTWARE-ROADMAP.md) · [Hardware-only summary](HARDWARE-ROADMAP.md).
+**Authoritative register:** All original 60 records remain intact below; Phase 2 entries #61–77 are appended at the end of the table. [Software-only summary](SOFTWARE-ROADMAP.md) · [Hardware-only summary](HARDWARE-ROADMAP.md).
 
 | Project | Status | Priority | Last verified | Next action |
 | --- | --- | --- | --- | --- |
@@ -140,6 +140,7 @@ Counts derive from the 76 unique entries below: **52 software projects (38 compl
 | [#74 — IT Service Desk and Incident Management](#74-it-service-desk-and-incident-management) | Planned | Medium | Not verified | Select sample help desk incidents and ticket fields; define severity and escalation. |
 | [#75 — DNS, HTTPS and TLS Certificate Management](#75-dns-https-and-tls-certificate-management) | Planned | Medium | Not verified | Design a non-production HTTPS hostname and identify DNS/certificate trust boundaries. |
 | [#76 — Automated Daily Homelab Health Report](#76-automated-daily-homelab-health-report) | Completed | High | 2026-12-19 | Continue daily monitoring and confirm retention boundary evidence; portfolio case study published. |
+| [#77 — Immich Re-upload Guard](#77-immich-re-upload-guard) | Planned | Medium | 2026-12-21 (investigation only) | January 4: evaluate upload-protocol compatibility in isolation. |
 
 ## Project details — accomplishments, remaining work and completion gates
 
@@ -1074,6 +1075,20 @@ The same 76 workstreams are detailed below, once each. Each includes documentary
 - **Evidence:** December 19 Build handoff: local unattended Ansible V3/Python reporting, original manual playbook retained, systemd 19:00 Pacific timer, 90-day local retention and 512 MiB cap configured; timeout, overlap prevention, retry and simulated failure notifications. First genuine scheduled run 19:00–19:00:22 PST, 21.718 seconds, 19/19 tasks, changed=0 failed=0, exit 0; successful notification first attempt, 9/9 containers, 10/10 monitors UP and zero failed units. Overall CAUTION due to known backup HDD SMART warning, not reporting failure.
 - **Evidence boundaries:** Operational completion accepted per explicit Build handoff; sanitized portfolio case study published and verified December 19 (commit 6c7e699b). Retention configuration reported implemented; actual 90-day expiration not yet observed, separate boundary-test results not supplied. No claim of independent outage detection.
 
+### 77. Immich Re-upload Guard
+
+- **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations; advanced software engineering.
+- **Status / priority:** Planned / Medium; development deferred until January 2027. **Registered:** 2026-12-21. **Implementation start date:** Not started; target 2027-01-04. **Completion date:** Not completed. **Last verified:** 2026-12-21 (investigation only).
+- **Objective:** Independently prevent content intentionally permanently deleted through Immich from being automatically re-uploaded by mobile clients, preserving the iPhone library and automatic backup of new photos and videos. Archiving is not the requested solution.
+- **Dependencies:** Immich v4 deployment (#4), existing backup and recovery safeguards, isolated compatible test environment, mobile upload protocol feasibility, secure per-account checksum registry and authenticated deletion intent. Distinct from album curation (#11/#12) and external-library investigation (#10); no change to their completed status.
+- **Difficulty / effort:** Advanced; initial estimate 6–10 hours, subject to feasibility. Use existing hardware; no additional purchases or paid subscriptions. Measure memory, storage and processing overhead in isolation.
+- **Next action:** On January 4, research the official upload/deletion protocol and supported extension points; test whether an independent filter can safely distinguish intentional permanent deletion and communicate rejected uploads without retry loops or false backup success. No production deployment authorized.
+- **Proposed milestones:** Investigation complete; feasibility research, independent persistent checksum registry, upload-filter development, isolated tests, mobile compatibility, separately approved production deployment/rollback, and open-source publication planned. Architecture is conceptual, not a validated upload mechanism.
+- **Completion gates:** Previously deleted checksums persist across restart; identical deleted content is prevented from being stored again; legitimate new photo/video uploads work; no continuous client retry loops; rejected uploads never falsely report safe backup; manually removable blocklist entries; different content with identical filenames not blocked; existing photos and production DB unaffected; rollback tested; documentation and security review completed; open-source licensing obligations verified. Explicit deployment approval required after isolated tests pass.
+- **Safety:** Protect deletion intent, scope checksums to the correct account, avoid production PostgreSQL schema changes, preserve all existing backups and iPhone files, no automatic destructive actions, and provide opt-out/rollback. Do not publish personal checksums, asset identifiers, credentials or private paths.
+- **Portfolio value:** Python/API integration, Docker development, content identity, defensive testing, secure architecture, change management, rollback and open-source engineering. Proposed separate repository `Thait97/immich-reupload-guard` (not created); sanitized code, Compose instructions, templates, tests, compatibility/troubleshooting docs, license and contribution guidelines planned.
+- **Evidence:** Build handoff December 21: controlled HEIC (Dec 20) and PNG (Dec 21) experiments on Immich v4.0.0 confirmed permanent deletion followed by automatic re-upload with a different asset ID and identical checksum; archived controls unchanged. Historical inventory: 511 album entries, 496 unique checksums, zero missing checksums, 93 Burst Review and 418 Screenshot Review entries; 49 matching-content records with different active IDs on December 20. Experiments support re-upload as explanation, but sources of all 49 were not individually established. No production scripts, DB schemas or iPhone backup settings modified. Investigation is not implementation or completion.
+
 ## December 19 maintenance and operational follow-ups
 
 - **GPU remediation / monitoring:** Existing #1 maintenance and #14 monitoring follow-up; no separate project credit or ID assigned. Build reports approximately 48 hours without recurring matching Nouveau errors after GTX 1650 migration to NVIDIA 620.73.04, five-minute GPU monitoring, Uptime Kuma Push, controlled DOWN/recovery and recurring execution verified. At 19:21 PST: 27°C, 7 W, fan 35%, VRAM 17/4096 MiB, utilization 0%, CUDA 13.5. Definitive cause and hardware stress condition unproven. [Existing incident report](../troubleshooting/nouveau-gpu-timeout-2026-12-17.md).
@@ -1135,11 +1150,13 @@ December 12–13 backup completion gates remain historical; verify post-v4 behav
 
 | Dec 19, 19:00:22 PST | #76 operationally verified; 38/52 software (73.1%); #62 deployed pending genuine scheduled and final recovery tests. GPU remediation/monitoring, Immich v4 and Netdata maintenance recorded without new project credit. |
 
+| Dec 21 | #77 registered for January 2027 after two controlled re-upload experiments; 38/53 software (71.7%); no additional completion credit. |
+
 See the repository [README](../README.md) and linked project files for full evidence, previous versions and incident narratives. These dates must **not** be overwritten by the date of this dashboard.
 
 ## Maintenance protocol for this page
 
-After a meaningful milestone (latest: **December 19, 2026**):
+After a meaningful milestone (latest: **December 21, 2026**):
 1. Capture sanitized evidence (actual commands/log excerpts, screenshots only when safe).
 2. Change **only** the affected project's status once the completion criteria are met.
 3. Record the **actual verification date**, not simply the documentation-edit date.

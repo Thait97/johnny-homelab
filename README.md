@@ -75,6 +75,18 @@ After comparing package plans, the GTX 1650 was migrated from Nouveau to **NVIDI
 
 **December 21 — Planned re-upload protection (#77):** Two controlled experiments reproduced deleted assets returning with new IDs and identical checksums. [Immich Re-upload Guard](docs/PROJECT-STATUS.md#77-immich-re-upload-guard) is scheduled for feasibility research January 4, 2027; no implementation or completion credit. Current software progress **38/53 (71.7%)**, Phase 2 **2/17**.
 
+## December 20–22 — Open-source development research and maintenance
+
+**Immich Re-upload Guard (#77) — Planned, not implemented.** Two controlled tests (HEIC and PNG, December 20–21) showed that an intentionally permanently deleted asset could return through mobile backup **under a new asset ID with the same content checksum**, while archived controls retained their asset IDs. The objective is reversible, account-safe exclusion that **keeps originals on the iPhone** and still backs up legitimate new assets. The proposed integration is **not yet validated**; first recheck upstream changes before attempting an independent tool. Feasibility research target: **January 4, 2027**. [Read the controlled-test and upstream research report](docs/immich-reupload-guard-research.md).
+
+**Three private Immich album automations remain operational:** Burst Review V2, Screenshot Review and TikTok Review. Their **December 21 snapshot** contained **659 album entries**: 93 burst, 435 screenshots, 131 TikTok; 658 on the timeline, one archived and none trashed. Packaging them for community use would require source sanitization, safe configuration, tests, compatible Immich versions, licensing and external validation. **No standalone public release has been made.** [Read the publication-readiness assessment](automation/album-automations-publication-readiness.md).
+
+**Open Source Research & Development:** A dedicated discovery workflow and Monday project scouting look for unmet needs across Immich and other Linux/self-hosted software. Findings are candidates, **not automatically approved projects or published contributions**. [Read the R&D program](docs/OPEN-SOURCE-RESEARCH-DEVELOPMENT.md).
+
+**December 21 maintenance:** Five Ubuntu APT updates installed, Immich advanced **v4.0.0 → v4.0.1**, and Pi-hole Core/Web/FTL updated to **6.7 / 6.6.2 / 6.9.1**. The dated check reported **9 running containers**, **10/10 Uptime Kuma monitors UP**, **zero remaining APT or Docker updates**, **zero failed systemd units**, and successful configuration backup/health report. The USB backup HDD's **20 reallocated sectors** and approximately **70% root disk usage** remain monitoring concerns; independent external access verification is outstanding. [Read the maintenance record](maintenance/ubuntu-docker-maintenance-2026-12-21.md).
+
+**Project accounting remains 38/53 — 71.7% software completed.** #77 is already registered as Planned. No new project ID, completed item, licensing decision, production deployment or public repository was created by this documentation.
+
 ## Technical skills demonstrated
 
 | Area | Hands-on examples |

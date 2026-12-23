@@ -1,0 +1,110 @@
+# Immich Re-upload Guard — Problem Investigation and Feasibility Plan
+
+**Research checkpoint:** December 22, 2026  
+**Roadmap project:** [#77 — Immich Re-upload Guard](PROJECT-STATUS.md#77-immich-re-upload-guard)  
+**Status:** **Planned; research and controlled reproduction only. No implementation, separate repository, public release or production deployment.**  
+**Target feasibility start:** January 4, 2027. **Difficulty:** 9/10 from the December 22 Build handoff. **Initial effort:** 12–22 hours (Build estimate); the earlier Roadmap entry lists 6–10 hours subject to feasibility. Estimates need reconciliation before committing to a delivery plan.
+
+## Problem
+
+When an asset is intentionally **permanently deleted from Immich**, but the original file remains on an iPhone in an enabled backup library, the mobile backup may upload the exact same content again. The returned item can have a **new Immich asset ID**, so simply remembering the old asset ID cannot reliably identify the previously excluded content.
+
+The desired behavior is **not** to delete the phone's original, silently stop all backups, or force the user to archive unwanted photos indefinitely. The desired behavior is an explicit, reversible way to keep deliberately excluded content out of Immich while allowing legitimate new photos and videos to back up normally.
+
+## Controlled reproductions — December 20–21, 2026
+
+The operator conducted controlled HEIC and PNG deletion/archiving comparisons:
+
+| Local test asset | Controlled action | Observed server behavior |
+| --- | --- | --- |
+| `IMG_9074.HEIC` | Permanent deletion | **Re-uploaded**, with a **different asset ID** |
+| `IMG_9075.HEIC` | Archive control | **Original asset ID retained** |
+| `IMG_9081.PNG` | Permanent deletion | **Re-uploaded**, with a **different asset ID** |
+| `IMG_9080.PNG` | Archive control | **Original asset ID retained** |
+
+**Checksum observation:** The re-uploaded files retained their original content checksums even though their server asset identifiers changed. Thus, **content identity was preserved, asset identity was not**. These checks demonstrate the reproducible symptom on the tested setup; they do **not** establish every code path involved, prove feasibility of intercepting uploads, or identify the cause of all historic duplicates.
+
+Only sanitized test filenames are shown. Actual asset IDs, private user identifiers, checksum values, tokens and photo contents are intentionally omitted.
+
+## Relationship to existing album automation
+
+| Existing tool | Operational function | What it does not currently solve |
+| --- | --- | --- |
+| Burst Review V2 | Find/organize likely burst photos into review workflows | Prevent uploads of intentionally deleted content |
+| Screenshot Review | Find/organize screenshot assets in Immich | Remember a deleted original across future new asset IDs |
+| TikTok Review | Find/organize TikTok video assets | Control mobile backup upload eligibility |
+
+**December 21 album-state snapshot** (dated verification, not live):
+
+| Review album | Total | Timeline | Archived | Trashed |
+| --- | ---: | ---: | ---: | ---: |
+| Burst Review | 93 | 93 | 0 | 0 |
+| Screenshot Review | 435 | 434 | 1 | 0 |
+| TikTok Review | 131 | 131 | 0 | 0 |
+| **Total** | **659** | **658** | **1** | **0** |
+
+These tools **curate existing assets**. Re-upload Guard would need to maintain **intentional-exclusion state**, distinguish newly uploaded content, and safely enforce or communicate exclusions. Deployment must not interfere with any existing album workflow.
+
+## Conceptual architecture — unproven integration
+
+```text
+iPhone mobile backup attempt
+             |
+             v
+   [Potential supported integration point — NOT ESTABLISHED]
+             |
+    Compare content identity against
+  authenticated, account-scoped exclusion registry
+            / \
+           /   \
+  Previously     New legitimate
+  excluded       content
+     |              |
+  Prevent new    Continue normal
+  server copy    Immich backup
+     |
+  Explicit, reversible exclusion + audit trail
+```
+
+**This is a design goal, not a working proxy, Immich plugin, upload interception layer or validated API.** Content checksums alone cannot prove intentional deletion. A safe solution needs authenticated user intent and must avoid classifying benign checksum collisions, intentional restores, and cross-account duplicates incorrectly.
+
+## Before writing software — upstream-first research
+
+Community interest predates this project. Relevant upstream discussions include:
+
+- [Discussion #4282 — Avoid resyncing if deleted manually](https://github.com/immich-app/immich/discussions/4282) (request history from 2023).
+- [Discussion #5935 — Optionally prevent photos reuploads after deletion](https://github.com/immich-app/immich/discussions/5935).
+- [Discussion #22507 — Do not automatically re-upload photos deleted via Web UI](https://github.com/immich-app/immich/discussions/22507).
+- [Issue #23897 — Mobile backup re-uploads deleted duplicates](https://github.com/immich-app/immich/issues/23897).
+- [PR #29922 — remote trash/restore synchronization](https://github.com/immich-app/immich/pull/29922).
+- [PR #30275 — remote deletion review mode](https://github.com/immich-app/immich/pull/30275).
+
+The December 22 Build research handoff reported the last two PRs **open at its checkpoint**. Their merge status, API effects and whether they meet the precise *keep the iPhone original, exclude only Immich* requirement must be rechecked **before implementation**. Nearby upstream features may synchronize deletion to the device, which is **not** acceptable for this project's preservation requirement.
+
+### Decision gates
+
+1. Recheck upstream proposals, merged changes, mobile/server versions and available officially supported extension points.
+2. Determine whether built-in behavior already safely meets all requirements. **Stop independent development if a satisfactory solution exists.**
+3. Consider contributing a fix to Immich first if upstream integration is safer and welcomed.
+4. If an independent tool is justified, create a test-only feasibility spike, with no production upload changes or database schema edits.
+5. Test prevention of repeat uploads **without** false-success backup reporting or infinite retries, and verify legitimate uploads, account isolation, manual allowlisting, restarts and rollback.
+6. Only after architecture and test results, decide whether a **separate public repository** and community release are appropriate.
+
+## Proposed open-source publication
+
+A **separate repository** named `Thait97/immich-reupload-guard` is proposed but **not created**. A future implementation would need source and automated tests, installation/Compose examples, supported versions, changelog, security and contribution policy, documentation and explicitly reviewed licensing.
+
+**Proposed copyright notice for original eligible work:** © 2027 Thai Gia Tran. **License not selected.** AGPL-3.0 has been proposed, particularly for a derivative of Immich source; for wholly independent work, AGPL-3.0 or MIT can be assessed after architecture selection. All applicable original copyright and third-party licenses must be preserved; the project must be clearly labeled **unofficial**.
+
+## Safety, release and portfolio boundaries
+
+- Preserve photos on the phone; never automatically delete local originals.
+- No real-world uploads may be blocked or reported as safely backed up until independently verified behavior is established.
+- No direct production database schema modifications, destructive operations, unreviewed proxies or new services are authorized.
+- Keep all existing album automations, backups and rollback mechanisms unchanged.
+- Do not publish user data, checksums, asset IDs, private paths, credentials or screenshots with sensitive information.
+- **Status remains Planned.** Progress on research is **not** a completed software implementation.
+
+**Portfolio narrative:** Controlled reproduction → content-vs-asset identity insight → upstream research → API and safety feasibility → tested design → potential open-source contribution. This shows software engineering discipline **without claiming the unbuilt tool exists**.
+
+[Master project status](PROJECT-STATUS.md#77-immich-re-upload-guard) · [Album automation publication assessment](../automation/album-automations-publication-readiness.md) · [Open Source R&D](OPEN-SOURCE-RESEARCH-DEVELOPMENT.md).

@@ -3,6 +3,12 @@
 **Status:** Migration deployed and initial application/functionality checks passed on December 19, 2026. Subsequent scheduled automation compatibility and selected post-migration cleanup remain **open**.  
 **Scope:** In-place Immich application upgrade with preserved PostgreSQL and Valkey major versions. No host reboot or Docker pruning.
 
+## Subsequent maintenance checkpoint — December 21, 2026
+
+Following this **December 19** v4.0.0 migration, a separately documented maintenance session updated Immich to **v4.0.1** and Pi-hole components. This report remains the historical v4.0.0 migration evidence; it is **not** an assertion that v4.0.0 is the latest deployed version.
+
+[December 21 verification and remaining SMART/storage concerns](ubuntu-docker-maintenance-2026-12-21.md).
+
 ## Change objective and background
 
 Upgrade Immich Server and Machine Learning from **v3.4.2 to v4.0.0** while protecting existing originals, database state, configuration and rollback options. This change is distinct from a PostgreSQL major-version upgrade.

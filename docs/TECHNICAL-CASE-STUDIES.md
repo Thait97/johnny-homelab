@@ -2,6 +2,24 @@
 
 Selected projects from a personally operated Linux homelab. Each entry links to deeper evidence and identifies the tested scope and untested limitations. These are **personal infrastructure projects**, not claims of enterprise production experience.
 
+## December 20–21 — Immich re-upload behavior: controlled HEIC and PNG experiments (Project #77)
+
+**Problem:** An iPhone can retain intentionally deleted content and later upload it back to Immich, even after permanent server deletion. The user wants to keep original photos on the phone without using archiving as a permanent workaround.
+
+**Controlled findings:** `IMG_9074.HEIC` and `IMG_9081.PNG` returned with **new server asset IDs** after permanent deletion; their original content checksums matched. Archived controls `IMG_9075.HEIC` and `IMG_9080.PNG` retained their IDs. **Content checksums can recognize identical bytes across server IDs**, but they do not by themselves establish intentional exclusion or how mobile uploads could be intercepted.
+
+**Next design decision:** Research upstream Immich improvements first and evaluate authenticated, account-scoped, reversible protection that will never falsely report a blocked upload as a safe backup. **No interception mechanism, production tool, separate repository or license is established yet.** Status: **Planned**, target feasibility research January 4, 2027. No completion credit.
+
+[Full test evidence and upstream research](immich-reupload-guard-research.md) · [Project #77](PROJECT-STATUS.md#77-immich-re-upload-guard)
+
+## December 21 — Production review automations and maintenance
+
+**Album automation snapshot:** Burst Review **93**, Screenshot Review **435** and TikTok Review **131** = **659**, with 658 timeline items, one archived, none trashed. These three workflows organize assets already in Immich; they are **not** re-upload protections. Proposed public-source packaging has not been approved or tested outside the homelab.
+
+**Maintenance:** Immich **v4.0.1**, Pi-hole Core/Web/FTL **6.7/6.6.2/6.9.1**, five APT updates installed, 9 containers running, 10/10 monitors UP and zero failed systemd services at the dated checkpoint. **USB backup HDD SMART caution (20 known reallocated sectors)** persists; root filesystem about 70% used and independent off-LAN verification unknown. A successful configuration backup at this snapshot is not sufficient alone to close all #62 acceptance gates.
+
+[Automation publication readiness](../automation/album-automations-publication-readiness.md) · [December 21 maintenance log](../maintenance/ubuntu-docker-maintenance-2026-12-21.md) · [Open Source R&D](OPEN-SOURCE-RESEARCH-DEVELOPMENT.md)
+
 ## December 19 — Unattended Daily Health Reporting (Project #76)
 
 **Challenge:** Provide a dependable daily health assessment without a MacBook being online.

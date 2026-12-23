@@ -124,6 +124,16 @@ Immich is also protected by a separate backup process using another physical dri
 
 The [November 10 upgrade case study](../troubleshooting/immich-3.4.0-ghcr-ipv6-2026-11-10.md) documents resolution of an IPv6-related GHCR image-pull failure; IPv6 was restored after upgrading and four Immich containers were healthy at verification.
 
+## December 21, 2026 — Subsequent application and automation snapshot
+
+After the December 19 controlled v4 migration, the December 21 maintenance checkpoint reported **Immich v4.0.1** (Server and Machine Learning v4.0.0 were the earlier migration checkpoint). Pi-hole **Core 6.7, Web 6.6.2 and FTL 6.9.1**, **nine production containers running** and **10/10 Uptime Kuma monitors UP** were reported. **Five Ubuntu APT updates** had been installed; zero remaining APT/Docker updates and zero failed systemd services were reported. This is a **historical operating snapshot**; the version state below in older sections is retained as historical evidence where dated.
+
+Three separate existing Immich review automations (Burst, Screenshot and TikTok) were verified with **659 total review-album entries** on December 21; these curation workflows do not implement mobile re-upload blocking. [Automation suite and publication assessment](../automation/album-automations-publication-readiness.md).
+
+A proposed **Immich Re-upload Guard** (#77) remains **Planned**, separate from production. Its only confirmed output is controlled December 20–21 reproduction of same-checksum photo re-uploads under new asset IDs. No proxy, filter or registry has been deployed. [Research and safety boundaries](../docs/immich-reupload-guard-research.md).
+
+**Remaining observations:** USB backup HDD SMART CAUTION with 20 known reallocated sectors; root storage approximately **70%** used; external remote-access verification unknown. [Maintenance record](../maintenance/ubuntu-docker-maintenance-2026-12-21.md).
+
 ## December 19, 2026 — Current production state and new automation layers
 
 The December 19 operator handoff documents **Immich Server and Machine Learning v4.0.0** on Ubuntu with **PostgreSQL 14.19 and Valkey 9 unchanged**, all **four Immich containers healthy**, nine total containers running, and confirmed user-facing application functionality. Netdata user package is **2.13.1** and the NVIDIA GTX 1650 driver is **620.73.04**. This is a **dated verified state** and not an assertion of continuously live health.

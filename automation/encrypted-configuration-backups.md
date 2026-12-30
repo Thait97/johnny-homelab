@@ -3,6 +3,12 @@
 **Status: Deployed — Pending Verification**, as recorded in the December 19, 2026 Roadmap handoff. **Do not mark complete** until actual scheduled and production-archive restore evidence satisfies all open acceptance gates.  
 **Purpose:** Securely preserve recoverable system, automation and Docker deployment configuration using encrypted, integrity-checked archives without publishing sensitive configuration contents.
 
+## December 29 operational follow-up — not closure evidence
+
+The Build handoff reported a **successful manual configuration backup service run** ending **20:05:19 PST** with exit status **0**. This is evidence of operational execution; it does **not** independently establish that the final production archive was restored on a separate MacBook, that all destination archives and v4 configuration manifests were compared, or that failure-reporting/storage-boundary completion gates were fully closed.
+
+**Official status remains Pending Verification** unless the Roadmap later supplies completion evidence. [December 29 maintenance](../maintenance/ubuntu-docker-maintenance-2026-12-29.md).
+
 ## Why this project matters
 
 A homelab can contain irreplaceable service configurations, monitoring rules and deployment metadata. Recovering data files alone does not necessarily recreate applications or system settings. Configuration archives provide a separate restoration layer complementary to existing Immich media backups, PostgreSQL backups and future full-host recovery exercises.

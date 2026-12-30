@@ -1,10 +1,20 @@
 # Johnny's Homelab — Project Status & Roadmap
 
-**Last updated:** December 21, 2026 (#77 registered; software 38/53 — 71.7%)
+**Last updated:** December 29, 2026 (operational evidence added; statuses unchanged; software 38/53 — 71.7%)
 **Repository:** [Thait97/johnny-homelab](https://github.com/Thait97/johnny-homelab)  
 **Purpose:** Single authoritative register for software and hardware project IDs, statuses, evidence, dependencies and acceptance criteria. [Software dashboard](SOFTWARE-ROADMAP.md) · [Hardware dashboard](HARDWARE-ROADMAP.md).
 
 > **Evidence boundary:** Statuses reflect repository documentation and supplied build handoffs, not live inspection of the Ubuntu server, Mac or NAS. **Last verified** means the last dated evidence in the documentation, not the date this page was written. When a design was only discussed, the entry says **Not verified**. Unproven CAD, purchases and scheduled jobs are not marked complete.
+
+## December 22–29 operational handoff — documentation-only reconciliation
+
+The December 29 Build handoff adds **six read-only Immich re-upload observations**, a December 27 successful weekly backup with deliberate Immich stop/start and a roughly one-minute monitoring timeout, and December 29 Ubuntu/NVIDIA/OpenGym maintenance. The checksum comparison reported **511 matching current album entries** but does **not** yet prove one-to-one replacement of all baseline originals. Development of #77 remains **Planned** for January 4, 2027.
+
+**Verified December 29 maintenance snapshot:** kernel 7.0.0-56, NVIDIA 620.85.02, nine containers running, ten monitors UP, zero failed systemd units, root SSD 71% used, and backup HDD SMART caution with 20 stable reallocated sectors. Manual configuration backup and health-report jobs succeeded; renewed ntfy delivery and OpenGym user-data verification remain outstanding.
+
+[Immich re-upload longitudinal research](immich-reupload-guard-research.md) · [December 27 backup timing investigation](../troubleshooting/immich-backup-timeout-2026-12-27.md) · [December 29 maintenance](../maintenance/ubuntu-docker-maintenance-2026-12-29.md) · [GHCR incident](../troubleshooting/ghcr-ipv6-download-failure-2026-12-29.md).
+
+**Project statuses and original milestone dates are unchanged by this documentation-only handoff.** All Phase 2 implementation credit remains governed by verified completion gates, not incident write-ups.
 
 ## Portfolio progress at a glance
 

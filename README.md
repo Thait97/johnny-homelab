@@ -87,6 +87,18 @@ After comparing package plans, the GTX 1650 was migrated from Nouveau to **NVIDI
 
 **Project accounting remains 38/53 — 71.7% software completed.** #77 is already registered as Planned. No new project ID, completed item, licensing decision, production deployment or public repository was created by this documentation.
 
+## December 22–29, 2026 — Controlled upgrades, backup investigation and Immich research
+
+**Immich Re-upload Guard (#77) remains Planned.** Six read-only research observations compared the **December 18 baseline of 511 album entries** (93 Burst, 418 Screenshot) against current album membership and original checksums. On **December 29**, Burst **101**, Screenshot **468**, TikTok **152** totaled **721 album memberships**; **511 current entries matched baseline checksums under different asset IDs**. That count **does not yet prove one-to-one replacement of all 511 originals**. Additional uniqueness, duplicate-match and original-ID checks are still required. Development is targeted for **January 4, 2027 at 7 PM PST**, not a guaranteed release. [Investigation and six-date data](docs/immich-reupload-guard-research.md).
+
+**December 27 weekly Immich backup:** Successful **03:00–03:31:57** scheduled run included an intentional Immich stop/start for final consistency. Uptime Kuma recorded an approximately **60-second timeout** and eventual recovery. The monitoring recovery timestamp precedes the recorded container restart, so **exact application downtime remains uncertain**; there was no documented OOM kill or required firewall change. [Backup incident investigation](troubleshooting/immich-backup-timeout-2026-12-27.md).
+
+**December 29 controlled maintenance:** 27 APT updates addressed; active Ubuntu kernel upgraded **7.0.0-48 → 7.0.0-56**, NVIDIA **620.73.04 → 620.85.02**, with older kernels and rollback assets retained. A temporary **hostname-specific IPv4 registry-download override**, subsequently removed, allowed the OpenGym web/API image update after intermittent GHCR IPv6 resets. The web and API containers were healthy and returned HTTP 200; **manual verification of existing OpenGym user data remains open**. [Maintenance report](maintenance/ubuntu-docker-maintenance-2026-12-29.md) · [GHCR incident](troubleshooting/ghcr-ipv6-download-failure-2026-12-29.md).
+
+**Dated final health check:** **9/9 Docker containers running, 10/10 Uptime Kuma UP, zero pending APT/Docker updates, zero failed systemd units, Immich API and GPU functional**. Root SSD **71% used (27 GiB free)**; photo HDD **35% (573 GiB free)**; backup HDD **13% (762 GiB free)**. The backup HDD retains a **SMART caution: 20 unchanged reallocated sectors**. Manual configuration-backup and health-report services exited successfully at **20:05:19** and **20:05:37 PST**; **fresh ntfy phone delivery was not independently reverified**.
+
+**Administrative software progress remains 38/53 — 71.7%**. No new project completion credit, hardware purchase, new repository or public release is claimed from this documentation.
+
 ## Technical skills demonstrated
 
 | Area | Hands-on examples |

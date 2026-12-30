@@ -2,6 +2,12 @@
 
 **Skills demonstrated:** Linux | Bash | rsync | systemd | Storage | Backup design | Verification
 
+## December 27, 2026 — Genuine weekly backup and brief monitoring interruption
+
+The December 27 scheduled Sunday backup began at **03:00 PST**, ended successfully at **03:31:57**, and intentionally stopped Immich during the final consistency sync before restoring service. Uptime Kuma recorded a timeout at **03:29:59** and recovery at **03:30:59**; separate container logs show startup at **03:31:24** and API initialization at **03:31:30**. **The apparently earlier monitoring recovery means exact application downtime cannot be derived from these timestamps.**
+
+The backup's **90-day retention logic remained configured**. Inspected integrity batches showed no missing files; all ten monitors later returned UP. UFW logged blocked monitor-origin traffic in the maintenance window, but no OOM kill was indicated and no firewall/backup script changes were needed. Backup-aware Uptime Kuma maintenance handling is a **future idea, not implemented**; it must not hide genuine failures. [Incident investigation](../troubleshooting/immich-backup-timeout-2026-12-27.md).
+
 ## Current backup design — verified December 13, 2026
 
 **#50 90-day retention: Completed December 13 (implemented December 11).** The genuine Sunday full-library backup ran **03:00:02–03:32:54 PST** successfully, with `-mtime +90` confirmed. November 8 and November 10 retained folders were preserved, a December 13 retention directory was created, the persistent completion timestamp recorded, and the safety validator passed. Prior isolated boundary tests passed. **No actual expiry of an age-eligible directory after >90 days has yet been observed.**

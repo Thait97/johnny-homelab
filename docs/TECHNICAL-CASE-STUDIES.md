@@ -2,6 +2,16 @@
 
 Selected projects from a personally operated Linux homelab. Each entry links to deeper evidence and identifies the tested scope and untested limitations. These are **personal infrastructure projects**, not claims of enterprise production experience.
 
+## December 22–29 — Production maintenance, backup downtime and read-only re-upload research
+
+**Controlled Immich album research:** Six read-only comparisons of December 18 baseline checksums against current Immich album entries produced **511 matching current entries under changed asset IDs** at each observation. The December 29 review albums held **721 memberships** (Burst 101, Screenshot 468, TikTok 152), versus **672 on December 22**. Baseline one-to-one matching is **not verified**; investigate unique checksum cardinality, duplicates and original IDs before claiming a 100% replacement rate. [Research method and full dates](immich-reupload-guard-research.md).
+
+**Sunday December 27:** A successful weekly backup deliberately paused Immich during its final sync. Uptime Kuma logged a one-minute availability alert. The monitoring recovery timestamp and recorded container start are out of order, leaving exact app downtime unresolved. [Detailed analysis](../troubleshooting/immich-backup-timeout-2026-12-27.md).
+
+**December 29 maintenance:** 27 pending APT upgrades addressed, active kernel **7.0.0-56**, NVIDIA driver **620.85.02** after controlled reboot; a transient NVML version mismatch resolved post-reboot. GHCR IPv6 image-transfer resets required a **temporary, automatically restored hostname-specific IPv4 override** to pull OpenGym web/API images; rollback images, persistent storage and a recovery archive were protected. **9/9 containers** and **10/10 monitors** UP after deployment, but **existing OpenGym user data remains unverified manually**. [Full maintenance](../maintenance/ubuntu-docker-maintenance-2026-12-29.md) · [Registry incident](../troubleshooting/ghcr-ipv6-download-failure-2026-12-29.md).
+
+**Residual risks:** USB backup HDD 20 reallocated sectors; root disk 71%; no independent confirmation of refreshed ntfy delivery. These are point-in-time findings, not a claim that the infrastructure has no warnings. [Project register](PROJECT-STATUS.md).
+
 ## December 20–21 — Immich re-upload behavior: controlled HEIC and PNG experiments (Project #77)
 
 **Problem:** An iPhone can retain intentionally deleted content and later upload it back to Immich, even after permanent server deletion. The user wants to keep original photos on the phone without using archiving as a permanent workaround.

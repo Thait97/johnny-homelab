@@ -106,6 +106,12 @@ The original December 18/19 items in the preceding section were written **before
 - **December 19 after 15:10 PST:** review telemetry and logs over the 48-hour observation period, accounting for any intervening reboot or missing logs. Reverify services, timers, backups and alerts. If errors recur, investigate driver/power/PCIe/hardware causes and review rollback options; do not assume hardware failure or permanent resolution.
 - Defer unrelated production updates during the observation window where practical. Preserve prior kernels and rollback artifacts.
 
+## December 29 follow-up — New Ubuntu kernel and NVIDIA driver
+
+During the December 29 controlled maintenance window, the active Ubuntu kernel advanced to **7.0.0-56-generic** and NVIDIA driver to **620.85.02**. A temporary NVIDIA NVML driver/library mismatch after package installation was addressed by a **controlled reboot**, after checking matching driver module and boot files. New telemetry reported approximately **27°C**, scheduled GPU monitoring resumed, and **no new GPU kernel errors were reported** at the check.
+
+Previous kernels were retained, and no autoremove was performed. This follow-up neither proves physical GPU health nor reinterprets the original December 17 Nouveau root cause. [December 29 maintenance](../maintenance/ubuntu-docker-maintenance-2026-12-29.md).
+
 ## Related public reports
 
 These contain similar symptoms/signatures; they do not establish this host's root cause.

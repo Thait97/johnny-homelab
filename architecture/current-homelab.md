@@ -124,6 +124,16 @@ Immich is also protected by a separate backup process using another physical dri
 
 The [November 10 upgrade case study](../troubleshooting/immich-3.4.0-ghcr-ipv6-2026-11-10.md) documents resolution of an IPv6-related GHCR image-pull failure; IPv6 was restored after upgrading and four Immich containers were healthy at verification.
 
+## December 29, 2026 — Latest observed infrastructure state
+
+The December 29 Build maintenance handoff reports **Ubuntu kernel 7.0.0-56-generic** and NVIDIA **620.85.02** after controlled reboot. Immich API and GPU functionality passed the immediate checks; **nine containers were running**, **10 Uptime Kuma monitors were UP**, and **zero failed systemd services or pending APT/Docker updates** were reported. This is a dated snapshot rather than an assertion of live health.
+
+**OpenGym** web and API images were updated together with preserved rollback tags and a consistent application storage backup. Both containers were healthy, but **manual prior-user-data validation is pending**. Temporary GHCR download hostname override was removed; no lasting change to IPv6, DNS or UFW. [Maintenance details](../maintenance/ubuntu-docker-maintenance-2026-12-29.md).
+
+**Storage:** Root SSD **71% used / 27 GiB available**; photo HDD **35% / 573 GiB available**; backup HDD **13% / 762 GiB available**. Backup HDD SMART caution persists at **20 unchanged reallocated sectors**. Weekly backup verified December 27 with a deliberate Immich service pause; [timing analysis](../troubleshooting/immich-backup-timeout-2026-12-27.md).
+
+The read-only [Immich re-upload study](../docs/immich-reupload-guard-research.md) records **six baseline comparisons** through December 29. **Re-upload Guard (#77) is planned, not deployed**.
+
 ## December 21, 2026 — Subsequent application and automation snapshot
 
 After the December 19 controlled v4 migration, the December 21 maintenance checkpoint reported **Immich v4.0.1** (Server and Machine Learning v4.0.0 were the earlier migration checkpoint). Pi-hole **Core 6.7, Web 6.6.2 and FTL 6.9.1**, **nine production containers running** and **10/10 Uptime Kuma monitors UP** were reported. **Five Ubuntu APT updates** had been installed; zero remaining APT/Docker updates and zero failed systemd services were reported. This is a **historical operating snapshot**; the version state below in older sections is retained as historical evidence where dated.

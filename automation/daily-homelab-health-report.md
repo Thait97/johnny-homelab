@@ -4,6 +4,10 @@
 **First scheduled verification:** December 19, **7:00:00–7:00:22 PM PST**, duration **21.718 seconds**.  
 **Project:** [#76 in the authoritative register](../docs/PROJECT-STATUS.md#76-automated-daily-homelab-health-report) · **Cost:** $0 additional spending.
 
+## December 29 scheduled-service recheck
+
+A manually triggered production health-report service completed at **20:05:37 PST**, with exit code **0**, during the maintenance verification. **Refreshed ntfy notification delivery was not independently confirmed** by the Build handoff. This is an operational follow-up, not evidence that the 90-day archive retention has already naturally expired. [Maintenance record](../maintenance/ubuntu-docker-maintenance-2026-12-29.md).
+
 ## Problem and objective
 
 A manual Ansible health check that requires an available MacBook cannot reliably produce a fixed-time unattended evening report. The project moves scheduled **read-only** health assessment onto the Ubuntu production host while preserving the existing manual Ansible workflow. The goal is to surface a concise phone-readable health assessment with complete archived execution evidence, rather than to automatically repair or upgrade production systems.

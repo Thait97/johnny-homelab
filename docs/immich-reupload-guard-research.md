@@ -1,6 +1,6 @@
 # Immich Re-upload Guard — Problem Investigation and Feasibility Plan
 
-**Research checkpoint:** December 22, 2026  
+**Research checkpoints:** December 22 and December 29, 2026  
 **Roadmap project:** [#77 — Immich Re-upload Guard](PROJECT-STATUS.md#77-immich-re-upload-guard)  
 **Status:** **Planned; research and controlled reproduction only. No implementation, separate repository, public release or production deployment.**  
 **Target feasibility start:** January 4, 2027. **Difficulty:** 9/10 from the December 22 Build handoff. **Initial effort:** 12–22 hours (Build estimate); the earlier Roadmap entry lists 6–10 hours subject to feasibility. Estimates need reconciliation before committing to a delivery plan.
@@ -10,6 +10,56 @@
 When an asset is intentionally **permanently deleted from Immich**, but the original file remains on an iPhone in an enabled backup library, the mobile backup may upload the exact same content again. The returned item can have a **new Immich asset ID**, so simply remembering the old asset ID cannot reliably identify the previously excluded content.
 
 The desired behavior is **not** to delete the phone's original, silently stop all backups, or force the user to archive unwanted photos indefinitely. The desired behavior is an explicit, reversible way to keep deliberately excluded content out of Immich while allowing legitimate new photos and videos to back up normally.
+
+## December 22–29 — Read-only longitudinal album comparison
+
+This is an **extension of the original December 20–21 controlled HEIC/PNG experiment**, not a claim that the proposed Re-upload Guard software has been built.
+
+### December 18 original comparison baseline
+
+| Album | Original entries |
+| --- | ---: |
+| Burst Review | **93** |
+| Screenshot Review | **418** |
+| **Original total** | **511** |
+
+TikTok Review did not have a matching original comparison baseline, so new TikTok album entries cannot be classified using the same December 18 sample.
+
+### Six read-only recorded observations
+
+| Date (2026) | Burst | Screenshot | TikTok | Combined album memberships | Matching current entries* |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Dec 22 | 93 | 447 | 132 | **672** | **511** |
+| Dec 23 | 93 | 447 | 133 | **673** | **511** |
+| Dec 25 | 101 | 459 | 140 | **700** | **511** |
+| Dec 26 | 101 | 462 | 148 | **711** | **511** |
+| Dec 27 | 101 | 464 | 149 | **714** | **511** |
+| Dec 29 | 101 | 468 | 152 | **721** | **511** |
+
+*The provided research script reports the number of **current matching album entries whose checksum is in the original comparison set and whose asset ID differs**, not proof of an independently verified unique replacement for **every one** of the 511 historical records.*
+
+**Calculated comparisons:**
+
+- December 29 Burst + Screenshot = **101 + 468 = 569** current entries.
+- **569 − 511 = 58** additional entries outside the reported matching count; this is a count difference, **not a proof that all 58 are distinct newly uploaded photos**.
+- Combined album memberships increased **721 − 672 = 49** between December 22 and December 29.
+- All six runs reportedly completed as **read-only** comparison operations; no asset deletion, album changes or production database writes were authorized.
+
+### Method and evidence ceiling
+
+Python reads the original CSV baseline and compares it with PostgreSQL-backed Immich album membership, server asset IDs and content checksums. The database query was run with **read-only transaction settings**. Only aggregate counts are published here; raw checksums, personal filenames, asset IDs, database connection details and credentials are excluded.
+
+The current procedure can overstate one-to-one baseline coverage if multiple current entries share a checksum or if an original ID remains active elsewhere. Before publishing a claim such as "100% of the original photos were re-uploaded," independently verify **unique original/current checksum counts, one-to-one join cardinality, duplicate-match cases, original asset existence, and content outside these albums**. The observed 511 count should be phrased as **511 matching current entries** until that audit is complete.
+
+### Development direction as of December 29
+
+The working name in the latest Build handoff is **Immich Re-upload Protection**; the authoritative Roadmap ID remains **#77 — Immich Re-upload Guard**. These are **names for the same proposed workstream, not two separate projects**.
+
+**Planned start:** **January 4, 2027, 7:00 PM PST**. This is a research/development target, **not a guaranteed release date**.
+
+Proposed steps: upstream compatibility review, requirements and reversible checksum registry design, read-only Python prototype, automated isolated tests, assessment of true upload prevention versus post-upload detection/remediation, dry-run and rollback controls, documentation, and potential independent open-source release after separate approval.
+
+**No live upload filter, server-side prevention, private database schema change, photo deletion or public repository creation has been established.** Protect iPhone originals and existing album automations.
 
 ## Controlled reproductions — December 20–21, 2026
 

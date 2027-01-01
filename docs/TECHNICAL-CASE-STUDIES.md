@@ -2,6 +2,14 @@
 
 Selected projects from a personally operated Linux homelab. Each entry links to deeper evidence and identifies the tested scope and untested limitations. These are **personal infrastructure projects**, not claims of enterprise production experience.
 
+## January 1, 2027 — First independent software-development milestone (#77)
+
+**Local Prototype V0.1** began **January 1**, three days before the January 4 target, after completing the December checksum investigation. The final January 1 research snapshot contained **733 album memberships** across Burst (101), Screenshot (474), TikTok (158); **511 matching current Burst/Screenshot entries** under new asset IDs were reported against the December 18 baseline (the method does **not** establish individual one-to-one matching for every historic entry).
+
+**Developer-reported implementation:** Five Python checksum-history helpers, JSON persistence, isolated temporary-directory fixtures and synthetic tests (**5/5 functions and 10/10 assertions passed**); four local Git commits in a separate unpublished repository. No Immich API integration, production deployment, actual re-upload blocking, public code or live-media testing exists. Estimated **28% engineering progress** is subjective, not official verified project completion.
+
+[Development Day 1 journal](development/immich-reupload-day-01.md) · [Research report](immich-reupload-guard-research.md) · [Master #77](PROJECT-STATUS.md#77-immich-re-upload-guard).
+
 ## December 22–29 — Production maintenance, backup downtime and read-only re-upload research
 
 **Controlled Immich album research:** Six read-only comparisons of December 18 baseline checksums against current Immich album entries produced **511 matching current entries under changed asset IDs** at each observation. The December 29 review albums held **721 memberships** (Burst 101, Screenshot 468, TikTok 152), versus **672 on December 22**. Baseline one-to-one matching is **not verified**; investigate unique checksum cardinality, duplicates and original IDs before claiming a 100% replacement rate. [Research method and full dates](immich-reupload-guard-research.md).

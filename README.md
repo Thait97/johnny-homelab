@@ -73,11 +73,11 @@ After comparing package plans, the GTX 1650 was migrated from Nouveau to **NVIDI
 
 **At the December 19 checkpoint, master progress was 38/52 software projects — 73.1%**, including Phase 1 **36/36** and Phase 2 **2/16**. Hardware remains a separate 24-project inventory.
 
-**December 21 — Planned re-upload protection (#77):** Two controlled experiments reproduced deleted assets returning with new IDs and identical checksums. [Immich Re-upload Guard](docs/PROJECT-STATUS.md#77-immich-re-upload-guard) is scheduled for feasibility research January 4, 2027; no implementation or completion credit. Current software progress **38/53 (71.7%)**, Phase 2 **2/17**.
+**December 21 — Planned re-upload protection (#77):** Two controlled experiments reproduced deleted assets returning with new IDs and identical checksums. [Immich Re-upload Guard](docs/PROJECT-STATUS.md#77-immich-re-upload-guard) began local, API-free Python prototype development January 1, 2027 (earlier than the original January 4 target); no production deployment or completion credit. Current software progress **38/53 (71.7%)**, Phase 2 **2/17**.
 
 ## December 20–22 — Open-source development research and maintenance
 
-**Immich Re-upload Guard (#77) — Planned, not implemented.** Two controlled tests (HEIC and PNG, December 20–21) showed that an intentionally permanently deleted asset could return through mobile backup **under a new asset ID with the same content checksum**, while archived controls retained their asset IDs. The objective is reversible, account-safe exclusion that **keeps originals on the iPhone** and still backs up legitimate new assets. The proposed integration is **not yet validated**; first recheck upstream changes before attempting an independent tool. Feasibility research target: **January 4, 2027**. [Read the controlled-test and upstream research report](docs/immich-reupload-guard-research.md).
+**Immich Re-upload Guard (#77) — local prototype started January 1; not deployed.** Two controlled tests (HEIC and PNG, December 20–21) showed that an intentionally permanently deleted asset could return through mobile backup **under a new asset ID with the same content checksum**, while archived controls retained their asset IDs. The objective is reversible, account-safe exclusion that **keeps originals on the iPhone** and still backs up legitimate new assets. The proposed integration is **not yet validated**; first recheck upstream changes before attempting an independent tool. Original feasibility target: **January 4, 2027**; local development actually began **January 1, 2027**. [Read the controlled-test and upstream research report](docs/immich-reupload-guard-research.md).
 
 **Three private Immich album automations remain operational:** Burst Review V2, Screenshot Review and TikTok Review. Their **December 21 snapshot** contained **659 album entries**: 93 burst, 435 screenshots, 131 TikTok; 658 on the timeline, one archived and none trashed. Packaging them for community use would require source sanitization, safe configuration, tests, compatible Immich versions, licensing and external validation. **No standalone public release has been made.** [Read the publication-readiness assessment](automation/album-automations-publication-readiness.md).
 
@@ -89,7 +89,7 @@ After comparing package plans, the GTX 1650 was migrated from Nouveau to **NVIDI
 
 ## December 22–29, 2026 — Controlled upgrades, backup investigation and Immich research
 
-**Immich Re-upload Guard (#77) remains Planned.** Six read-only research observations compared the **December 18 baseline of 511 album entries** (93 Burst, 418 Screenshot) against current album membership and original checksums. On **December 29**, Burst **101**, Screenshot **468**, TikTok **152** totaled **721 album memberships**; **511 current entries matched baseline checksums under different asset IDs**. That count **does not yet prove one-to-one replacement of all 511 originals**. Additional uniqueness, duplicate-match and original-ID checks are still required. Development is targeted for **January 4, 2027 at 7 PM PST**, not a guaranteed release. [Investigation and six-date data](docs/immich-reupload-guard-research.md).
+**Immich Re-upload Guard (#77) remains Planned.** Six read-only research observations compared the **December 18 baseline of 511 album entries** (93 Burst, 418 Screenshot) against current album membership and original checksums. On **December 29**, Burst **101**, Screenshot **468**, TikTok **152** totaled **721 album memberships**; **511 current entries matched baseline checksums under different asset IDs**. That count **does not yet prove one-to-one replacement of all 511 originals**. Additional uniqueness, duplicate-match and original-ID checks are still required. The original development target was **January 4, 2027 at 7 PM PST**; local development began **January 1** instead. No release date is committed. [Investigation and six-date data](docs/immich-reupload-guard-research.md).
 
 **December 27 weekly Immich backup:** Successful **03:00–03:31:57** scheduled run included an intentional Immich stop/start for final consistency. Uptime Kuma recorded an approximately **60-second timeout** and eventual recovery. The monitoring recovery timestamp precedes the recorded container restart, so **exact application downtime remains uncertain**; there was no documented OOM kill or required firewall change. [Backup incident investigation](troubleshooting/immich-backup-timeout-2026-12-27.md).
 
@@ -98,6 +98,16 @@ After comparing package plans, the GTX 1650 was migrated from Nouveau to **NVIDI
 **Dated final health check:** **9/9 Docker containers running, 10/10 Uptime Kuma UP, zero pending APT/Docker updates, zero failed systemd units, Immich API and GPU functional**. Root SSD **71% used (27 GiB free)**; photo HDD **35% (573 GiB free)**; backup HDD **13% (762 GiB free)**. The backup HDD retains a **SMART caution: 20 unchanged reallocated sectors**. Manual configuration-backup and health-report services exited successfully at **20:05:19** and **20:05:37 PST**; **fresh ntfy phone delivery was not independently reverified**.
 
 **Administrative software progress remains 38/53 — 71.7%**. No new project completion credit, hardware purchase, new repository or public release is claimed from this documentation.
+
+## January 1, 2027 — Independent Python development begins
+
+**Immich Re-upload Protection (Roadmap #77): Local Prototype V0.1 created three days ahead of the January 4 target.** A separate **unpublished local Git repository** now contains five reusable checksum-history functions, JSON persistence and synthetic-data unit tests. The developer reported **5/5 test functions and 10/10 assertions passing**, four local Git commits and a clean working tree after a **3-hour, 6-minute** development session (11:46 AM–2:52 PM PST).
+
+**Research closeout (January 1):** Burst Review **101**, Screenshot Review **474**, TikTok Review **158** = **733 album memberships**. December 18 Burst/Screenshot baseline **511**; **511 matching current records** with old checksums and new asset IDs were reported. **Full one-to-one proof of original replacement remains limited by the existing comparison method.**
+
+**This is development progress, not a functional Immich upload blocker:** no live API connection, production media tests, file deletion, production deployment, released source or public independent repository. The ~**28% engineering estimate is subjective** and **not** the official roadmap completion metric.
+
+[Read Development Day 1 journal](docs/development/immich-reupload-day-01.md) · [Research methodology](docs/immich-reupload-guard-research.md) · [Master project #77](docs/PROJECT-STATUS.md#77-immich-re-upload-guard).
 
 ## Technical skills demonstrated
 

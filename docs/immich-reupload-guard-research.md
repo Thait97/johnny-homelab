@@ -1,9 +1,9 @@
 # Immich Re-upload Guard — Problem Investigation and Feasibility Plan
 
-**Research checkpoints:** December 22 and December 29, 2026  
+**Research checkpoints:** December 22, December 29, 2026 and January 1, 2027  
 **Roadmap project:** [#77 — Immich Re-upload Guard](PROJECT-STATUS.md#77-immich-re-upload-guard)  
-**Status:** **Planned; research and controlled reproduction only. No implementation, separate repository, public release or production deployment.**  
-**Target feasibility start:** January 4, 2027. **Difficulty:** 9/10 from the December 22 Build handoff. **Initial effort:** 12–22 hours (Build estimate); the earlier Roadmap entry lists 6–10 hours subject to feasibility. Estimates need reconciliation before committing to a delivery plan.
+**Status:** **Research closed and local checksum prototype V0.1 begun January 1; not integrated, publicly released or deployed.**  
+**Original target:** January 4, 2027; local prototype development actually began January 1. **Difficulty:** 9/10 from the December 22 Build handoff. **Initial effort:** 12–22 hours (Build estimate); the earlier Roadmap entry lists 6–10 hours subject to feasibility. Estimates need reconciliation before committing to a delivery plan.
 
 ## Problem
 
@@ -60,6 +60,21 @@ The working name in the latest Build handoff is **Immich Re-upload Protection**;
 Proposed steps: upstream compatibility review, requirements and reversible checksum registry design, read-only Python prototype, automated isolated tests, assessment of true upload prevention versus post-upload detection/remediation, dry-run and rollback controls, documentation, and potential independent open-source release after separate approval.
 
 **No live upload filter, server-side prevention, private database schema change, photo deletion or public repository creation has been established.** Protect iPhone originals and existing album automations.
+
+## January 1, 2027 — Final research checkpoint and prototype transition
+
+The research comparison period closed at approximately **11:35 AM PST**, before local independent Python development started at **11:46 AM**.
+
+| Review album | December 18 baseline | January 1 members | Reported content-match / changed-ID count |
+| --- | ---: | ---: | ---: |
+| Burst Review | 93 | 101 | **93** |
+| Screenshot Review | 418 | 474 | **418** |
+| TikTok Review | No baseline | 158 | Not measured |
+| **Total** | **511** | **733** | **511** |
+
+The number of matching current records remained **511** during repeated observations from December 22 through January 1. **This is not an independently verified one-to-one map of all historical asset records**, as discussed in the methodology limitations above. These experiments also do not conclusively establish an upstream Immich software defect.
+
+**Development status update:** The original January 4 start target was superseded by an actual **January 1 local Python prototype session**. Five checksum functions, JSON persistence and synthetic test coverage were reported, but **no Immich integration or prevention feature exists yet**. Details: [Day 1 development journal](development/immich-reupload-day-01.md). The underlying independent Git repo remains local and unpublished; licensing and a public release are still undecided.
 
 ## Controlled reproductions — December 20–21, 2026
 

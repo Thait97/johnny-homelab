@@ -1,6 +1,6 @@
 # Johnny's Homelab — Project Status & Roadmap
 
-**Last updated:** January 1, 2027 (local #77 prototype evidence added; statuses pending Roadmap reconciliation; software 38/53 — 71.7%)
+**Last updated:** January 1, 2027 (#77 local Prototype V0.1 reconciled to In Progress; software 38/53 — 71.7%)
 **Repository:** [Thait97/johnny-homelab](https://github.com/Thait97/johnny-homelab)  
 **Purpose:** Single authoritative register for software and hardware project IDs, statuses, evidence, dependencies and acceptance criteria. [Software dashboard](SOFTWARE-ROADMAP.md) · [Hardware dashboard](HARDWARE-ROADMAP.md).
 
@@ -8,7 +8,7 @@
 
 ## December 22–29 operational handoff — documentation-only reconciliation
 
-The December 29 Build handoff adds **six read-only Immich re-upload observations**, a December 27 successful weekly backup with deliberate Immich stop/start and a roughly one-minute monitoring timeout, and December 29 Ubuntu/NVIDIA/OpenGym maintenance. The checksum comparison reported **511 matching current album entries** but does **not** yet prove one-to-one replacement of all baseline originals. Development of #77 remains **Planned** for January 4, 2027.
+The December 29 Build handoff adds **six read-only Immich re-upload observations**, a December 27 successful weekly backup with deliberate Immich stop/start and a roughly one-minute monitoring timeout, and December 29 Ubuntu/NVIDIA/OpenGym maintenance. The checksum comparison reported **511 matching current album entries** but does **not** yet prove one-to-one replacement of all baseline originals. At that December 29 checkpoint, development of #77 was **Planned** for January 4, 2027; actual local development began January 1.
 
 **Verified December 29 maintenance snapshot:** kernel 7.0.0-56, NVIDIA 620.85.02, nine containers running, ten monitors UP, zero failed systemd units, root SSD 71% used, and backup HDD SMART caution with 20 stable reallocated sectors. Manual configuration backup and health-report jobs succeeded; renewed ntfy delivery and OpenGym user-data verification remain outstanding.
 
@@ -35,7 +35,7 @@ The December 29 Build handoff adds **six read-only Immich re-upload observations
 | **Phase 1 — Production Infrastructure** | **36** | **36** | **100%** 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩 |
 | **Phase 2 — Advanced Software & IT Operations** | **2** | **17** | **11.8%** 🟩🟨🟨🟨🟨🟨🟨🟨🟨🟨 |
 
-**Software goal:** **53/53 (100%)**, subject to actual project completion evidence. Phase 2 has two verified completions; remaining planned work is not deployed experience. [Software-only roadmap](SOFTWARE-ROADMAP.md).
+**Software goal:** **53/53 (100%)**, subject to actual project completion evidence. Phase 2 has two verified completions; remaining planned or in-progress work is not verified deployed experience. [Software-only roadmap](SOFTWARE-ROADMAP.md).
 
 ### Separate: Hardware and hardware-dependent roadmap
 
@@ -47,13 +47,13 @@ The December 29 Build handoff adds **six read-only Immich re-upload observations
 | --- | ---: |
 | **Total registered projects** | **77** |
 | Completed | 38 |
-| In Progress | 3 |
+| In Progress | 4 |
 | Pending Verification | 1 |
-| Planned | 21 |
+| Planned | 20 |
 | Research | 10 |
 | Blocked / On Hold | 4 |
 
-Counts derive from the 77 unique entries below: **53 software projects (38 completed, 14 planned, 1 pending verification)** plus **24 unfinished hardware-dependent projects**. No combined completion percentage is used as the primary milestone.
+Counts derive from the 77 unique entries below: **53 software projects (38 completed, 1 in progress, 13 planned, 1 pending verification)** plus **24 unfinished hardware-dependent projects**. No combined completion percentage is used as the primary milestone.
 
 **Historical checkpoint:** **36/60 — 60.0%**, achieved **December 13, 2026**, before Phase 2 expansion. This is preserved as an authentic dated milestone, not the current denominator.
 
@@ -150,7 +150,7 @@ Counts derive from the 77 unique entries below: **53 software projects (38 compl
 | [#74 — IT Service Desk and Incident Management](#74-it-service-desk-and-incident-management) | Planned | Medium | Not verified | Select sample help desk incidents and ticket fields; define severity and escalation. |
 | [#75 — DNS, HTTPS and TLS Certificate Management](#75-dns-https-and-tls-certificate-management) | Planned | Medium | Not verified | Design a non-production HTTPS hostname and identify DNS/certificate trust boundaries. |
 | [#76 — Automated Daily Homelab Health Report](#76-automated-daily-homelab-health-report) | Completed | High | 2026-12-19 | Continue daily monitoring and confirm retention boundary evidence; portfolio case study published. |
-| [#77 — Immich Re-upload Guard](#77-immich-re-upload-guard) | Planned | Medium | 2026-12-21 (investigation only) | January 4: evaluate upload-protocol compatibility in isolation. |
+| [#77 — Immich Re-upload Guard](#77-immich-re-upload-guard) | In Progress | Medium | 2027-01-01 (local prototype) | Prototype V0.2: validate checksum inputs, handle malformed JSON and test atomic persistence in isolation. |
 
 ## Project details — accomplishments, remaining work and completion gates
 
@@ -1088,14 +1088,14 @@ The same 76 workstreams are detailed below, once each. Each includes documentary
 ### 77. Immich Re-upload Guard
 
 - **Track / phase:** Software / Phase 2 — Advanced Software & IT Operations; advanced software engineering.
-- **Status / priority:** Planned / Medium; development deferred until January 2027. **Registered:** 2026-12-21. **Implementation start date:** Not started; target 2027-01-04. **Completion date:** Not completed. **Last verified:** 2026-12-21 (investigation only).
+- **Status / priority:** In Progress / Medium; local Prototype V0.1, not deployed. **Registered:** 2026-12-21. **Implementation start date:** 2027-01-01, 11:46 AM PST (original target 2027-01-04). **Completion date:** Not completed. **Last verified:** 2027-01-01, 2:52 PM PST (developer-reported local milestone; public journal verified).
 - **Objective:** Independently prevent content intentionally permanently deleted through Immich from being automatically re-uploaded by mobile clients, preserving the iPhone library and automatic backup of new photos and videos. Archiving is not the requested solution.
 - **Dependencies:** Immich v4 deployment (#4), existing backup and recovery safeguards, isolated compatible test environment, mobile upload protocol feasibility, secure per-account checksum registry and authenticated deletion intent. Distinct from album curation (#11/#12) and external-library investigation (#10); no change to their completed status.
-- **Difficulty / effort:** Advanced; initial estimate 6–10 hours, subject to feasibility. Use existing hardware; no additional purchases or paid subscriptions. Measure memory, storage and processing overhead in isolation.
-- **Next action:** On January 4, research the official upload/deletion protocol and supported extension points; test whether an independent filter can safely distinguish intentional permanent deletion and communicate rejected uploads without retry loops or false backup success. No production deployment authorized.
-- **January 1, 2027 development evidence:** Local Python Prototype V0.1 began at 11:46 AM PST, ahead of the originally planned January 4 date. Five checksum management functions and JSON persistence were implemented; **5/5 automated tests and 10/10 synthetic assertions passed**; four **local unpublished** Git commits made. [Development Day 1 journal](development/immich-reupload-day-01.md). No production API integration, upload prevention, media modification or public release. **The existing Roadmap status count is preserved pending a separate official Planned → In Progress status reconciliation; implementation has begun but no completion credit is claimed.**
+- **Difficulty / effort:** Advanced (Build estimate 9/10); original estimate 6–10 hours, revised planning estimate 12–22 hours, subject to feasibility. Day 1 elapsed session: 3 hours 6 minutes; not a completion-time forecast. Use existing hardware; no additional purchases or paid subscriptions. Measure memory, storage and processing overhead in isolation.
+- **Next action:** Develop local Prototype V0.2: checksum input validation, malformed JSON handling, atomic writes and isolated interruption tests. Then evaluate account isolation, deletion intent and upstream-supported upload/deletion interfaces, including failure semantics. No production deployment authorized.
+- **January 1, 2027 development evidence:** Local Python Prototype V0.1 began at 11:46 AM PST, ahead of the originally planned January 4 date. Five checksum management functions and JSON persistence were implemented; **5/5 automated tests and 10/10 synthetic assertions passed**; four **local unpublished** Git commits made. [Development Day 1 journal](development/immich-reupload-day-01.md). No production API integration, upload prevention, media modification or public release. **Roadmap status reconciled to In Progress on January 1; implementation has begun but no completion credit is claimed.** The subjective 28% engineering estimate is not project completion or a gate-derived percentage.
 - **Detailed portfolio investigation:** [Controlled HEIC/PNG tests, checksum results, upstream research and feasibility design](immich-reupload-guard-research.md). **Separate repository and license remain proposals only.**
-- **Proposed milestones:** Investigation complete; feasibility research, independent persistent checksum registry, upload-filter development, isolated tests, mobile compatibility, separately approved production deployment/rollback, and open-source publication planned. Architecture is conceptual, not a validated upload mechanism.
+- **Proposed milestones:** December research complete (January 1 at approximately 11:35 AM PST); local V0.1 checksum utilities and synthetic tests complete for their limited scope. Hardened persistence (V0.2), account-scoped registry, feasibility research, upload-filter development, isolated integration tests, mobile compatibility, separately approved production deployment/rollback, and open-source publication remain outstanding. Architecture is conceptual, not a validated upload mechanism.
 - **Completion gates:** Previously deleted checksums persist across restart; identical deleted content is prevented from being stored again; legitimate new photo/video uploads work; no continuous client retry loops; rejected uploads never falsely report safe backup; manually removable blocklist entries; different content with identical filenames not blocked; existing photos and production DB unaffected; rollback tested; documentation and security review completed; open-source licensing obligations verified. Explicit deployment approval required after isolated tests pass.
 - **Safety:** Protect deletion intent, scope checksums to the correct account, avoid production PostgreSQL schema changes, preserve all existing backups and iPhone files, no automatic destructive actions, and provide opt-out/rollback. Do not publish personal checksums, asset identifiers, credentials or private paths.
 - **Portfolio value:** Python/API integration, Docker development, content identity, defensive testing, secure architecture, change management, rollback and open-source engineering. Proposed separate repository `Thait97/immich-reupload-guard` (not created); sanitized code, Compose instructions, templates, tests, compatibility/troubleshooting docs, license and contribution guidelines planned.
@@ -1163,6 +1163,8 @@ December 12–13 backup completion gates remain historical; verify post-v4 behav
 | Dec 19, 19:00:22 PST | #76 operationally verified; 38/52 software (73.1%); #62 deployed pending genuine scheduled and final recovery tests. GPU remediation/monitoring, Immich v4 and Netdata maintenance recorded without new project credit. |
 
 | Dec 21 | #77 registered for January 2027 after two controlled re-upload experiments; 38/53 software (71.7%); no additional completion credit. |
+
+| Jan 1, 2027 | #77 actual development start, 11:46 AM–2:52 PM PST; local Prototype V0.1, five test functions and ten assertions passed per developer report; four unpublished commits. Status In Progress; 38/53 software (71.7%) unchanged. |
 
 See the repository [README](../README.md) and linked project files for full evidence, previous versions and incident narratives. These dates must **not** be overwritten by the date of this dashboard.
 
